@@ -2,3 +2,5 @@ pillow==12.2.0
 pillow-heif==1.4.0
 geopy==2.4.1
 folium==0.20.0
+matplotlib==3.11.1
+contextily==1.7.1
