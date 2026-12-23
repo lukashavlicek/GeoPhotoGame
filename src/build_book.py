@@ -37,6 +37,13 @@ A4_PORTRAIT = (8.27, 11.69)  # inches, for the matplotlib map figure
 PAGE_W, PAGE_H = A4  # points (1/72 inch), for reportlab
 PRINT_DPI = 300
 JPEG_QUALITY = 90
+# CARTO's free basemaps started returning "API KEY REQUIRED" tiles (found Dec 2026), so the book
+# uses standard OpenStreetMap tiles, which need no key. OSM's tile usage policy requires a stable,
+# descriptive User-Agent (contextily's default random one gets "403 Access blocked" tiles) and
+# asks clients to cache, so tiles are kept on disk between builds.
+BASEMAP = cx.providers.OpenStreetMap.Mapnik
+TILE_HEADERS = {"user-agent": "family-photo-book-generator/0.1 (personal, non-commercial)"}
+TILE_CACHE_DIR = ROOT_DIR / "output" / "tile_cache"
 PHOTO_BOX = (0.05, 0.12, 0.9, 0.8)  # x, y, width, height as fractions of the page
 CAPTION_Y = 0.06
 CAPTION_FONT = ("Helvetica", 12)
@@ -179,8 +186,13 @@ def draw_map_panel(fig, rect, points):
     pad_y = max((maxy - miny) * 0.4, 400)
     ax.set_xlim(minx - pad_x, maxx + pad_x)
     ax.set_ylim(miny - pad_y, maxy + pad_y)
+    # One metre east must look as long as one metre north, otherwise the map is stretched to fit
+    # the panel. 'datalim' widens the visible area instead; apply_aspect() makes that happen now,
+    # before the basemap reads the limits to decide which tiles to fetch.
+    ax.set_aspect("equal", adjustable="datalim")
+    ax.apply_aspect()
 
-    cx.add_basemap(ax, source=cx.providers.CartoDB.Voyager)
+    cx.add_basemap(ax, source=BASEMAP, headers=TILE_HEADERS)
     ax.set_axis_off()
 
 
@@ -335,6 +347,8 @@ def main():
         return
 
     BOOK_PDF.parent.mkdir(exist_ok=True)
+    TILE_CACHE_DIR.mkdir(exist_ok=True)
+    cx.set_cache_dir(str(TILE_CACHE_DIR))
     pdf = canvas.Canvas(str(BOOK_PDF), pagesize=A4)
     pdf.setTitle(f"{COVER_TITLE} — Póvoa de Varzim")
     draw_cover_page(pdf, len(task_points))

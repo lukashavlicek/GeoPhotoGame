@@ -209,3 +209,21 @@ Later the same day:
 - Cover names line set to "T & E" (initials only, under the terracotta line).
   Note: Georgia is a Windows font, fine for a personal book; a product would need an open font.
   Peecho hardcovers may need a separate wrap-around cover file; check once the format is chosen.
+- Committed + pushed cover work (ca46fef). Verified: no photo/PDF/video has ever been committed;
+  photos/ and output/ are git-ignored.
+- FOUND + FIXED: map page background was a grid of "API KEY REQUIRED" watermarks. CARTO's free
+  basemaps (Voyager) now require an API key. Switched the book to OpenStreetMap tiles.
+  OSM blocked contextily's default random User-Agent ("403 Access blocked" tiles), so the book
+  now sends a stable descriptive User-Agent and caches tiles in output/tile_cache/ (OSM policy).
+- FIXED: map panels were stretched to fit their boxes (labels distorted). Now equal aspect:
+  the visible area widens instead. Map prints slightly soft but readable; sharper tiles would
+  make street names ~1mm tall because tiles are designed for screens.
+- !! The FIELD APP (index.html) uses the same CARTO tiles, so its map background is broken too.
+  Fix before any new trip/quest (e.g. switch Leaflet to OpenStreetMap tiles).
+
+Next steps:
+1. Restyle the map page and photo pages to match the cover (sand background, Georgia,
+   "Portugal 2026" title on the map page, one caption per task, dates, task title pages).
+2. YOU: Peecho check (format, trim size, price with shipping to CZ, 40MB upload OK?), then order.
+3. While the book is printing: quest maker (OSM POIs around a place -> tasks.geojson), then a
+   small winter quest in Valmez to test the whole loop at home.
