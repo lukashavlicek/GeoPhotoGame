@@ -5,3 +5,4 @@ folium==0.20.0
 matplotlib==3.11.1
 contextily==1.7.1
 reportlab==5.2.0
+pypdfium2==5.16.0

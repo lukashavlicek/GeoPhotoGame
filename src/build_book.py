@@ -16,8 +16,11 @@ import matplotlib.pyplot as plt
 import pillow_heif
 from PIL import Image, ImageOps
 from reportlab import rl_config
+from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import ImageReader, simpleSplit
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
 pillow_heif.register_heif_opener()
@@ -38,6 +41,27 @@ PHOTO_BOX = (0.05, 0.12, 0.9, 0.8)  # x, y, width, height as fractions of the pa
 CAPTION_Y = 0.06
 CAPTION_FONT = ("Helvetica", 12)
 VIDEO_EXTENSIONS = {".mov", ".mp4"}
+
+# Cover page. Colours match the field app (index.html) so the book and the game feel like one thing.
+COVER_PHOTO = "IMG_1561"  # filename stem in photos/
+COVER_CROP_ANCHOR = 0.85  # where to crop when the photo doesn't fit: 0 keeps the top, 0.5 centre, 1 keeps the bottom
+COVER_TITLE = "Portugal 2026"
+COVER_SUBTITLE = "Póvoa de Varzim · August 2026"
+COVER_NAMES = "T & E"  # left empty, the line is skipped
+SAND = HexColor("#faf3e0")
+OCEAN = HexColor("#1a4b7a")
+TERRACOTTA = HexColor("#c1440e")
+TEXT_MUTED = HexColor("#8b7d6b")
+COVER_MARGIN = 36  # points; 1.27 cm, clears Peecho's 1 cm minimum on cover borders
+SERIF_FONT, SERIF_ITALIC = "Helvetica", "Helvetica-Oblique"
+for name, filename in (("Georgia", "georgia.ttf"), ("Georgia-Italic", "georgiai.ttf")):
+    font_path = Path("C:/Windows/Fonts") / filename
+    if font_path.exists():
+        pdfmetrics.registerFont(TTFont(name, str(font_path)))
+if "Georgia" in pdfmetrics.getRegisteredFontNames():
+    SERIF_FONT = "Georgia"
+if "Georgia-Italic" in pdfmetrics.getRegisteredFontNames():
+    SERIF_ITALIC = "Georgia-Italic"
 MERCATOR_ORIGIN_SHIFT = 2 * math.pi * 6378137 / 2.0
 CLUSTER_THRESHOLD_M = 5000  # points farther apart than this get their own map panel
 
@@ -168,6 +192,69 @@ def to_jpeg_reader(image):
     return ImageReader(buffer)
 
 
+def crop_to_fill(image, box_w, box_h, anchor=0.5):
+    """Crop an image to the box's aspect ratio, then size it for print resolution.
+    anchor sets which part survives a crop: 0 keeps the top/left, 0.5 centre, 1 bottom/right."""
+    target_ratio = box_w / box_h
+    if image.width / image.height > target_ratio:
+        new_w = round(image.height * target_ratio)
+        left = round((image.width - new_w) * anchor)
+        image = image.crop((left, 0, left + new_w, image.height))
+    else:
+        new_h = round(image.width / target_ratio)
+        top = round((image.height - new_h) * anchor)
+        image = image.crop((0, top, image.width, top + new_h))
+    max_px = (round(box_w / 72 * PRINT_DPI), round(box_h / 72 * PRINT_DPI))
+    image.thumbnail(max_px, Image.LANCZOS)
+    return image
+
+
+def draw_cover_page(pdf, adventure_count):
+    pdf.setFillColor(SAND)
+    pdf.rect(0, 0, PAGE_W, PAGE_H, stroke=0, fill=1)
+
+    photo_x = COVER_MARGIN
+    photo_w = PAGE_W - 2 * COVER_MARGIN
+    photo_h = PAGE_H * 0.64
+    photo_y = PAGE_H - COVER_MARGIN - photo_h
+    photo_path = resolve_photo_path(COVER_PHOTO)
+    if photo_path is None:
+        print(f"warning: cover photo {COVER_PHOTO} not found, cover has no photo")
+    else:
+        with Image.open(photo_path) as image:
+            image = ImageOps.exif_transpose(image).convert("RGB")
+        image = crop_to_fill(image, photo_w, photo_h, COVER_CROP_ANCHOR)
+        pdf.drawImage(to_jpeg_reader(image), photo_x, photo_y, width=photo_w, height=photo_h)
+
+    centre = PAGE_W / 2
+    y = photo_y - 110 + (10 if COVER_NAMES else 0)  # roughly centres the text block under the photo
+    pdf.setFillColor(OCEAN)
+    pdf.setFont(SERIF_FONT, 48)
+    pdf.drawCentredString(centre, y, COVER_TITLE)
+
+    y -= 34
+    pdf.setFillColor(TERRACOTTA)
+    pdf.setFont(SERIF_ITALIC, 16)
+    pdf.drawCentredString(centre, y, COVER_SUBTITLE)
+
+    y -= 22
+    pdf.setStrokeColor(TERRACOTTA)
+    pdf.setLineWidth(1)
+    pdf.line(centre - 30, y, centre + 30, y)
+
+    pdf.setFillColor(TEXT_MUTED)
+    y -= 28
+    if COVER_NAMES:
+        pdf.setFont(SERIF_FONT, 16)
+        y -= 4
+        pdf.drawCentredString(centre, y, COVER_NAMES)
+        y -= 22
+    pdf.setFont(SERIF_FONT, 12)
+    pdf.drawCentredString(centre, y, f"{adventure_count} little adventures")
+
+    pdf.showPage()
+
+
 def draw_map_page(pdf, task_points):
     points = []
     for i, t in enumerate(task_points, start=1):
@@ -249,14 +336,15 @@ def main():
 
     BOOK_PDF.parent.mkdir(exist_ok=True)
     pdf = canvas.Canvas(str(BOOK_PDF), pagesize=A4)
-    pdf.setTitle("Summer 2026 — Póvoa de Varzim")
+    pdf.setTitle(f"{COVER_TITLE} — Póvoa de Varzim")
+    draw_cover_page(pdf, len(task_points))
     draw_map_page(pdf, task_points)
     for page in pages:
         draw_photo_page(pdf, page)
     pdf.save()
 
     size_mb = BOOK_PDF.stat().st_size / 1_000_000
-    print(f"{len(task_points)} tasks, {len(pages)} photo pages")
+    print(f"cover + map + {len(pages)} photo pages ({len(task_points)} tasks)")
     print(f"wrote {BOOK_PDF} ({size_mb:.1f} MB)")
 
 

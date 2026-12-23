@@ -195,3 +195,17 @@ Next steps (pick whatever feels fun):
 1. DONE: flipped through the new PDF, quality looks good.
 2. Check Peecho for format/trim size/price and whether 40MB is fine for upload.
 3. Make the book prettier: cover page, nicer captions/fonts, map page styling.
+
+Later the same day:
+- Pushed to GitHub (also pushed the Sept commit, which had never been pushed).
+- Added a COVER PAGE to build_book.py: sand background, framed photo (IMG_1561, the boys
+  at the duck pond seen from behind), "Portugal 2026" in Georgia, azulejo blue and
+  terracotta from the field app. Photo, title, subtitle and kids' names are settings at the
+  top of build_book.py (COVER_PHOTO, COVER_CROP_ANCHOR, COVER_TITLE, COVER_SUBTITLE,
+  COVER_NAMES). Tagline: "7 little adventures" (count comes from completed tasks).
+  Book is now 31 pages, 42.8MB.
+- Added src/preview_book.py: renders PDF pages to PNG in output/preview/ for quick checks
+  (python src/preview_book.py 1 5 12, or "all"). Uses pypdfium2.
+- Cover names line set to "T & E" (initials only, under the terracotta line).
+  Note: Georgia is a Windows font, fine for a personal book; a product would need an open font.
+  Peecho hardcovers may need a separate wrap-around cover file; check once the format is chosen.
