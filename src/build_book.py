@@ -1,6 +1,12 @@
-"""Step 4: build the print-ready PDF memory book (map page + one page per photo)."""
+"""Step 4: build the print-ready PDF memory book (map page + one page per photo).
+
+matplotlib draws the map, reportlab assembles the PDF. Every page image is embedded
+as a JPEG stream, which reportlab copies into the PDF as-is; matplotlib's PDF backend
+would instead store raw pixels and blow the file up to hundreds of MB.
+"""
 
 import csv
+import io
 import json
 import math
 from pathlib import Path
@@ -8,10 +14,14 @@ from pathlib import Path
 import contextily as cx
 import matplotlib.pyplot as plt
 import pillow_heif
-from matplotlib.backends.backend_pdf import PdfPages
 from PIL import Image, ImageOps
+from reportlab import rl_config
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.utils import ImageReader, simpleSplit
+from reportlab.pdfgen import canvas
 
 pillow_heif.register_heif_opener()
+rl_config.useA85 = 0  # ASCII85 text-encodes binary streams, adding ~25% size for no benefit
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 PHOTOS_DIR = ROOT_DIR / "photos"
@@ -20,9 +30,13 @@ COMPLETION_LOG = ROOT_DIR / "completion-log.json"
 METADATA_CSV = ROOT_DIR / "output" / "photo_metadata.csv"
 BOOK_PDF = ROOT_DIR / "output" / "memory_book.pdf"
 
-A4_PORTRAIT = (8.27, 11.69)  # inches
+A4_PORTRAIT = (8.27, 11.69)  # inches, for the matplotlib map figure
+PAGE_W, PAGE_H = A4  # points (1/72 inch), for reportlab
 PRINT_DPI = 300
-MAX_PHOTO_DIMENSION = 3000  # px; caps embedded raster size well above what 300dpi print needs
+JPEG_QUALITY = 90
+PHOTO_BOX = (0.05, 0.12, 0.9, 0.8)  # x, y, width, height as fractions of the page
+CAPTION_Y = 0.06
+CAPTION_FONT = ("Helvetica", 12)
 VIDEO_EXTENSIONS = {".mov", ".mp4"}
 MERCATOR_ORIGIN_SHIFT = 2 * math.pi * 6378137 / 2.0
 CLUSTER_THRESHOLD_M = 5000  # points farther apart than this get their own map panel
@@ -146,6 +160,14 @@ def draw_map_panel(fig, rect, points):
     ax.set_axis_off()
 
 
+def to_jpeg_reader(image):
+    """Encode a PIL image as JPEG in memory; reportlab embeds JPEG data without re-encoding."""
+    buffer = io.BytesIO()
+    image.save(buffer, format="JPEG", quality=JPEG_QUALITY, optimize=True)
+    buffer.seek(0)
+    return ImageReader(buffer)
+
+
 def draw_map_page(pdf, task_points):
     points = []
     for i, t in enumerate(task_points, start=1):
@@ -174,27 +196,45 @@ def draw_map_page(pdf, task_points):
     legend_lines = [f"{p['num']}. {p['title']}" for p in points]
     fig.text(0.08, legend_top, "\n".join(legend_lines), ha="left", va="top", fontsize=10, linespacing=1.8)
 
-    pdf.savefig(fig, dpi=PRINT_DPI)
+    png = io.BytesIO()
+    fig.savefig(png, format="png", dpi=PRINT_DPI)
     plt.close(fig)
+    png.seek(0)
+    with Image.open(png) as image:
+        page_image = image.convert("RGB")
+
+    pdf.drawImage(to_jpeg_reader(page_image), 0, 0, width=PAGE_W, height=PAGE_H)
+    pdf.showPage()
 
 
 def draw_photo_page(pdf, page):
-    with Image.open(page["photo_path"]) as image:
-        image = ImageOps.exif_transpose(image.convert("RGB"))
-        image.thumbnail((MAX_PHOTO_DIMENSION, MAX_PHOTO_DIMENSION), Image.LANCZOS)
+    box_x, box_y = PHOTO_BOX[0] * PAGE_W, PHOTO_BOX[1] * PAGE_H
+    box_w, box_h = PHOTO_BOX[2] * PAGE_W, PHOTO_BOX[3] * PAGE_H
 
-    fig = plt.figure(figsize=A4_PORTRAIT)
-    ax = fig.add_axes((0.05, 0.12, 0.9, 0.8))
-    ax.imshow(image)
-    ax.set_axis_off()
+    with Image.open(page["photo_path"]) as image:
+        image = ImageOps.exif_transpose(image).convert("RGB")
+    # Downscale to exactly what the photo box needs at print resolution; anything more is wasted bytes.
+    max_px = (round(box_w / 72 * PRINT_DPI), round(box_h / 72 * PRINT_DPI))
+    image.thumbnail(max_px, Image.LANCZOS)
+
+    scale = min(box_w / image.width, box_h / image.height)
+    draw_w, draw_h = image.width * scale, image.height * scale
+    draw_x = box_x + (box_w - draw_w) / 2
+    draw_y = box_y + (box_h - draw_h) / 2
+    pdf.drawImage(to_jpeg_reader(image), draw_x, draw_y, width=draw_w, height=draw_h)
 
     caption = page["task_title"]
     if page["total"] > 1:
         caption += f"  ({page['index']}/{page['total']})"
-    fig.text(0.5, 0.06, caption, ha="center", fontsize=12, wrap=True)
+    font_name, font_size = CAPTION_FONT
+    pdf.setFont(font_name, font_size)
+    lines = simpleSplit(caption, font_name, font_size, box_w)
+    y = CAPTION_Y * PAGE_H + (len(lines) - 1) * font_size * 1.3
+    for line in lines:
+        pdf.drawCentredString(PAGE_W / 2, y, line)
+        y -= font_size * 1.3
 
-    pdf.savefig(fig, dpi=PRINT_DPI)
-    plt.close(fig)
+    pdf.showPage()
 
 
 def main():
@@ -208,13 +248,16 @@ def main():
         return
 
     BOOK_PDF.parent.mkdir(exist_ok=True)
-    with PdfPages(BOOK_PDF) as pdf:
-        draw_map_page(pdf, task_points)
-        for page in pages:
-            draw_photo_page(pdf, page)
+    pdf = canvas.Canvas(str(BOOK_PDF), pagesize=A4)
+    pdf.setTitle("Summer 2026 — Póvoa de Varzim")
+    draw_map_page(pdf, task_points)
+    for page in pages:
+        draw_photo_page(pdf, page)
+    pdf.save()
 
+    size_mb = BOOK_PDF.stat().st_size / 1_000_000
     print(f"{len(task_points)} tasks, {len(pages)} photo pages")
-    print(f"wrote {BOOK_PDF}")
+    print(f"wrote {BOOK_PDF} ({size_mb:.1f} MB)")
 
 
 if __name__ == "__main__":

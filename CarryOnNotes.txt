@@ -166,3 +166,32 @@ Still to specify later (beyond this first milestone):
 - Reverse geocoding at scale — Nominatim's terms forbid bulk use.
 - GDPR: photos of children are sensitive personal data.
 - Pricing model: margin on top of Peecho's base cost, or a subscription.
+
+
+---------------------------
+23.12.26
+---------------------------
+Back after a 3.5-month break. Talked through the project's purpose, market and two possible
+directions before touching code:
+  A) consumer app: family enters destination + kids' ages, gets a task game, ends in a photo book
+  B) B2B: hotels / tourism boards offer a quest tailored to their place, ending in a keepsake
+Decision: don't choose yet. Both run on the same engine (tasks -> photos -> automatic book).
+Goal for now is simply the Póvoa book printed and in the boys' hands. Work in small, fun
+sessions that each end with something visible; no session has to justify the project's future.
+Quick market check: hotel quest apps exist (Actionbound, espoto, PlayTours), family city-quest
+apps exist (Questo), and journal apps print books (Journo, Dijjoo), but none combine quest +
+partner + automatic book.
+
+Done this session:
+- FIXED the 211MB PDF bug. build_book.py now uses reportlab to assemble the PDF; matplotlib
+  only draws the map page. Each photo is resized to exactly what 300 DPI needs for its box and
+  embedded as a JPEG. Also turned off reportlab's ASCII85 encoding (adds ~25% size).
+  Result: 40.8MB, 30 pages, still full print quality. reportlab added to requirements.txt.
+- Old PDF kept for comparison as output/memory_book_old_matplotlib.pdf (can be deleted).
+- Deleted the two video clips (IMG_1037.MOV, IMG_1116.MOV) from /photos and removed their
+  entries from completion-log.json, so the book builds with no warnings.
+
+Next steps (pick whatever feels fun):
+1. DONE: flipped through the new PDF, quality looks good.
+2. Check Peecho for format/trim size/price and whether 40MB is fine for upload.
+3. Make the book prettier: cover page, nicer captions/fonts, map page styling.
