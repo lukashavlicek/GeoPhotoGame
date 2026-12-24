@@ -268,3 +268,7 @@ Later the same day:
 - Renamed task 4 to "Keep the annual tradition alive & go to Sea Life in Porto".
 - Back cover subtitle now matches the front cover: "Póvoa de Varzim · August 2026"
   (the computed 3-17 August date range was dropped).
+- ORDERED the book on Peecho (24.12.26): hardcover, A4 upright, Gloss coated 200gsm, 26 pages,
+  1 copy. Note: checkout defaulted to Mohawk Superfine 120gsm paper; switched to gloss.
+  Paid with a temporary virtual card (no Apple Pay offered, only card / PayPal).
+  Expect production 4-6 working days + shipping.

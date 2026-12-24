@@ -342,10 +342,12 @@ function updateHeader() {
 
 // ── Map ──
 const map = L.map('map').setView([41.385, -8.765], 14);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>',
-  subdomains: 'abcd',
-  maxZoom: 20
+// CARTO's free basemaps now return "API KEY REQUIRED" tiles (Dec 2026), so the app uses
+// standard OpenStreetMap tiles. OSM's tile usage policy asks for the attribution below and
+// tops out at zoom 19.
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  maxZoom: 19
 }).addTo(map);
 
 const userMarker = L.circleMarker([41.385, -8.765], {
