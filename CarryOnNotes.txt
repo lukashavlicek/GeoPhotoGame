@@ -227,3 +227,44 @@ Next steps:
 2. YOU: Peecho check (format, trim size, price with shipping to CZ, 40MB upload OK?), then order.
 3. While the book is printing: quest maker (OSM POIs around a place -> tasks.geojson), then a
    small winter quest in Valmez to test the whole loop at home.
+
+
+---------------------------
+24.12.26
+---------------------------
+Checked Peecho's hardcover spec (product page + "File set up guidelines" PDF) against our book.
+Chosen: A4 upright hardcover, gloss 200gsm, 32 pages, 1 copy -> 509.21 Kc incl. VAT + shipping to CZ.
+Spec essentials: one PDF, first page = front cover, last page = back cover, EVEN page count
+(24-298 for 200gsm, covers included), 10mm safety margin, no bleed/crop marks, RGB, 300 DPI,
+fonts embedded. Peecho adds white inside covers + binding sheets; PDF page 2 lands alone on a
+right-hand page, then spreads 3+4, 5+6... Spine is calculated by Peecho.
+Note: Peecho's size table seems to swap portrait/landscape labels - pick the upright A4 (21.0 x 29.7).
+
+Done this session:
+- Added a BACK COVER (last page): sand, small framed IMG_1770, "Portugal 2026",
+  "Póvoa de Varzim · 3-17 August 2026" (dates computed from photo timestamps), T & E.
+  Book is now 32 pages = even, matches the price calculation.
+- Restyled the MAP PAGE: sand background, Georgia, "Portugal 2026" + "Where the adventures
+  happened", terracotta pins, white panel frames, coloured legend, OSM credit line at the bottom.
+- Restyled PHOTO PAGES: sand background, white print-style border, Georgia captions. Task title
+  shown once on the first photo of each task, with the matching numbered pin on the photo corner.
+  Every photo shows its date. Photos within a task are now in the order they were taken.
+- Removed non-embedded Helvetica completely (reportlab declared it as the default page font).
+- New src/check_book.py: checks the PDF against Peecho's spec. Result: all PASS, 32 pages, 42MB.
+- Updated CLAUDE.md: status + decisions D8-D12.
+
+Next steps:
+1. Flip through output/memory_book.pdf once more, then upload it on Peecho and order.
+2. While waiting: fix the field app's map tiles (CARTO -> OSM), then start the quest maker.
+
+Later the same day:
+- Removed photos from the book via EXCLUDE_PHOTOS in build_book.py (files + log untouched):
+  IMG_1562 (duplicate of the cover photo), IMG_1099, IMG_1769, IMG_1772.
+- Dropped task "How far is Brazil?" from the book via EXCLUDE_TASKS (still in tasks.geojson).
+- Shortened 5 task titles in tasks.geojson (also changes the field app's list once pushed).
+- Book is now 26 pages, 33.8MB, 6 tasks, all Peecho checks PASS.
+  -> Re-check the Peecho price for 26 pages before ordering.
+- A numbered overview of all photo pages: output/preview/photo_pages_overview.jpg (regenerate if needed).
+- Renamed task 4 to "Keep the annual tradition alive & go to Sea Life in Porto".
+- Back cover subtitle now matches the front cover: "Póvoa de Varzim · August 2026"
+  (the computed 3-17 August date range was dropped).

@@ -168,6 +168,22 @@ Each task is a GeoJSON Point feature:
   choose the output format early.
 - **D7 — Generous geofence radius (~25–30 m) in the field app.** GPS wobbles near
   seafront buildings and over open beach; a tight radius would feel broken.
+- **D8 — Photos are linked to tasks explicitly in the field app (Jul 2026).** The app's
+  "attach photo" records filenames per task, so the generator doesn't need spatial matching.
+  iOS reports these names as `.jpeg` even when the files are `.HEIC`, so matching is by basename.
+- **D9 — Possible product, but no A-vs-B decision yet (Sep/Dec 2026).** After designing an album
+  by hand took 4+ hours, the idea grew into a product: (A) families generate a quest for any
+  destination, or (B) hotels/tourism boards offer a quest that ends in a keepsake. Both share
+  one engine (tasks → photos → automatic book), so build the engine and decide later from real
+  reactions. Work in small, fun sessions; the first goal is simply the Póvoa book printed.
+- **D10 — Print with Peecho: A4 upright hardcover, 200 gsm gloss (Dec 2026).** Accepts one
+  print-ready PDF, no account or minimum order. Spec drives the book: front cover = first page,
+  back cover = last page, even page count, 10 mm safety margin, RGB, 300 DPI, fonts embedded,
+  no bleed. Quoted 509 Kč incl. VAT + shipping for 32 pages; final book is 26. Cewe: no public API.
+- **D11 — reportlab assembles the PDF; matplotlib only draws the map (Dec 2026).** matplotlib's
+  PDF backend stored photos as raw pixels (211 MB); reportlab keeps JPEG compression (~42 MB).
+- **D12 — OpenStreetMap tiles, not CARTO (Dec 2026).** CARTO's free basemaps now need an API key.
+  OSM needs a descriptive User-Agent and caching (tile usage policy) and an attribution line.
 
 ---
 
@@ -182,6 +198,13 @@ Each task is a GeoJSON Point feature:
 
 ## 10. Status
 
-- **Current step:** Phase 2 / Step 1 — read photos + GPS.
-- **Next action:** take 3–4 photos around the local area (location enabled in
-  camera) → write and test the EXIF-reading script.
+*Day-to-day progress lives in `CarryOnNotes.txt`; this is the summary.*
+
+- **Done:** field app used on the real trip (3–17 Aug 2026); 29 photos + completion log
+  imported; book generator builds a 26-page, Peecho-ready PDF (cover, map, photo pages, back
+  cover) that passes `src/check_book.py`.
+- **Current step:** order the Póvoa book from Peecho and get the printed copy.
+- **Known issue:** the field app (`index.html`) still uses CARTO tiles, so its map background
+  is broken (see D12). Fix before the next trip or quest.
+- **Next after the order:** a quest maker (real OSM places around a point → `tasks.geojson`),
+  then a small winter quest at home to test the whole loop again.

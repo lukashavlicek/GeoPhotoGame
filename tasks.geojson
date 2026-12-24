@@ -5,7 +5,7 @@
       "type": "Feature",
       "id": "cafe-pastel",
       "properties": {
-        "title": "Visit a new café in Povoa & get natas for everyone",
+        "title": "Visit a new café in Povoa",
         "type": "go-to-place"
       },
       "geometry": {
@@ -41,7 +41,7 @@
       "type": "Feature",
       "id": "birdwatching-park",
       "properties": {
-        "title": "Go birdwatching in the parque da cidade & spot three different species of birds",
+        "title": "Go birdwatching in the parque da cidade",
         "type": "find-and-count"
       },
       "geometry": {
@@ -65,7 +65,7 @@
       "type": "Feature",
       "id": "sea-life-porto",
       "properties": {
-        "title": "Keep the annual tradition alive, go to Sea Life in Porto & take a family picture in the exit",
+        "title": "Keep the annual tradition alive & go to Sea Life in Porto",
         "type": "go-to-place"
       },
       "geometry": {
@@ -77,7 +77,7 @@
       "type": "Feature",
       "id": "mexican-fort",
       "properties": {
-        "title": "Go explore the Póvoa fort & eat Mexican",
+        "title": "Go explore the Póvoa fort",
         "type": "go-to-place"
       },
       "geometry": {
@@ -89,7 +89,7 @@
       "type": "Feature",
       "id": "sushi-lunch",
       "properties": {
-        "title": "Don't forget all you can eat sushi for lunch",
+        "title": "Don't forget all you can eat sushi",
         "type": "go-to-place"
       },
       "geometry": {
