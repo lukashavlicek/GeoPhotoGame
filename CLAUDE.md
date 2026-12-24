@@ -203,8 +203,8 @@ Each task is a GeoJSON Point feature:
 - **Done:** field app used on the real trip (3–17 Aug 2026); 29 photos + completion log
   imported; book generator builds a 26-page, Peecho-ready PDF (cover, map, photo pages, back
   cover) that passes `src/check_book.py`.
-- **Current step:** order the Póvoa book from Peecho and get the printed copy.
-- **Known issue:** the field app (`index.html`) still uses CARTO tiles, so its map background
-  is broken (see D12). Fix before the next trip or quest.
-- **Next after the order:** a quest maker (real OSM places around a point → `tasks.geojson`),
+- **Current step:** Póvoa book ordered from Peecho (24 Dec 2026), waiting for delivery.
+  Quest maker started: `src/explore_places.py` explores OSM places around a point.
+- **Fixed:** the field app now uses OpenStreetMap tiles (was CARTO, see D12).
+- **Next:** task templates per place category → pick ~5 spread-out places → `tasks.geojson`,
   then a small winter quest at home to test the whole loop again.

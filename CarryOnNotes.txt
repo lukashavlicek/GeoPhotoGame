@@ -272,3 +272,25 @@ Later the same day:
   1 copy. Note: checkout defaulted to Mohawk Superfine 120gsm paper; switched to gloss.
   Paid with a temporary virtual card (no Apple Pay offered, only card / PayPal).
   Expect production 4-6 working days + shipping.
+- FIXED the field app map: index.html now uses OpenStreetMap tiles instead of CARTO
+  (attribution added, max zoom 19). Pushed and tested on the phone: works.
+- STARTED THE QUEST MAKER, step 1 (explore): new src/explore_places.py asks the Overpass API
+  (free OpenStreetMap search) for kid-friendly places around a point, grouped in categories
+  (playgrounds, parks, water, treats, animals, trains, viewpoints, art/statues, history,
+  museums), with distances. Default centre: Masarykovo náměstí, Valašské Meziříčí, 1 km.
+  Run: python src/explore_places.py [lat lng radius_m]. Results saved to output/places_*.json.
+  First result: 76 places (18 playgrounds, 10 bakeries/cafés, 18 statues, the ghost museum,
+  the railway station, 0 viewpoints).
+  Learned: OSM tags (key=value), points vs lines vs areas (areas get a centre point), "around"
+  matches areas that only partly fall inside the radius (a pond showed up at 1530 m -> filter by
+  centre distance next), many places are unnamed, OSM coverage is crowd-made and uneven.
+  Privacy: repo is public, so quest centres should be public spots, never home.
+
+Next steps:
+1. YOU: think about which task types suit T & E (2.5 y). Ideas: playground -> go down the slide,
+   fountain/river -> throw a stone, bakery -> pick a treat, statue -> find sv. Florián,
+   station -> wave at a train, ghost museum -> find a friendly ghost. Drop/add categories.
+2. Build task templates per category + filter by centre distance.
+3. Pick ~5 well-spread places -> write tasks.geojson -> load in the field app.
+4. Play the Valmez winter quest on weekend walks.
+5. Wait for the Peecho book to arrive.
