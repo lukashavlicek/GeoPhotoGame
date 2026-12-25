@@ -271,6 +271,34 @@
     }
     .task-card.done .task-swap { display: none; }
 
+    /* ── Weather card (generated quests) ── */
+    #weather {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 4px rgba(44,36,22,0.08);
+      font-size: 0.85rem;
+    }
+    #weather-days { display: flex; justify-content: space-between; gap: 2px; margin-bottom: 8px; }
+    .wday { text-align: center; flex: 1; font-size: 0.72rem; color: var(--text-muted); line-height: 1.3; }
+    .wday .wemoji { display: block; font-size: 1.15rem; }
+    .wday.rainy { color: var(--ocean); font-weight: 700; }
+    .wday.weekend .wname { text-decoration: underline; }
+    #weather-msg { color: var(--text); }
+    #weather button {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      padding: 9px;
+      font-size: 0.85rem;
+    }
+    #weather .rain-go { background: var(--ocean); color: white; }
+    #weather .rain-quiet { background: transparent; color: var(--text-muted); padding: 4px; font-weight: 500; }
+    #weather a { color: var(--ocean); }
+    .maker-check { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; margin-bottom: 18px; }
+    .maker-check input { width: 20px; height: 20px; accent-color: var(--ocean); }
+
     #btn-own {
       display: block;
       width: 100%;
@@ -459,6 +487,7 @@
     <input id="maker-daytrip" type="range" min="10" max="80" step="5" value="30">
     <div class="maker-hint">zoos, lookout towers, castles, pools … worth a drive</div>
   </div>
+  <label class="maker-check"><input id="maker-rainy" type="checkbox"> ☔ Rainy-day quest (indoors or under a roof)</label>
   <button id="maker-go" type="button">Make my quest</button>
   <button id="maker-cancel" type="button">Cancel</button>
   <div id="maker-status"></div>
@@ -828,6 +857,7 @@ loadQuest()
     buildMap();
     buildChecklist();
     if (QUEST) addOwnTaskButton();
+    if (QUEST && data.properties && data.properties.centre) showWeather();
     updateHeader();
   })
   .catch(err => {
@@ -864,6 +894,85 @@ document.getElementById('btn-reset').addEventListener('click', () => {
     }
   });
 });
+
+// ── Weather: forecast for the quest's area, and a rainy-day version when rain is coming ──
+async function showWeather() {
+  const props = questData.properties;
+  const card = document.createElement('div');
+  card.id = 'weather';
+  document.getElementById('checklist').prepend(card);
+  let days;
+  try {
+    days = await QuestMaker.forecast(props.centre.lat, props.centre.lng);
+  } catch (e) {
+    card.remove();   // no forecast (offline?): the quest works without it
+    return;
+  }
+  const dayName = (d, i) => i === 0 ? 'Today' : i === 1 ? 'Tmrw'
+    : new Date(d.date + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short' });
+  const isWeekend = d => [0, 6].includes(new Date(d.date + 'T12:00').getDay());
+
+  const strip = document.createElement('div');
+  strip.id = 'weather-days';
+  days.forEach((d, i) => {
+    const el = document.createElement('div');
+    el.className = 'wday' + (d.rainy ? ' rainy' : '') + (isWeekend(d) ? ' weekend' : '');
+    el.innerHTML = `<span class="wname"></span><span class="wemoji"></span>${d.tMax}°`;
+    el.querySelector('.wname').textContent = dayName(d, i);
+    el.querySelector('.wemoji').textContent = d.emoji;
+    strip.appendChild(el);
+  });
+  const msg = document.createElement('div');
+  msg.id = 'weather-msg';
+  card.append(strip, msg);
+
+  if (props.rainy) {
+    msg.textContent = '☔ Rainy-day quest: only tasks that work indoors or under a roof. ';
+    const back = document.createElement('a');
+    back.href = `?quest=${QUEST.replace(/-rainy$/, '')}`;
+    back.textContent = 'Back to the dry quest';
+    msg.appendChild(back);
+    return;
+  }
+  // Rain today, tomorrow or on the coming weekend? Suggest a rainy-day version.
+  const firstWeekend = days.findIndex((d, i) => i > 1 && isWeekend(d));
+  const watch = days.filter((d, i) => i <= 1 || (firstWeekend >= 0 && i >= firstWeekend && i <= firstWeekend + 1 && isWeekend(d)));
+  const rainyDay = watch.find(d => d.rainy);
+  const btn = document.createElement('button');
+  if (rainyDay) {
+    const i = days.indexOf(rainyDay);
+    const when = i === 0 ? 'today' : i === 1 ? 'tomorrow'
+      : 'on ' + new Date(rainyDay.date + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long' });
+    msg.textContent = `🌧️ Rain expected ${when}.`;
+    btn.className = 'rain-go';
+    btn.textContent = '☔ Make a rainy-day version';
+  } else {
+    msg.textContent = 'No rain in sight for the next days 🎉';
+    btn.className = 'rain-quiet';
+    btn.textContent = '☔ rainy-day version anyway';
+  }
+  btn.addEventListener('click', () => makeRainyVersion(btn));
+  card.appendChild(btn);
+}
+
+async function makeRainyVersion(btn) {
+  const props = questData.properties;
+  btn.disabled = true;
+  try {
+    const templates = await loadTemplates();
+    const radii = QuestMaker.questRadii(templates, questData);
+    const quest = await QuestMaker.makeQuest(templates, {
+      label: props.centre.label || props.name, centre: { lat: props.centre.lat, lng: props.centre.lng },
+      nearbyKm: radii.nearby / 1000, dayTripKm: radii.day_trip / 1000, rainy: true,
+      onProgress: text => { btn.textContent = text; }
+    });
+    localStorage.setItem(LOCAL_QUEST_PREFIX + quest.properties.slug, JSON.stringify(quest));
+    location.href = `?quest=${quest.properties.slug}`;
+  } catch (err) {
+    btn.textContent = 'Sorry, that did not work: ' + err.message;
+    btn.disabled = false;
+  }
+}
 
 // ── Add my own task ──
 // Tap "＋ Add my own task", then tap the map; or long-press the map directly. The quest is then
@@ -1084,7 +1193,8 @@ maker.here.addEventListener('click', () => {
 maker.go.addEventListener('click', async () => {
   const label = maker.place.value.trim();
   if (!label) return makerSay('Type a place, or tap "Use where I am".', true);
-  const settings = { label, nearbyKm: +maker.nearby.value, dayTripKm: +maker.daytrip.value };
+  const settings = { label, nearbyKm: +maker.nearby.value, dayTripKm: +maker.daytrip.value,
+                     rainy: document.getElementById('maker-rainy').checked };
   localStorage.setItem(MAKER_SETTINGS_KEY, JSON.stringify(settings));
   maker.go.disabled = true;
   try {

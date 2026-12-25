@@ -534,6 +534,34 @@ Later the same session:
 - Tested end-to-end in headless Edge (add by button, add by long-press, remove, Póvoa unchanged).
 => The in-app milestone is complete: make quests on the phone, choose distances, swap/remove/add tasks.
 
-Still open from the plan:
-- Weather: Open-Meteo forecast + rain/dry/indoor tags on templates -> rainy-day set.
 - Python make_quest has --include/--exclude; the app has swap/remove instead.
+
+
+---------------------------
+25.12.26 (later: weather + rainy-day quests)
+---------------------------
+Done this session:
+- quest_templates.json: "rain_ok": true on 10 tasks that work indoors / under a roof (train-wave,
+  train-carriages, bakery-treat, ghost-museum, museum-favourite, pool-splash, observatory-sky,
+  cave-stalactite, indoor-play, puddle-jump). NEW museum-favourite ("Find your favourite thing at
+  {name}"): museums had only the ghost-museum task, so kids' museums never came up. 50 templates now.
+- quest-maker.js: forecast() from Open-Meteo (free, no key; 7 days: WMO weather code, rain chance,
+  max temp). "Rainy" = rain/drizzle/showers/thunder code, or >= 70% chance unless it's snow (snow is
+  fun, not rainy). Rainy-day quests: only rain_ok tasks, one extra day trip (few walks work in rain),
+  and day trips may be close to the walking tasks (normally they keep 3 km from everything, which
+  keeps city-centre palaces out; in the rain the nearest roof is best). Dry quests unchanged.
+- Field app: weather card at the top of every generated quest's list (7 days, rainy days
+  highlighted, weekend underlined). Rain today, tomorrow or on the coming weekend ->
+  "🌧️ Rain expected on Sunday" + "☔ Make a rainy-day version" (slug <quest>-rainy, title ends ☔,
+  "Back to the dry quest" link). New quest screen: "☔ Rainy-day quest" checkbox.
+- Tested end-to-end in headless Edge with the real forecast (Olomouc: rain on Sunday).
+  Rainy Olomouc: train, Illík, pool Bohuňovice, Muzeum umění, WonderPark, observatory.
+
+Noticed (input for the task-quality topic): for toddlers Pevnost poznání (hands-on science museum)
+beats the art museum, and Kulíškov beats WonderPark: "notable in OSM" != "great for a 3-year-old".
+
+NEXT SESSION (my focus, "the core of the entire experience"): DISCUSS task selection + data sources.
+- What makes a good task for a 2-4 year old? Which current templates are weak or random?
+- Which sources beyond OSM: e.g. Wikidata/Wikipedia, eBird/iNaturalist, Mapy.cz, Google Places
+  (ratings, kid-friendly reviews), tourism boards / events, our own curated places list.
+- Concept before code: talk it through first, then build in small steps.
