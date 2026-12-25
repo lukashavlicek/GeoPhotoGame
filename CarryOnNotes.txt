@@ -366,7 +366,7 @@ Done this session:
 - quest_templates.json: added "tiers" (nearby 2.5 km, day_trip 30 km); every place type has a tier.
   Ponds stay nearby; lakes/reservoirs became a day-trip type. 12 day-trip place types: museum, zoo,
   lookout tower, castle, open-air museum, lake, swimming pool/water park, observatory, peak,
-  chairlift, cave, indoor playground. 14 new templates (now 47 templates, 25 place types).
+  chairlift, cave, indoor playground. 14 new templates (now 47 templates, 24 place types).
 - explore_places.py: centre by NAME via Nominatim (default "Valašské Meziříčí"; also accepts
   lat lng), each place type searched at its tier's radius, ★ marks notable places (wikidata/
   wikipedia tag), output grouped per tier, saved to output/places_<place-slug>.json.
@@ -391,3 +391,29 @@ Next session (choosing the quest):
 3. Pick a balanced mix (e.g. 5 nearby + 3 day trips + 2 along-the-way), varied, fitting season & ages.
 4. Write tasks.geojson for the field app (+ emoji from templates; along-the-way tasks have no pin).
 Later: "our own places" list for spots OSM lacks or mis-tags (sledging hill, Rožnov open-air museum).
+
+Later the same day (choosing the quest):
+- quest_templates.json: every place type has an "appeal" value (1-3) = how exciting it is for
+  T & E (zoo, chairlift, sledging hill 3; railway station, lookout tower 2.5; museum, peak, lake 1).
+  Tweak these to steer the quest.
+- NEW src/make_quest.py: reads output/places_<place>.json, keeps templates fitting season (from
+  today's date) and age (default 3), scores each place (appeal, special name_contains task,
+  named, notable, distance), picks greedily with one place per type and a minimum spacing
+  (250 m nearby, 3 km day trips; this also merges duplicate pieces of one bridge), adds
+  along-the-way tasks (season-specific first). Writes quests/<place>-<season>-<year>.geojson
+  (tasks.geojson with the Póvoa trip stays untouched) and a Folium map preview in output/.
+  Options: --season --age --nearby --day-trips --along --seed (alternative mix) --open.
+- FIRST QUEST (Valmez, winter, age 3): sv. Florián, wave at a train, slide at Dětské hřiště
+  1. máje, feed the ducks at Rožnovská Bečva, treat at Pekárna Anežka; day trips: chairlift
+  Ráztoka-Pustevny, ZOO Zlín-Lešná, Jurkovičova rozhledna; along the way: snow angel/snowman,
+  jump in the biggest puddle.
+- Preview opened as a file showed "Access blocked" tiles: browsers send no Referer for local files
+  and OSM blocks that (tested: no Referer -> 403 tile, localhost Referer -> real tile).
+  Fix: --open serves output/ on http://localhost:8000 and opens the browser; Ctrl+C stops it.
+  Run in the VS Code terminal:  .venv\Scripts\python.exe src\make_quest.py --open
+
+Next session (field app plays generated quests):
+1. Load a quest file instead of always tasks.geojson (e.g. index.html?quest=valasske-mezirici-winter-2026).
+2. Read the emoji from the task's properties (fallback to the old per-id list for Póvoa).
+3. Show along-the-way tasks (no geometry) in the list without a map pin.
+4. Then play the Valmez winter quest on weekend walks.

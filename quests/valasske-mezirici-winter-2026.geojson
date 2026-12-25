@@ -1,0 +1,197 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "name": "Valašské Meziříčí · winter 2026",
+    "centre": {
+      "label": "Valašské Meziříčí",
+      "lat": 49.4716056,
+      "lng": 17.971593
+    },
+    "season": "winter",
+    "age": 3
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "statue-florian-svaty-florian",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.971712,
+          49.471277
+        ]
+      },
+      "properties": {
+        "title": "Find sv. Florián with his water bucket",
+        "type": "spot-a-detail",
+        "emoji": "🧑‍🚒",
+        "tier": "nearby",
+        "place_name": "Svatý Florián",
+        "distance_km": 0.0,
+        "osm": "way/1569360319"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "train-wave-valasske-mezirici",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.960714,
+          49.474516
+        ]
+      },
+      "properties": {
+        "title": "Wave at a train",
+        "type": "go-to-place",
+        "emoji": "🚂",
+        "tier": "nearby",
+        "place_name": "Valašské Meziříčí",
+        "distance_km": 0.8,
+        "osm": "node/3266743007"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "playground-slide-detske-hriste-1-maje",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.972038,
+          49.468447
+        ]
+      },
+      "properties": {
+        "title": "Go down the slide",
+        "type": "go-to-place",
+        "emoji": "🛝",
+        "tier": "nearby",
+        "place_name": "Dětské hřiště 1. máje",
+        "distance_km": 0.4,
+        "osm": "way/762530422"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ducks-feed-roznovska-becva",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.96359,
+          49.471429
+        ]
+      },
+      "properties": {
+        "title": "Feed the ducks (oats or duck food)",
+        "type": "go-to-place",
+        "emoji": "🦆",
+        "tier": "nearby",
+        "place_name": "Rožnovská Bečva",
+        "distance_km": 0.6,
+        "osm": "way/1524915614"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bakery-treat-pekarna-anezka",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.970475,
+          49.473833
+        ]
+      },
+      "properties": {
+        "title": "Pick a treat for everyone at Pekárna Anežka",
+        "type": "go-to-place",
+        "emoji": "🥐",
+        "tier": "nearby",
+        "place_name": "Pekárna Anežka",
+        "distance_km": 0.3,
+        "osm": "node/6302241358"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "chairlift-ride-raztoka-pustevny",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.257003,
+          49.495121
+        ]
+      },
+      "properties": {
+        "title": "Ride the chairlift up the mountain",
+        "type": "go-to-place",
+        "emoji": "🚡",
+        "tier": "day_trip",
+        "place_name": "Ráztoka - Pustevny",
+        "distance_km": 20.8,
+        "osm": "way/34598136"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "zoo-biggest-zoo-zlin-lesna",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.716684,
+          49.276341
+        ]
+      },
+      "properties": {
+        "title": "Find the biggest animal at ZOO Zlín - Lešná",
+        "type": "spot-a-detail",
+        "emoji": "🦒",
+        "tier": "day_trip",
+        "place_name": "ZOO Zlín - Lešná",
+        "distance_km": 28.5,
+        "osm": "way/56023044"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tower-climb-jurkovicova-rozhledna",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.158722,
+          49.462394
+        ]
+      },
+      "properties": {
+        "title": "Climb Jurkovičova rozhledna and wave at the world below",
+        "type": "go-to-place",
+        "emoji": "🗼",
+        "tier": "day_trip",
+        "place_name": "Jurkovičova rozhledna",
+        "distance_km": 13.6,
+        "osm": "way/196689974"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "snow-angel",
+      "geometry": null,
+      "properties": {
+        "title": "Make a snow angel or build a tiny snowman",
+        "type": "go-to-place",
+        "emoji": "⛄",
+        "tier": "along_the_way"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "puddle-jump",
+      "geometry": null,
+      "properties": {
+        "title": "Jump in the biggest puddle",
+        "type": "go-to-place",
+        "emoji": "💦",
+        "tier": "along_the_way"
+      }
+    }
+  ]
+}
