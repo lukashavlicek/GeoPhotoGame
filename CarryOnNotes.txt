@@ -360,7 +360,7 @@ Next session:
 
 
 ---------------------------
-26.12.26 (day-trip session)
+25.12.26 (later: day-trip session)
 ---------------------------
 Done this session:
 - quest_templates.json: added "tiers" (nearby 2.5 km, day_trip 30 km); every place type has a tier.
