@@ -357,3 +357,37 @@ Next session:
    castle, pool, lake, open-air museum, observatory).
 2. Search each tier at its own radius; look at what the 30 km region really offers.
 3. Then ranking, merging duplicates, and picking a balanced quest.
+
+
+---------------------------
+26.12.26 (day-trip session)
+---------------------------
+Done this session:
+- quest_templates.json: added "tiers" (nearby 2.5 km, day_trip 30 km); every place type has a tier.
+  Ponds stay nearby; lakes/reservoirs became a day-trip type. 12 day-trip place types: museum, zoo,
+  lookout tower, castle, open-air museum, lake, swimming pool/water park, observatory, peak,
+  chairlift, cave, indoor playground. 14 new templates (now 47 templates, 25 place types).
+- explore_places.py: centre by NAME via Nominatim (default "Valašské Meziříčí"; also accepts
+  lat lng), each place type searched at its tier's radius, ★ marks notable places (wikidata/
+  wikipedia tag), output grouped per tier, saved to output/places_<place-slug>.json.
+  Run: python src/explore_places.py "Rožnov pod Radhoštěm"
+
+Valmez result: 2189 places. Highlights: ZOO Zlín-Lešná (28.5 km), llama enclosure (2.1 km),
+Jurkovičova rozhledna (13.6 km), Štramberská trúba, Zámek Žerotínů + Zámek Kinských Krásno,
+Ráztoka-Pustevny chairlift (20.8 km), cave Šipka, Hvězdárna Vsetín, indoor pool in Valmez (1.2 km),
+Rybník v Podlesí (pond, 1.6 km).
+
+Learned:
+- ★ (wikidata/wikipedia) is a good "worth a trip" signal for destinations, meaningless for
+  nearby things like streams.
+- Tagging is inconsistent: open-air museum 0 (Valašské muzeum v přírodě probably tagged as a
+  plain museum, maybe the "Český svaz muzeí v přírodě" entry at 12.8 km); the Valmez
+  observatory is missing. Indoor playgrounds (leisure=indoor_play) are rarely tagged.
+- Lakes 911 and peaks 823: mostly tiny ponds / small hills -> ranking needed.
+
+Next session (choosing the quest):
+1. Merge duplicates (e.g. one footbridge mapped as several pieces).
+2. Rank: day trips -> notable first; nearby -> named and close to the centre.
+3. Pick a balanced mix (e.g. 5 nearby + 3 day trips + 2 along-the-way), varied, fitting season & ages.
+4. Write tasks.geojson for the field app (+ emoji from templates; along-the-way tasks have no pin).
+Later: "our own places" list for spots OSM lacks or mis-tags (sledging hill, Rožnov open-air museum).
