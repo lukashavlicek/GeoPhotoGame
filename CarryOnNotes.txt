@@ -527,7 +527,13 @@ Feedback / priorities for later (my words: "give this a lot of attention"):
   (weather), Wikidata/Wikipedia (stories, notability), Mapy.cz (Czech POIs, needs a key),
   tourism-board event lists, Google Places (ratings, costs money). Give this its own sessions.
 
+Later the same session:
+- "Add my own task": "＋ Add my own task" button under the list (then tap the map), or long-press
+  the map directly -> type the task -> ⭐ pin in a "My own tasks" group. 🔄 on an own task only
+  offers removing it. Generated quests only (not Póvoa). Saved in the phone copy of the quest.
+- Tested end-to-end in headless Edge (add by button, add by long-press, remove, Póvoa unchanged).
+=> The in-app milestone is complete: make quests on the phone, choose distances, swap/remove/add tasks.
+
 Still open from the plan:
-- Add your own task (long-press on the map + text).
 - Weather: Open-Meteo forecast + rain/dry/indoor tags on templates -> rainy-day set.
 - Python make_quest has --include/--exclude; the app has swap/remove instead.

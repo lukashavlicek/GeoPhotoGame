@@ -271,6 +271,31 @@
     }
     .task-card.done .task-swap { display: none; }
 
+    #btn-own {
+      display: block;
+      width: 100%;
+      margin: 10px 0 8px;
+      background: transparent;
+      color: var(--ocean);
+      border: 1.5px dashed var(--sand-dark);
+    }
+    #own-hint {
+      display: none;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      background: var(--ocean);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    #own-hint.on { display: block; }
+    #map { position: relative; }
+
     /* ── Swap sheet ── */
     #swap {
       display: none;
@@ -403,7 +428,7 @@
   <div id="progress-track"><div id="progress-fill"></div></div>
 </div>
 
-<div id="map"></div>
+<div id="map"><div id="own-hint">Tap the map where your task is</div></div>
 
 <div id="checklist-wrapper">
   <div id="checklist"></div>
@@ -466,7 +491,7 @@ const LOCAL_QUEST_PREFIX = 'geophoto-quest:';
 // and photo names from the summer trip are not lost.
 const STORAGE_KEY = QUEST ? `geophoto-completions:${QUEST}` : 'geophoto-completions';
 
-const TIER_LABELS = { nearby: 'Nearby', day_trip: 'Day trips', along_the_way: 'Along the way' };
+const TIER_LABELS = { nearby: 'Nearby', day_trip: 'Day trips', along_the_way: 'Along the way', own: 'My own tasks' };
 
 // Emoji for the Póvoa tasks, which predate emojis in the task file. Generated quests carry their own.
 const TASK_EMOJI = {
@@ -802,6 +827,7 @@ loadQuest()
     }
     buildMap();
     buildChecklist();
+    if (QUEST) addOwnTaskButton();
     updateHeader();
   })
   .catch(err => {
@@ -839,6 +865,44 @@ document.getElementById('btn-reset').addEventListener('click', () => {
   });
 });
 
+// ── Add my own task ──
+// Tap "＋ Add my own task", then tap the map; or long-press the map directly. The quest is then
+// saved on this phone, like any edited quest.
+let placingOwnTask = false;
+
+function addOwnTaskButton() {
+  const btn = document.createElement('button');
+  btn.id = 'btn-own';
+  btn.textContent = '＋ Add my own task';
+  btn.addEventListener('click', () => {
+    placingOwnTask = true;
+    document.getElementById('own-hint').classList.add('on');
+    document.getElementById('map').scrollIntoView({ behavior: 'smooth' });
+  });
+  document.getElementById('checklist').appendChild(btn);
+}
+
+function addOwnTask(latlng) {
+  placingOwnTask = false;
+  document.getElementById('own-hint').classList.remove('on');
+  const text = (prompt('What is the task? e.g. "Find the red door"') || '').trim();
+  if (!text) return;
+  const centre = questData.properties && questData.properties.centre;
+  questData.features.push({
+    type: 'Feature',
+    id: `own-${Date.now()}`,
+    geometry: { type: 'Point', coordinates: [+latlng.lng.toFixed(6), +latlng.lat.toFixed(6)] },
+    properties: {
+      title: text, type: 'go-to-place', emoji: '⭐', tier: 'own',
+      distance_km: centre ? Math.round(QuestMaker.haversineM(centre.lat, centre.lng, latlng.lat, latlng.lng) / 100) / 10 : null
+    }
+  });
+  saveEditedQuest();
+}
+
+map.on('click', e => { if (placingOwnTask) addOwnTask(e.latlng); });
+map.on('contextmenu', e => { if (QUEST && questData) addOwnTask(e.latlng); });   // long-press on phones
+
 // ── Swap or remove one task ──
 // An edited quest is saved on this phone (like a quest made in the app). For a quest that came
 // from the quests/ folder this makes a phone copy; deleting it under My quests brings back the original.
@@ -869,6 +933,10 @@ async function openSwap(taskId) {
     questData.features = questData.features.filter(f => f.id !== taskId);
     saveEditedQuest();
   };
+  if (task.properties.tier === 'own') {
+    status.textContent = 'This is your own task: you can remove it.';
+    return;
+  }
   try {
     status.textContent = 'Looking for alternatives …';
     const templates = await loadTemplates();
