@@ -458,3 +458,41 @@ Next steps:
 2. Note what to change (tasks too hard/easy, places that don't exist, missing ideas).
 3. Later: "our own places" list (sledging hill, Rožnov open-air museum), a winter Valmez book.
 4. Waiting for the Peecho book.
+
+
+---------------------------
+25.12.26 (later: Olomouc quest)
+---------------------------
+Why: playing around Valmez feels a bit boring, and the phone experience looks the same as Póvoa
+(all generation happens on the laptop). Olomouc (40 min away) is new and still our own family (D13).
+
+Done this session:
+- Explored Olomouc (2372 places). Highlights: bronze turtle "želva" at Arion's fountain, ZOO Olomouc
+  (7.7 km), Rozhledna Božka (9.9 km), Kulíškov indoor playground (0.2 km), Aquapark (3 km).
+- quest_templates.json: new templates "statue-turtle" (🐢 pat the bronze turtle) and "fountain-named".
+- make_quest.py:
+  - nearby spacing 250 m -> 120 m (dense old towns were over-filtered; Valmez quest unchanged)
+  - NEW --include TYPE (repeatable): always pick one place of that type, e.g. indoor_play.
+    Needed because indoor playgrounds are rarely "notable" in OSM, so --exclude alone just let the
+    next best day trip (castle, chairlift) take the slot.
+  - along-the-way tasks OFF by default (felt random for now); --along 2 brings them back.
+    Maybe revisit them later in the app.
+- Olomouc quest (quests/olomouc-winter-2026.geojson), made with:
+    .venv\Scripts\python.exe src\make_quest.py "Olomouc" --nearby 6 --exclude Bohunovice --include indoor_play
+  Nearby: turtle, wave at a train, ducks (Mlýnský potok), slide (Dopravní hřiště), treat at Chlebíčky,
+  stick from the bridge. Day trips: Kulíškov, ZOO Olomouc, Rozhledna Božka.
+  Phone: https://lukashavlicek.github.io/GeoPhotoGame/index.html?quest=olomouc-winter-2026
+- Valmez quest regenerated without along-the-way tasks (same 8 places).
+
+Gotchas learned:
+- Every make_quest run OVERWRITES the quest file: always re-run with the full options.
+- View the field app on the laptop: .venv\Scripts\python.exe -m http.server 8000, then
+  http://localhost:8000/index.html?quest=olomouc-winter-2026 (Ctrl+F5 to skip the browser's cache).
+- "Chlebíčky" is tagged as a bakery but is probably an open-sandwich shop (--exclude Chlebicky if needed).
+
+Next (agreed plan):
+1. Quest maker IN THE APP (JS in the browser, 2-3 sessions): "New quest" screen with place name or
+   "use my location", two radius sliders (walks ~1-5 km, day trips ~10-80 km), generated on the
+   phone via Nominatim + Overpass. This is what makes it feel different from Póvoa.
+2. Edit tasks in the app: swap ("give me another"), delete, add your own (long-press on the map).
+3. Weather: Open-Meteo forecast + rain/dry/indoor tags on templates -> rainy-day set.

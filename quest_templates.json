@@ -60,6 +60,8 @@
     { "id": "train-carriages",   "places": ["railway_station"], "text": "Count the train's carriages",                   "type": "find-and-count", "emoji": "🚃", "ages": [3, 6], "seasons": ["any"] },
     { "id": "statue-florian",    "places": ["statue"],        "name_contains": "Florián", "text": "Find sv. Florián with his water bucket", "type": "spot-a-detail", "emoji": "🧑‍🚒", "ages": [2, 8], "seasons": ["any"] },
     { "id": "statue-pose",       "places": ["statue"],        "text": "Find {name} and copy the pose",                   "type": "spot-a-detail",  "emoji": "🗿", "ages": [2, 6], "seasons": ["any"] },
+    { "id": "statue-turtle",     "places": ["statue"],        "name_contains": "želva", "text": "Find the bronze turtle and give it a pat", "type": "spot-a-detail", "emoji": "🐢", "ages": [2, 8], "seasons": ["any"] },
+    { "id": "fountain-named",    "places": ["fountain"],      "text": "Find {name}",                                     "type": "go-to-place",    "emoji": "⛲", "ages": [2, 8], "seasons": ["any"] },
     { "id": "fountain-find",     "places": ["fountain"],      "text": "Find the fountain",                               "type": "go-to-place",    "emoji": "⛲", "ages": [2, 5], "seasons": ["any"] },
     { "id": "bakery-treat",      "places": ["bakery"],        "text": "Pick a treat for everyone at {name}",             "type": "go-to-place",    "emoji": "🥐", "ages": [2, 8], "seasons": ["any"] },
     { "id": "ice-cream",         "places": ["ice_cream"],     "text": "Choose an ice cream flavour at {name}",           "type": "go-to-place",    "emoji": "🍦", "ages": [2, 8], "seasons": ["spring", "summer"] },

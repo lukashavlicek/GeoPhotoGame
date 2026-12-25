@@ -1,0 +1,195 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "name": "Olomouc · winter 2026",
+    "centre": {
+      "label": "Olomouc",
+      "lat": 49.5940567,
+      "lng": 17.251143
+    },
+    "season": "winter",
+    "age": 3
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "indoor-play-kuliskov",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.250002,
+          49.595223
+        ]
+      },
+      "properties": {
+        "title": "Climb, slide and bounce at Kulíškov",
+        "type": "go-to-place",
+        "emoji": "🤸",
+        "tier": "day_trip",
+        "place_name": "Kulíškov",
+        "distance_km": 0.2,
+        "osm": "node/12289021500"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "statue-turtle-zelva",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.251014,
+          49.593472
+        ]
+      },
+      "properties": {
+        "title": "Find the bronze turtle and give it a pat",
+        "type": "spot-a-detail",
+        "emoji": "🐢",
+        "tier": "nearby",
+        "place_name": "želva",
+        "distance_km": 0.1,
+        "osm": "node/6565089653"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "train-wave-olomouc-mesto",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.241231,
+          49.594071
+        ]
+      },
+      "properties": {
+        "title": "Wave at a train",
+        "type": "go-to-place",
+        "emoji": "🚂",
+        "tier": "nearby",
+        "place_name": "Olomouc město",
+        "distance_km": 0.7,
+        "osm": "node/5652249075"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ducks-feed-mlynsky-potok",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.256064,
+          49.593461
+        ]
+      },
+      "properties": {
+        "title": "Feed the ducks (oats or duck food)",
+        "type": "go-to-place",
+        "emoji": "🦆",
+        "tier": "nearby",
+        "place_name": "Mlýnský potok",
+        "distance_km": 0.4,
+        "osm": "way/84072704"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "playground-slide-dopravni-hriste",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.245725,
+          49.599019
+        ]
+      },
+      "properties": {
+        "title": "Go down the slide",
+        "type": "go-to-place",
+        "emoji": "🛝",
+        "tier": "nearby",
+        "place_name": "Dopravní hřiště",
+        "distance_km": 0.7,
+        "osm": "way/256056345"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bakery-treat-chlebicky",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.25195,
+          49.595068
+        ]
+      },
+      "properties": {
+        "title": "Pick a treat for everyone at Chlebíčky",
+        "type": "go-to-place",
+        "emoji": "🥐",
+        "tier": "nearby",
+        "place_name": "Chlebíčky",
+        "distance_km": 0.1,
+        "osm": "node/13108877099"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bridge-stick-most-pruchod",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.244039,
+          49.596368
+        ]
+      },
+      "properties": {
+        "title": "Drop a stick from the bridge and run to see it come out the other side",
+        "type": "go-to-place",
+        "emoji": "🌉",
+        "tier": "nearby",
+        "place_name": "most - průchod",
+        "distance_km": 0.6,
+        "osm": "way/1486914448"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "zoo-biggest-zoo-olomouc",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.338102,
+          49.634942
+        ]
+      },
+      "properties": {
+        "title": "Find the biggest animal at ZOO Olomouc",
+        "type": "spot-a-detail",
+        "emoji": "🦒",
+        "tier": "day_trip",
+        "place_name": "ZOO Olomouc",
+        "distance_km": 7.7,
+        "osm": "way/83704637"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tower-climb-rozhledna-bozka",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.387566,
+          49.585197
+        ]
+      },
+      "properties": {
+        "title": "Climb Rozhledna Božka and wave at the world below",
+        "type": "go-to-place",
+        "emoji": "🗼",
+        "tier": "day_trip",
+        "place_name": "Rozhledna Božka",
+        "distance_km": 9.9,
+        "osm": "node/9879815784"
+      }
+    }
+  ]
+}

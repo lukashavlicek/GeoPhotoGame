@@ -38,7 +38,7 @@ OUTPUT_DIR = ROOT_DIR / "output"
 QUESTS_DIR = ROOT_DIR / "quests"
 
 DEFAULT_AGE = 3  # T & E, winter 2026/27
-MIN_SPACING_M = {"nearby": 250, "day_trip": 3000}  # no two picks closer than this
+MIN_SPACING_M = {"nearby": 120, "day_trip": 3000}  # no two picks closer than this (also merges pieces of one place)
 # Score weights. Appeal (per place type, in quest_templates.json) matters most.
 W_APPEAL, W_SPECIAL, W_NAMED, W_NOTABLE = 2.0, 3.0, 1.0, {"nearby": 0.5, "day_trip": 3.0}
 DISTANCE_PENALTY_PER_KM = {"nearby": 1.0, "day_trip": 0.02}  # walks should be short; drives can be long
@@ -178,11 +178,13 @@ def main():
     parser.add_argument("--age", type=int, default=DEFAULT_AGE)
     parser.add_argument("--nearby", type=int, default=5)
     parser.add_argument("--day-trips", type=int, default=3)
-    parser.add_argument("--along", type=int, default=2)
+    parser.add_argument("--along", type=int, default=0, help="along-the-way tasks (off for now; try --along 2)")
     parser.add_argument("--seed", type=int, default=None, help="shuffle similar-scoring picks for an alternative quest")
     parser.add_argument("--open", action="store_true", help="show the map preview in the browser")
     parser.add_argument("--exclude", action="append", default=[], metavar="WHAT",
                         help="leave out a place type (zoo), task id (train-wave) or part of a place name (Lešná); repeatable")
+    parser.add_argument("--include", action="append", default=[], metavar="TYPE",
+                        help="always pick one place of this type, e.g. indoor_play; repeatable")
     args = parser.parse_args()
 
     places_file = OUTPUT_DIR / f"places_{slug(args.place)}.json"
@@ -200,9 +202,15 @@ def main():
         plain(e) in plain(p["name"]) for p in places)]
     if unknown:
         print(f"note: --exclude {', '.join(unknown)} matched nothing (check the spelling)\n")
+    bad = [t for t in args.include if t not in place_types]
+    if bad:
+        sys.exit(f"--include {', '.join(bad)}: unknown place type. Known: {', '.join(place_types)}")
     cands = candidates(places, place_types, templates, args.season, args.age, rng, args.exclude)
-    chosen = pick(cands, "nearby", args.nearby, [])
-    chosen += pick(cands, "day_trip", args.day_trips, chosen)
+    chosen = []
+    for type_name in args.include:  # wished-for types first, then the best of the rest
+        chosen += pick([c for c in cands if c["type"] == type_name], place_types[type_name]["tier"], 1, chosen)
+    for tier_name, count in (("nearby", args.nearby), ("day_trip", args.day_trips)):
+        chosen += pick(cands, tier_name, count - sum(c["tier"] == tier_name for c in chosen), chosen)
     along = pick_along_the_way(templates, args.season, args.age, args.along, random.Random(args.seed or 0),
                                args.exclude)
 
@@ -225,7 +233,8 @@ def main():
             title = c["template"]["text"].replace("{name}", c["place"]["name"])
             where = c["place"]["name"] or place_types[c["type"]]["label"].lower()
             print(f"    {c['template']['emoji']}  {title}   [{where}, {c['place']['distance_m'] / 1000:.1f} km]")
-    print("  Along the way")
+    if along:
+        print("  Along the way")
     for t in along:
         print(f"    {t['emoji']}  {t['text']}")
     print(f"\nwrote {quest_path}\nmap preview: {preview_path}")

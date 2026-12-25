@@ -170,28 +170,6 @@
         "distance_km": 13.6,
         "osm": "way/196689974"
       }
-    },
-    {
-      "type": "Feature",
-      "id": "snow-angel",
-      "geometry": null,
-      "properties": {
-        "title": "Make a snow angel or build a tiny snowman",
-        "type": "go-to-place",
-        "emoji": "⛄",
-        "tier": "along_the_way"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "puddle-jump",
-      "geometry": null,
-      "properties": {
-        "title": "Jump in the biggest puddle",
-        "type": "go-to-place",
-        "emoji": "💦",
-        "tier": "along_the_way"
-      }
     }
   ]
 }
