@@ -417,3 +417,14 @@ Next session (field app plays generated quests):
 2. Read the emoji from the task's properties (fallback to the old per-id list for Póvoa).
 3. Show along-the-way tasks (no geometry) in the list without a map pin.
 4. Then play the Valmez winter quest on weekend walks.
+5. Add a "leave things out" option to make_quest.py, e.g. --exclude zoo or --exclude "ZOO Zlín - Lešná"
+   (by place type or place name), for real alternative quests ("we've done the zoo").
+
+Exploring alternatives today (run in the VS Code terminal, project folder):
+  .venv\Scripts\python.exe src\make_quest.py --seed 1 --open        (only shuffles near-equal picks:
+                                                                     in practice the lookout tower +
+                                                                     along-the-way tasks change)
+  .venv\Scripts\python.exe src\make_quest.py --nearby 8 --day-trips 5 --open   (shows more places)
+  .venv\Scripts\python.exe src\make_quest.py --season summer --open
+  or edit appeal values in quest_templates.json.
+  Each run overwrites quests/<place>-<season>-<year>.geojson; run once without options to restore.
