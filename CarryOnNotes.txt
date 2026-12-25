@@ -294,3 +294,39 @@ Next steps:
 3. Pick ~5 well-spread places -> write tasks.geojson -> load in the field app.
 4. Play the Valmez winter quest on weekend walks.
 5. Wait for the Peecho book to arrive.
+
+
+---------------------------
+25.12.26
+---------------------------
+Decided (D13 in CLAUDE.md): the quest maker is a POC for our own family first. Task content is
+written for T & E (ages 2-4) and tested in Valmez; every template carries an age range so other
+ages can be added later. Bigger picture only after the Valmez quest works, then 1-2 friend families.
+
+Task ideas agreed ("go with these"). Two kinds of tasks:
+A) PLACE tasks (from OSM):
+   pond/river: feed the ducks (oats/duck food), count the ducks, throw a stone and hear the splash
+   bridge: drop a stick and run to see it come out the other side; shout hello and hear the echo
+   forest/woods: find the biggest stick, hug the thickest tree, peekaboo behind a tree
+   park/meadow: roll down a hill, run to the big tree and back
+   sledging hill (OSM piste:type=sled): sledge down together, climb up all by yourself
+   playground: go down the slide, swing as high as the sky
+   railway station: wave at a train, count the carriages
+   statue: find sv. Florián with his water bucket, copy the statue's pose
+   bakery: pick a treat for everyone
+   ghost museum: find a friendly ghost
+B) ALONG-THE-WAY tasks (anywhere, tagged by season):
+   action: fill the truck with rocks/pinecones/snow, jump in the biggest puddle, crack frozen
+           puddles, collect three different leaves/sticks/stones
+   winter nature: spot a bird's nest (bare trees!), animal footprints in snow, dragon breath,
+           find an icicle, birdwatching at a feeder / count crows
+   for the book: snow angel or tiny snowman, photo of your shadow
+Typical winter quest: 3-4 place tasks + 1-2 along-the-way tasks.
+
+Next session:
+1. Create the template file (task text, place category or "along the way", age range, season).
+2. Teach explore_places.py the new place types: bridges, forests/woods, meadows, sledging hills.
+
+Later (parked, don't let it grow now): look at data sources beyond OSM, e.g. eBird / iNaturalist
+(birds & wildlife near a point), Open-Meteo (free weather -> pick rain or snow tasks), Wikidata /
+Wikipedia (stories behind landmarks), Mapy.cz (richer Czech POIs, needs an API key).

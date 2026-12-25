@@ -184,6 +184,11 @@ Each task is a GeoJSON Point feature:
   PDF backend stored photos as raw pixels (211 MB); reportlab keeps JPEG compression (~42 MB).
 - **D12 — OpenStreetMap tiles, not CARTO (Dec 2026).** CARTO's free basemaps now need an API key.
   OSM needs a descriptive User-Agent and caching (tile usage policy) and an attribution line.
+- **D13 — Build the quest maker as a POC for our own family first (Dec 2026).** Task content is
+  written for T & E (ages 2–4) and tested on real walks in Valmez. The structure stays general:
+  every task template carries an age range, so other ages are just more templates later.
+  Designing for "all families" now would be guesswork and invites overthinking. Trigger for the
+  bigger picture: once the Valmez quest works, try it with 1–2 friend families with other ages.
 
 ---
 
