@@ -153,6 +153,18 @@
     .badge-find-and-count { background: #fef3c7; color: #92400e; }
     .badge-spot-a-detail  { background: #fce7f3; color: #9d174d; }
     .task-card.done .type-badge { background: #e5e5e5; color: #aaa; }
+    .task-distance { margin-left: 6px; font-size: 0.72rem; color: var(--text-muted); }
+
+    /* Group headings in generated quests: Nearby / Day trips / Along the way */
+    .tier-heading {
+      margin: 12px 4px 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .tier-heading:first-child { margin-top: 2px; }
 
     /* Checkbox column */
     .task-check {
@@ -293,8 +305,18 @@
 </div>
 
 <script>
-const STORAGE_KEY = 'geophoto-completions';
+// ── Which quest? ──
+// index.html                     → the original Póvoa trip (tasks.geojson)
+// index.html?quest=<name>        → a generated quest from quests/<name>.geojson
+const QUEST = (new URLSearchParams(location.search).get('quest') || '').replace(/[^a-z0-9-]/g, '');
+const TASKS_URL = QUEST ? `./quests/${QUEST}.geojson` : './tasks.geojson';
+// Each quest keeps its own progress on the phone. Póvoa keeps the original key so the ticks
+// and photo names from the summer trip are not lost.
+const STORAGE_KEY = QUEST ? `geophoto-completions:${QUEST}` : 'geophoto-completions';
 
+const TIER_LABELS = { nearby: 'Nearby', day_trip: 'Day trips', along_the_way: 'Along the way' };
+
+// Emoji for the Póvoa tasks, which predate emojis in the task file. Generated quests carry their own.
 const TASK_EMOJI = {
   'cafe-pastel':       '☕',
   'brazil-sign':       '🌊',
@@ -333,8 +355,14 @@ function saveCompletions() {
 
 function isDone(id) { return Boolean(completions[id]); }
 
+function emojiFor(task) {
+  return (task.properties && task.properties.emoji) || TASK_EMOJI[task.id] || '📍';
+}
+
+function hasPin(task) { return Boolean(task.geometry && task.geometry.coordinates); }
+
 function updateHeader() {
-  const done = Object.keys(completions).length;
+  const done = tasks.filter(t => isDone(t.id)).length;
   const total = tasks.length;
   document.getElementById('count').textContent = `${done} / ${total} done`;
   document.getElementById('progress-fill').style.width = total ? `${(done / total) * 100}%` : '0%';
@@ -362,8 +390,8 @@ if (navigator.geolocation) {
   }, () => {}, { enableHighAccuracy: true, maximumAge: 10000 });
 }
 
-function taskIcon(taskId, done) {
-  const emoji = TASK_EMOJI[taskId] || '📍';
+function taskIcon(task, done) {
+  const emoji = emojiFor(task);
   const bg = done ? 'rgba(220,220,215,0.9)' : 'rgba(255,255,255,0.95)';
   const shadow = done ? '0 1px 3px rgba(0,0,0,0.15)' : '0 2px 6px rgba(0,0,0,0.28)';
   const op = done ? '0.55' : '1';
@@ -452,9 +480,11 @@ function markDone(taskId) {
   saveCompletions();
   updateHeader();
 
-  // Update marker
-  markers[taskId].setIcon(taskIcon(taskId, true));
-  markers[taskId].closePopup();
+  // Update marker (along-the-way tasks have none)
+  if (markers[taskId]) {
+    markers[taskId].setIcon(taskIcon(task, true));
+    markers[taskId].closePopup();
+  }
 
   // Update card
   const card = document.querySelector(`.task-card[data-id="${taskId}"]`);
@@ -468,10 +498,10 @@ function markDone(taskId) {
 
 // ── Build map markers ──
 function buildMap() {
-  tasks.forEach(task => {
+  tasks.filter(hasPin).forEach(task => {
     const id = task.id;
     const [lng, lat] = task.geometry.coordinates;
-    const marker = L.marker([lat, lng], { icon: taskIcon(id, isDone(id)) }).addTo(map);
+    const marker = L.marker([lat, lng], { icon: taskIcon(task, isDone(id)) }).addTo(map);
 
     marker.bindPopup(() => {
       const wrap = document.createElement('div');
@@ -479,7 +509,7 @@ function buildMap() {
 
       const em = document.createElement('span');
       em.className = 'popup-emoji';
-      em.textContent = TASK_EMOJI[id] || '📍';
+      em.textContent = emojiFor(task);
 
       const ttl = document.createElement('div');
       ttl.className = 'popup-title';
@@ -497,13 +527,32 @@ function buildMap() {
 
     markers[id] = marker;
   });
+
+  // Generated quests start zoomed on the walkable tasks; day trips are a pinch-zoom away.
+  // (The Póvoa trip keeps its original fixed view.)
+  const pinned = tasks.filter(hasPin);
+  const nearby = pinned.filter(t => t.properties.tier === 'nearby');
+  const focus = nearby.length ? nearby : pinned;
+  if (QUEST && focus.length) {
+    const bounds = L.latLngBounds(focus.map(t => [t.geometry.coordinates[1], t.geometry.coordinates[0]]));
+    map.fitBounds(bounds, { padding: [30, 30], maxZoom: 16 });
+  }
 }
 
 // ── Build checklist ──
 function buildChecklist() {
   const list = document.getElementById('checklist');
+  let currentTier = null;
   tasks.forEach(task => {
     const id = task.id;
+    const tier = task.properties.tier;
+    if (tier && tier !== currentTier) {
+      const heading = document.createElement('div');
+      heading.className = 'tier-heading';
+      heading.textContent = TIER_LABELS[tier] || tier;
+      list.appendChild(heading);
+      currentTier = tier;
+    }
     const done = isDone(id);
     const props = task.properties;
     const badge = BADGE[props.type] || BADGE['go-to-place'];
@@ -514,7 +563,7 @@ function buildChecklist() {
 
     const emojiEl = document.createElement('div');
     emojiEl.className = 'task-emoji';
-    emojiEl.textContent = TASK_EMOJI[id] || '📍';
+    emojiEl.textContent = emojiFor(task);
 
     const body = document.createElement('div');
     body.className = 'task-body';
@@ -528,6 +577,12 @@ function buildChecklist() {
     badgeEl.textContent = badge.label;
 
     body.append(title, badgeEl);
+    if (tier === 'day_trip' && props.distance_km != null) {
+      const dist = document.createElement('span');
+      dist.className = 'task-distance';
+      dist.textContent = `${props.distance_km} km away`;
+      body.appendChild(dist);
+    }
 
     const check = document.createElement('div');
     check.className = 'task-check';
@@ -543,8 +598,9 @@ function buildChecklist() {
     card.append(main, photoSection);
     if (done) renderPhotoSection(card, id);
 
-    // tap card → fly to pin on map
+    // tap card → fly to pin on map (along-the-way tasks have no pin)
     card.addEventListener('click', () => {
+      if (!hasPin(task)) return;
       const [lng, lat] = task.geometry.coordinates;
       map.setView([lat, lng], Math.max(map.getZoom(), 16), { animate: true });
       markers[id].openPopup();
@@ -563,10 +619,18 @@ function buildChecklist() {
 // ── Load & init ──
 loadCompletions();
 
-fetch('./tasks.geojson')
-  .then(r => r.json())
+fetch(TASKS_URL)
+  .then(r => {
+    if (!r.ok) throw new Error(`no quest called "${QUEST}"`);
+    return r.json();
+  })
   .then(data => {
     tasks = data.features;
+    const questName = data.properties && data.properties.name;
+    if (questName) {
+      document.querySelector('#header h1').textContent = questName;
+      document.title = questName;
+    }
     buildMap();
     buildChecklist();
     updateHeader();
@@ -580,7 +644,7 @@ document.getElementById('btn-export').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(Object.values(completions), null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'completion-log.json';
+  a.download = QUEST ? `completion-log-${QUEST}.json` : 'completion-log.json';
   a.click();
 });
 
@@ -593,8 +657,10 @@ document.getElementById('btn-reset').addEventListener('click', () => {
   localStorage.removeItem(STORAGE_KEY);
   updateHeader();
   tasks.forEach(task => {
-    markers[task.id].setIcon(taskIcon(task.id, false));
-    markers[task.id].closePopup();
+    if (markers[task.id]) {
+      markers[task.id].setIcon(taskIcon(task, false));
+      markers[task.id].closePopup();
+    }
     const card = document.querySelector(`.task-card[data-id="${task.id}"]`);
     if (card) {
       card.classList.remove('done', 'flash');

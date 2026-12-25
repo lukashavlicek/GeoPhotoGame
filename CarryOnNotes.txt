@@ -428,3 +428,33 @@ Exploring alternatives today (run in the VS Code terminal, project folder):
   .venv\Scripts\python.exe src\make_quest.py --season summer --open
   or edit appeal values in quest_templates.json.
   Each run overwrites quests/<place>-<season>-<year>.geojson; run once without options to restore.
+
+
+---------------------------
+25.12.26 (later: field app plays generated quests)
+---------------------------
+Done this session:
+- index.html (field app):
+  - index.html?quest=<name> loads quests/<name>.geojson; plain index.html still loads the Póvoa trip.
+  - Each quest keeps its own progress on the phone (localStorage key per quest); Póvoa keeps the
+    original key, so the summer ticks and photo names are not lost.
+  - Emoji read from the quest file (Póvoa falls back to the old per-id list).
+  - Along-the-way tasks (no geometry) appear in the list without a map pin.
+  - List grouped under "Nearby / Day trips / Along the way"; day trips show "xx km away".
+  - Header + browser title show the quest name; generated quests start zoomed on nearby tasks.
+  - Export downloads completion-log-<quest>.json for generated quests.
+  - Tested in headless Edge: Valmez quest = 10 tasks, 8 pins, 3 headings; Póvoa unchanged (8 tasks).
+- make_quest.py: --exclude WHAT (repeatable) leaves out a place type (zoo), a task id (train-wave)
+  or part of a place name (Lesna = Lešná; accents and case ignored); warns if nothing matched.
+  Example: .venv\Scripts\python.exe src\make_quest.py --exclude zoo --exclude Pustevny --open
+  (each run overwrites the quest file in quests/; commit only the version you want to play)
+
+PLAY THE VALMEZ QUEST on the phone:
+  https://lukashavlicek.github.io/GeoPhotoGame/index.html?quest=valasske-mezirici-winter-2026
+  (tip: add it to the home screen)
+
+Next steps:
+1. Play it on weekend walks with T & E: tick tasks, attach photos, see what works and what doesn't.
+2. Note what to change (tasks too hard/easy, places that don't exist, missing ideas).
+3. Later: "our own places" list (sledging hill, Rožnov open-air museum), a winter Valmez book.
+4. Waiting for the Peecho book.

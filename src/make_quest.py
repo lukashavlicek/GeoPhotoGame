@@ -12,6 +12,7 @@ Usage:
     python src/make_quest.py "Valašské Meziříčí" --season summer --age 4 --nearby 6 --day-trips 4
     python src/make_quest.py "Valašské Meziříčí" --seed 7   # a different mix among similar picks
     python src/make_quest.py --open                          # also show the map preview in the browser
+    python src/make_quest.py --exclude zoo --exclude Pustevny  # leave out a place type, task id or place name
 
 The preview must be opened through a web server (--open does that): opened as a plain file, the
 browser sends no Referer header, and OpenStreetMap's tile servers answer with "Access blocked".
@@ -23,6 +24,7 @@ import http.server
 import json
 import random
 import sys
+import unicodedata
 import webbrowser
 from datetime import date
 from pathlib import Path
@@ -52,16 +54,33 @@ def fits(template, season, age):
         template["ages"][0] <= age <= template["ages"][1]
 
 
-def candidates(places, place_types, templates, season, age, rng):
+def plain(text):
+    """Lowercase without accents, so 'Lesna' matches 'Lešná'."""
+    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+
+
+def is_excluded(excludes, type_name=None, template_id=None, place_name=""):
+    """--exclude values match a place type, a task id, or part of a place name (ignoring case and accents)."""
+    for e in excludes:
+        e = plain(e)
+        if e in (type_name, template_id) or (place_name and e in plain(place_name)):
+            return True
+    return False
+
+
+def candidates(places, place_types, templates, season, age, rng, excludes=()):
     """Every (place, place type, template) combination that fits, with a score."""
     by_id = {t["id"]: t for t in templates}
     found = []
     for place in places:
         for type_name in place["types"]:
+            if is_excluded(excludes, type_name=type_name, place_name=place["name"]):
+                continue
             pt = place_types[type_name]
             tier = pt["tier"]
             options = [by_id[tid] for tid in place["task_ids"]
-                       if type_name in by_id[tid]["places"] and fits(by_id[tid], season, age)]
+                       if type_name in by_id[tid]["places"] and fits(by_id[tid], season, age)
+                       and not is_excluded(excludes, template_id=tid)]
             if not options:
                 continue
             # A task written for this very place (name_contains) beats a generic one.
@@ -97,9 +116,10 @@ def pick(cands, tier, count, chosen):
     return picked
 
 
-def pick_along_the_way(templates, season, age, count, rng):
+def pick_along_the_way(templates, season, age, count, rng, excludes=()):
     """Season-specific tasks first (they make the quest feel like this time of year), then 'any'."""
-    options = [t for t in templates if not t["places"] and fits(t, season, age)]
+    options = [t for t in templates if not t["places"] and fits(t, season, age)
+               and not is_excluded(excludes, template_id=t["id"])]
     rng.shuffle(options)
     options.sort(key=lambda t: "any" in t["seasons"])
     return options[:count]
@@ -161,6 +181,8 @@ def main():
     parser.add_argument("--along", type=int, default=2)
     parser.add_argument("--seed", type=int, default=None, help="shuffle similar-scoring picks for an alternative quest")
     parser.add_argument("--open", action="store_true", help="show the map preview in the browser")
+    parser.add_argument("--exclude", action="append", default=[], metavar="WHAT",
+                        help="leave out a place type (zoo), task id (train-wave) or part of a place name (Lešná); repeatable")
     args = parser.parse_args()
 
     places_file = OUTPUT_DIR / f"places_{slug(args.place)}.json"
@@ -173,10 +195,16 @@ def main():
     rng = random.Random(args.seed)
     if args.seed is None:
         rng.uniform = lambda a, b: 0.0  # deterministic: same inputs, same quest
-    cands = candidates(places, place_types, templates, args.season, args.age, rng)
+    unknown = [e for e in args.exclude if not any(
+        plain(e) in (n, t["id"]) for n in place_types for t in templates) and not any(
+        plain(e) in plain(p["name"]) for p in places)]
+    if unknown:
+        print(f"note: --exclude {', '.join(unknown)} matched nothing (check the spelling)\n")
+    cands = candidates(places, place_types, templates, args.season, args.age, rng, args.exclude)
     chosen = pick(cands, "nearby", args.nearby, [])
     chosen += pick(cands, "day_trip", args.day_trips, chosen)
-    along = pick_along_the_way(templates, args.season, args.age, args.along, random.Random(args.seed or 0))
+    along = pick_along_the_way(templates, args.season, args.age, args.along, random.Random(args.seed or 0),
+                               args.exclude)
 
     quest_name = f"{slug(args.place)}-{args.season}-{date.today().year}"
     features = [to_feature(c) for c in chosen] + [to_feature(template=t) for t in along]

@@ -211,7 +211,8 @@ Each task is a GeoJSON Point feature:
 - **Current step:** Póvoa book ordered from Peecho (24 Dec 2026), waiting for delivery.
   Quest maker: `quest_templates.json` (place types + task templates) and
   `src/explore_places.py` (finds OSM places, nearby 2.5 km + day trips 30 km) and
-  `src/make_quest.py` (picks a balanced quest -> `quests/*.geojson`). Next: field app loads quests.
+  `src/make_quest.py` (picks a balanced quest -> `quests/*.geojson`). The field app plays a
+  generated quest via `index.html?quest=<name>`. Next: play the Valmez winter quest.
 - **Fixed:** the field app now uses OpenStreetMap tiles (was CARTO, see D12).
 - **Next:** task templates per place category → pick ~5 spread-out places → `tasks.geojson`,
   then a small winter quest at home to test the whole loop again.
