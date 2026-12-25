@@ -209,7 +209,8 @@ Each task is a GeoJSON Point feature:
   imported; book generator builds a 26-page, Peecho-ready PDF (cover, map, photo pages, back
   cover) that passes `src/check_book.py`.
 - **Current step:** Póvoa book ordered from Peecho (24 Dec 2026), waiting for delivery.
-  Quest maker started: `src/explore_places.py` explores OSM places around a point.
+  Quest maker: `quest_templates.json` (place types + task templates) and
+  `src/explore_places.py` (finds matching OSM places). Next: nearby + 30 km day-trip tiers.
 - **Fixed:** the field app now uses OpenStreetMap tiles (was CARTO, see D12).
 - **Next:** task templates per place category → pick ~5 spread-out places → `tasks.geojson`,
   then a small winter quest at home to test the whole loop again.

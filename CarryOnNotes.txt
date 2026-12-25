@@ -330,3 +330,30 @@ Next session:
 Later (parked, don't let it grow now): look at data sources beyond OSM, e.g. eBird / iNaturalist
 (birds & wildlife near a point), Open-Meteo (free weather -> pick rain or snow tasks), Wikidata /
 Wikipedia (stories behind landmarks), Mapy.cz (richer Czech POIs, needs an API key).
+
+Later the same day (template session):
+- NEW quest_templates.json (repo root): 13 place types defined by OSM tags + 33 task templates
+  (22 place tasks, 11 along-the-way tasks), each with text, place type(s), emoji, age range,
+  seasons, field-app type. {name} inserts the place name; name_contains targets one place
+  (sv. Florián, the ghost museum). Edit it freely; explore_places.py reports any mistakes.
+- explore_places.py now reads place types from the file, shows which tasks each place unlocks,
+  skips places whose centre is outside the radius, validates the template file.
+- Valmez 1 km: river (ducks/stones), 18 playgrounds, 14 footbridge pieces, sv. Florián, ghost
+  museum, station. No ponds or sledging hills; at 3 km: 15 ponds, 59 forests, still 0 sledging
+  hills (rarely mapped in OSM) -> later idea: a small list of "our own places" the map lacks.
+- Noticed: one bridge can be several OSM pieces -> merge nearby places of the same type.
+
+NEW DIRECTION agreed: a quest is a list for a season/holiday (like Póvoa: 3 weeks + a 30 km
+day trip to Porto), not one walk. Plan:
+- Centre = a place by NAME, geocoded with Nominatim (e.g. "Valašské Meziříčí").
+- Two tiers: NEARBY (~2-3 km: playground, bakery, fountain, river, bridge, statue) and
+  DAY TRIPS (~30 km by car: zoo, castle, lookout tower, open-air museum, lake, pool, observatory).
+- "Best picks" instead of closest: ranking hints from OSM (wikidata/wikipedia tag = notable,
+  name / opening hours / website, area size), plus variety and spread across the area.
+- Distances stay straight-line for now; real driving times (routing) go on the "later" list.
+
+Next session:
+1. Add a tier to each place type + new day-trip place types and templates (zoo, lookout tower,
+   castle, pool, lake, open-air museum, observatory).
+2. Search each tier at its own radius; look at what the 30 km region really offers.
+3. Then ranking, merging duplicates, and picking a balanced quest.
