@@ -212,7 +212,7 @@ Each task is a GeoJSON Point feature:
   Quest maker: `quest_templates.json` (place types + task templates) and
   `src/explore_places.py` (finds OSM places, nearby 2.5 km + day trips 30 km) and
   `src/make_quest.py` (picks a balanced quest -> `quests/*.geojson`). The field app plays a
-  generated quest via `index.html?quest=<name>`; quests exist for Valmez and Olomouc. Next: the quest maker inside the app (place, radius sliders), then task editing and weather.
+  generated quest via `index.html?quest=<name>`; quests exist for Valmez and Olomouc. The app now makes quests itself (`quest-maker.js`: place or "use where I am", walk/day-trip sliders) and swaps or removes single tasks; phone-made quests stay in the phone's storage. Next: better kid-friendly task selection and more data sources than OSM; add-your-own task; weather.
 - **Fixed:** the field app now uses OpenStreetMap tiles (was CARTO, see D12).
 - **Next:** task templates per place category → pick ~5 spread-out places → `tasks.geojson`,
   then a small winter quest at home to test the whole loop again.

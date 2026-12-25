@@ -245,8 +245,12 @@
       font-weight: 600;
       cursor: pointer;
     }
-    #btn-export {
+    #btn-new {
       flex: 1;
+      background: var(--terracotta);
+      color: white;
+    }
+    #btn-export {
       background: var(--ocean);
       color: white;
     }
@@ -254,6 +258,114 @@
       background: var(--sand-dark);
       color: var(--text-muted);
     }
+
+    /* Swap button on task cards (generated quests only) */
+    .task-swap {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      padding: 0;
+      background: transparent;
+      font-size: 1.05rem;
+      opacity: 0.6;
+    }
+    .task-card.done .task-swap { display: none; }
+
+    /* ── Swap sheet ── */
+    #swap {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(44,36,22,0.35);
+      align-items: flex-end;
+    }
+    #swap.open { display: flex; }
+    #swap-sheet {
+      width: 100%;
+      max-height: 85dvh;
+      overflow-y: auto;
+      background: var(--sand);
+      border-radius: 18px 18px 0 0;
+      padding: 16px 14px 20px;
+    }
+    #swap h2 { font-size: 1rem; color: var(--ocean); margin-bottom: 4px; }
+    #swap-current { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; }
+    #swap-status { font-size: 0.85rem; color: var(--ocean); margin: 4px 2px 10px; }
+    .swap-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      font-weight: 400;
+    }
+    .swap-option .task-emoji { width: 36px; height: 36px; font-size: 1.3rem; }
+    .swap-option small { display: block; color: var(--text-muted); font-size: 0.72rem; margin-top: 2px; }
+    #swap-remove { width: 100%; margin-top: 6px; background: transparent; color: var(--terracotta); border: 1.5px solid var(--sand-dark); }
+    #swap-cancel { width: 100%; margin-top: 8px; background: var(--sand-dark); color: var(--text-muted); }
+
+    /* ── New quest panel ── */
+    #maker {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: var(--sand);
+      overflow-y: auto;
+      padding: 18px 16px 24px;
+    }
+    #maker.open { display: block; }
+    #maker h2 { font-size: 1.2rem; color: var(--ocean); margin-bottom: 14px; }
+    #maker h3 {
+      margin: 22px 0 8px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .maker-field { margin-bottom: 16px; }
+    .maker-field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    .maker-field label span { font-weight: 400; color: var(--text-muted); }
+    #maker-place {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 1rem;
+      border: 1.5px solid var(--sand-dark);
+      border-radius: 10px;
+      background: var(--card);
+    }
+    #maker-here {
+      margin-top: 8px;
+      background: var(--card);
+      color: var(--ocean);
+      border: 1.5px solid var(--sand-dark);
+      width: 100%;
+    }
+    #maker-here.on { background: #dbeafe; border-color: #93c5fd; }
+    .maker-field input[type=range] { width: 100%; accent-color: var(--terracotta); }
+    .maker-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+    #maker-go { width: 100%; padding: 13px; background: var(--terracotta); color: white; font-size: 1rem; }
+    #maker-go:disabled { opacity: 0.6; }
+    #maker-cancel { width: 100%; margin-top: 8px; background: var(--sand-dark); color: var(--text-muted); }
+    #maker-status { min-height: 1.3em; margin: 12px 2px 0; font-size: 0.85rem; color: var(--ocean); }
+    #maker-status.error { color: var(--terracotta); }
+    .quest-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+    }
+    .quest-row a { flex: 1; color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .quest-row .current { font-size: 0.7rem; color: var(--text-muted); }
+    .quest-row button { padding: 4px 9px; background: transparent; color: var(--text-muted); font-size: 1rem; }
 
     /* ── Popup ── */
     .popup-inner {
@@ -300,16 +412,56 @@
 <input type="file" id="photo-input" accept="image/*" multiple style="display:none">
 
 <div id="actions">
+  <button id="btn-new">✨ New quest</button>
   <button id="btn-export">Export log</button>
   <button id="btn-reset">Reset</button>
 </div>
 
+<div id="maker">
+  <h2>✨ New quest</h2>
+  <div class="maker-field">
+    <label for="maker-place">Where?</label>
+    <input id="maker-place" type="text" placeholder="A town or place, e.g. Olomouc" autocomplete="off">
+    <button id="maker-here" type="button">📍 Use where I am</button>
+  </div>
+  <div class="maker-field">
+    <label for="maker-nearby">Walks <span id="maker-nearby-value"></span></label>
+    <input id="maker-nearby" type="range" min="1" max="5" step="0.5" value="2.5">
+    <div class="maker-hint">playgrounds, ducks, trains, bakeries … within walking distance</div>
+  </div>
+  <div class="maker-field">
+    <label for="maker-daytrip">Day trips <span id="maker-daytrip-value"></span></label>
+    <input id="maker-daytrip" type="range" min="10" max="80" step="5" value="30">
+    <div class="maker-hint">zoos, lookout towers, castles, pools … worth a drive</div>
+  </div>
+  <button id="maker-go" type="button">Make my quest</button>
+  <button id="maker-cancel" type="button">Cancel</button>
+  <div id="maker-status"></div>
+  <h3>My quests</h3>
+  <div id="maker-quests"></div>
+</div>
+
+<div id="swap">
+  <div id="swap-sheet">
+    <h2>🔄 Swap this task</h2>
+    <div id="swap-current"></div>
+    <div id="swap-status"></div>
+    <div id="swap-options"></div>
+    <button id="swap-remove" type="button">🗑 Just remove this task</button>
+    <button id="swap-cancel" type="button">Cancel</button>
+  </div>
+</div>
+
+<script src="quest-maker.js"></script>
 <script>
 // ── Which quest? ──
 // index.html                     → the original Póvoa trip (tasks.geojson)
 // index.html?quest=<name>        → a generated quest from quests/<name>.geojson
 const QUEST = (new URLSearchParams(location.search).get('quest') || '').replace(/[^a-z0-9-]/g, '');
 const TASKS_URL = QUEST ? `./quests/${QUEST}.geojson` : './tasks.geojson';
+// Quests made in the app live only on this phone (localStorage), under this prefix.
+// A quest made in the app wins over a file in quests/ with the same name.
+const LOCAL_QUEST_PREFIX = 'geophoto-quest:';
 // Each quest keeps its own progress on the phone. Póvoa keeps the original key so the ticks
 // and photo names from the summer trip are not lost.
 const STORAGE_KEY = QUEST ? `geophoto-completions:${QUEST}` : 'geophoto-completions';
@@ -336,6 +488,7 @@ const BADGE = {
 
 // ── State ──
 let tasks = [];
+let questData = null;      // the whole quest file (generated quests can be edited)
 let completions = {};
 let markers = {};
 let userLatLng = null;
@@ -590,7 +743,17 @@ function buildChecklist() {
 
     const main = document.createElement('div');
     main.className = 'task-card-main';
-    main.append(emojiEl, body, check);
+    main.append(emojiEl, body);
+    // Generated quests: swap a task for another place (needs the quest's centre)
+    if (QUEST && hasPin(task) && questData.properties && questData.properties.centre) {
+      const swap = document.createElement('button');
+      swap.className = 'task-swap';
+      swap.textContent = '🔄';
+      swap.title = 'Swap this task';
+      swap.addEventListener('click', e => { e.stopPropagation(); openSwap(id); });
+      main.appendChild(swap);
+    }
+    main.appendChild(check);
 
     const photoSection = document.createElement('div');
     photoSection.className = 'task-photo-section';
@@ -619,12 +782,18 @@ function buildChecklist() {
 // ── Load & init ──
 loadCompletions();
 
-fetch(TASKS_URL)
-  .then(r => {
+function loadQuest() {
+  const local = QUEST && localStorage.getItem(LOCAL_QUEST_PREFIX + QUEST);
+  if (local) return Promise.resolve(JSON.parse(local));
+  return fetch(TASKS_URL).then(r => {
     if (!r.ok) throw new Error(`no quest called "${QUEST}"`);
     return r.json();
-  })
+  });
+}
+
+loadQuest()
   .then(data => {
+    questData = data;
     tasks = data.features;
     const questName = data.properties && data.properties.name;
     if (questName) {
@@ -668,6 +837,201 @@ document.getElementById('btn-reset').addEventListener('click', () => {
       card.querySelector('.task-photo-section').innerHTML = '';
     }
   });
+});
+
+// ── Swap or remove one task ──
+// An edited quest is saved on this phone (like a quest made in the app). For a quest that came
+// from the quests/ folder this makes a phone copy; deleting it under My quests brings back the original.
+let questTemplates = null, questPlaces = null;   // fetched once per page, on the first swap
+
+function loadTemplates() {
+  if (!questTemplates) questTemplates = fetch('./quest_templates.json').then(r => r.json());
+  return questTemplates;
+}
+
+function saveEditedQuest() {
+  questData.properties.slug = questData.properties.slug || QUEST;
+  questData.properties.made_at = questData.properties.made_at || new Date().toISOString();
+  questData.properties.edited_at = new Date().toISOString();
+  localStorage.setItem(LOCAL_QUEST_PREFIX + QUEST, JSON.stringify(questData));
+  location.reload();
+}
+
+async function openSwap(taskId) {
+  const task = tasks.find(t => t.id === taskId);
+  const sheet = document.getElementById('swap');
+  const status = document.getElementById('swap-status');
+  const list = document.getElementById('swap-options');
+  document.getElementById('swap-current').textContent = `${emojiFor(task)} ${task.properties.title}`;
+  list.innerHTML = '';
+  sheet.classList.add('open');
+  document.getElementById('swap-remove').onclick = () => {
+    questData.features = questData.features.filter(f => f.id !== taskId);
+    saveEditedQuest();
+  };
+  try {
+    status.textContent = 'Looking for alternatives …';
+    const templates = await loadTemplates();
+    if (!questPlaces) {
+      const centre = questData.properties.centre;
+      questPlaces = QuestMaker.explore(centre, QuestMaker.questRadii(templates, questData),
+                                       templates.place_types, templates.templates);
+    }
+    const alt = QuestMaker.alternatives(templates, questData, taskId, await questPlaces);
+    status.textContent = alt.same.length || alt.other.length ? '' : 'No other places found nearby.';
+    const group = (heading, options) => {
+      if (!options.length) return;
+      const h = document.createElement('div');
+      h.className = 'tier-heading';
+      h.textContent = heading;
+      list.appendChild(h);
+      options.forEach(o => {
+        const btn = document.createElement('button');
+        btn.className = 'swap-option';
+        const em = document.createElement('div');
+        em.className = 'task-emoji';
+        em.textContent = o.feature.properties.emoji;
+        const text = document.createElement('div');
+        text.textContent = o.feature.properties.title;
+        const small = document.createElement('small');
+        small.textContent = `${o.kind} · ${o.feature.properties.distance_km} km`;
+        text.appendChild(small);
+        btn.append(em, text);
+        btn.addEventListener('click', () => {
+          const i = questData.features.findIndex(f => f.id === taskId);
+          questData.features[i] = o.feature;
+          saveEditedQuest();
+        });
+        list.appendChild(btn);
+      });
+    };
+    group(alt.kind ? `Another ${alt.kind.split(' /')[0].toLowerCase()}` : 'Same kind', alt.same);
+    group('Something different', alt.other);
+  } catch (err) {
+    questPlaces = null;
+    status.textContent = 'Sorry, could not look for alternatives: ' + err.message;
+  }
+}
+
+document.getElementById('swap-cancel').addEventListener('click', () => document.getElementById('swap').classList.remove('open'));
+
+// ── New quest (made on the phone, see quest-maker.js) ──
+const maker = {
+  panel: document.getElementById('maker'),
+  place: document.getElementById('maker-place'),
+  here: document.getElementById('maker-here'),
+  nearby: document.getElementById('maker-nearby'),
+  daytrip: document.getElementById('maker-daytrip'),
+  go: document.getElementById('maker-go'),
+  status: document.getElementById('maker-status'),
+  position: null   // set by "Use where I am"
+};
+const MAKER_SETTINGS_KEY = 'geophoto-maker-settings';
+
+function makerSay(text, isError) {
+  maker.status.textContent = text;
+  maker.status.className = isError ? 'error' : '';
+}
+
+function showSliderValues() {
+  document.getElementById('maker-nearby-value').textContent = `up to ${maker.nearby.value} km`;
+  document.getElementById('maker-daytrip-value').textContent = `up to ${maker.daytrip.value} km`;
+}
+
+function localQuests() {
+  const found = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key.startsWith(LOCAL_QUEST_PREFIX)) continue;
+    try { found.push(JSON.parse(localStorage.getItem(key))); } catch (e) {}
+  }
+  return found.sort((a, b) => (b.properties.made_at || '').localeCompare(a.properties.made_at || ''));
+}
+
+function renderQuestList() {
+  const list = document.getElementById('maker-quests');
+  list.innerHTML = '';
+  const rows = localQuests().map(q => ({ slug: q.properties.slug, name: q.properties.name, mine: true }));
+  rows.push({ slug: '', name: 'Summer 2026 🇵🇹 (Póvoa)', mine: false });
+  rows.forEach(q => {
+    const row = document.createElement('div');
+    row.className = 'quest-row';
+    const link = document.createElement('a');
+    link.href = q.slug ? `?quest=${q.slug}` : location.pathname;
+    link.textContent = q.name;
+    row.appendChild(link);
+    if (q.slug === QUEST) {
+      const cur = document.createElement('span');
+      cur.className = 'current';
+      cur.textContent = 'open now';
+      row.appendChild(cur);
+    }
+    if (q.mine) {
+      const del = document.createElement('button');
+      del.textContent = '🗑';
+      del.title = 'Delete this quest';
+      del.addEventListener('click', () => {
+        if (!confirm(`Delete "${q.name}" and its ticks from this phone?`)) return;
+        localStorage.removeItem(LOCAL_QUEST_PREFIX + q.slug);
+        localStorage.removeItem(`geophoto-completions:${q.slug}`);
+        renderQuestList();
+      });
+      row.appendChild(del);
+    }
+    list.appendChild(row);
+  });
+}
+
+function openMaker() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(MAKER_SETTINGS_KEY) || '{}');
+    if (saved.nearbyKm) maker.nearby.value = saved.nearbyKm;
+    if (saved.dayTripKm) maker.daytrip.value = saved.dayTripKm;
+    if (saved.label && !maker.place.value) maker.place.value = saved.label;
+  } catch (e) {}
+  showSliderValues();
+  renderQuestList();
+  makerSay('');
+  maker.panel.classList.add('open');
+}
+
+document.getElementById('btn-new').addEventListener('click', openMaker);
+document.getElementById('maker-cancel').addEventListener('click', () => maker.panel.classList.remove('open'));
+maker.nearby.addEventListener('input', showSliderValues);
+maker.daytrip.addEventListener('input', showSliderValues);
+maker.place.addEventListener('input', () => { maker.position = null; maker.here.classList.remove('on'); });
+
+maker.here.addEventListener('click', () => {
+  if (!navigator.geolocation) return makerSay('This phone cannot share its location.', true);
+  makerSay('Finding where you are …');
+  navigator.geolocation.getCurrentPosition(async pos => {
+    maker.position = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    maker.here.classList.add('on');
+    maker.place.value = await QuestMaker.placeName(maker.position.lat, maker.position.lng);
+    makerSay('Got it: the quest will start right where you are.');
+  }, () => makerSay('Could not get your location (is location allowed for this page?).', true),
+  { enableHighAccuracy: true, timeout: 15000 });
+});
+
+maker.go.addEventListener('click', async () => {
+  const label = maker.place.value.trim();
+  if (!label) return makerSay('Type a place, or tap "Use where I am".', true);
+  const settings = { label, nearbyKm: +maker.nearby.value, dayTripKm: +maker.daytrip.value };
+  localStorage.setItem(MAKER_SETTINGS_KEY, JSON.stringify(settings));
+  maker.go.disabled = true;
+  try {
+    const templates = await fetch('./quest_templates.json').then(r => r.json());
+    const quest = await QuestMaker.makeQuest(templates, {
+      ...settings, centre: maker.position, onProgress: text => makerSay(text)
+    });
+    localStorage.setItem(LOCAL_QUEST_PREFIX + quest.properties.slug, JSON.stringify(quest));
+    makerSay(`Done: ${quest.features.length} tasks! Opening …`);
+    location.href = `?quest=${quest.properties.slug}`;
+  } catch (err) {
+    makerSay('Sorry, that did not work: ' + err.message, true);
+  } finally {
+    maker.go.disabled = false;
+  }
 });
 </script>
 </body>

@@ -496,3 +496,38 @@ Next (agreed plan):
    phone via Nominatim + Overpass. This is what makes it feel different from Póvoa.
 2. Edit tasks in the app: swap ("give me another"), delete, add your own (long-press on the map).
 3. Weather: Open-Meteo forecast + rain/dry/indoor tags on templates -> rainy-day set.
+
+
+---------------------------
+25.12.26 (later: quest maker in the app + swap tasks)
+---------------------------
+Done this session:
+- NEW quest-maker.js: the Python quest maker (explore_places + make_quest) ported to JavaScript,
+  so the phone makes quests itself (Nominatim + Overpass straight from the browser, ~1-2 s even at
+  80 km). Same scoring/picking as Python; gives the same Olomouc quest.
+  One deliberate change: day trips only use NAMED places (~70% of day-trip matches were unnamed
+  farm ponds and hills; keeps the download small).
+- Field app (index.html):
+  - "✨ New quest" button -> screen with: place name or "📍 Use where I am" (reverse-geocoded to a
+    town name), Walks slider 1-5 km, Day trips slider 10-80 km, "Make my quest", and "My quests"
+    (all quests made on this phone + Póvoa, 🗑 deletes a quest and its ticks).
+  - Quests made in the app live only on the phone (localStorage "geophoto-quest:<slug>"), never on
+    GitHub -> "use where I am" at home is private. A phone quest wins over a quests/ file of the
+    same name; deleting it brings the file version back.
+  - 🔄 on every place task (not once ticked off): "Another <kind>" (next 3 best places of the same
+    kind) + "Something different" (best NAMED place of up to 4 kinds the quest doesn't use yet),
+    plus "🗑 Just remove this task". An edited quest is saved as a phone copy.
+- Tested end-to-end in headless Edge (DevTools protocol): make Olomouc quest, swap Kulíškov, swap bakery.
+- Tried by me: Teplice nad Bečvou quest made in the app worked great.
+
+Feedback / priorities for later (my words: "give this a lot of attention"):
+- Many tasks don't make sense for 3-year-olds or aren't kid-friendly (e.g. "Hug the thickest tree"
+  in a city park, generic forest tasks). Task selection needs real work.
+- MORE DATA SOURCES than OSM. Ideas so far: eBird/iNaturalist (animals actually seen), Open-Meteo
+  (weather), Wikidata/Wikipedia (stories, notability), Mapy.cz (Czech POIs, needs a key),
+  tourism-board event lists, Google Places (ratings, costs money). Give this its own sessions.
+
+Still open from the plan:
+- Add your own task (long-press on the map + text).
+- Weather: Open-Meteo forecast + rain/dry/indoor tags on templates -> rainy-day set.
+- Python make_quest has --include/--exclude; the app has swap/remove instead.
