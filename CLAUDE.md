@@ -189,6 +189,11 @@ Each task is a GeoJSON Point feature:
   every task template carries an age range, so other ages are just more templates later.
   Designing for "all families" now would be guesswork and invites overthinking. Trigger for the
   bigger picture: once the Valmez quest works, try it with 1–2 friend families with other ages.
+- **D14 — A curated, kid-scored place catalogue per city is the core; OSM fills the gaps (Dec 2026).**
+  OSM-only quests felt random (most "statues" are memorials, kids' cafés aren't tagged). A hand-researched
+  Olomouc catalogue (family blogs, tourism pages, listings) gave a quest I'd actually play with the boys,
+  including places new to me. Cost is per city, not per family: research once, reuse for everyone.
+  Open worry: what curation costs at scale — measure one real API run before deciding anything.
 
 ---
 
