@@ -154,6 +154,9 @@
     .badge-spot-a-detail  { background: #fce7f3; color: #9d174d; }
     .task-card.done .type-badge { background: #e5e5e5; color: #aaa; }
     .task-distance { margin-left: 6px; font-size: 0.72rem; color: var(--text-muted); }
+    .task-why { margin-top: 4px; font-size: 0.74rem; line-height: 1.3; color: var(--text-muted); }
+    .task-card.done .task-why { display: none; }
+    .tip-badge { display: inline-block; margin-left: 6px; font-size: 0.68rem; font-weight: 600; color: #15803d; }
 
     /* Group headings in generated quests: Nearby / Day trips / Along the way */
     .tier-heading {
@@ -784,11 +787,24 @@ function buildChecklist() {
     badgeEl.textContent = badge.label;
 
     body.append(title, badgeEl);
+    if (props.source === 'curated') {
+      const tip = document.createElement('span');
+      tip.className = 'tip-badge';
+      tip.textContent = '★ parent tip';
+      body.appendChild(tip);
+    }
     if (tier === 'day_trip' && props.distance_km != null) {
       const dist = document.createElement('span');
       dist.className = 'task-distance';
       dist.textContent = `${props.distance_km} km away`;
       body.appendChild(dist);
+    }
+
+    if (props.why) {
+      const why = document.createElement('div');
+      why.className = 'task-why';
+      why.textContent = props.why;
+      body.appendChild(why);
     }
 
     const check = document.createElement('div');
@@ -964,6 +980,7 @@ async function makeRainyVersion(btn) {
     const quest = await QuestMaker.makeQuest(templates, {
       label: props.centre.label || props.name, centre: { lat: props.centre.lat, lng: props.centre.lng },
       nearbyKm: radii.nearby / 1000, dayTripKm: radii.day_trip / 1000, rainy: true,
+      catalogueLoader: c => QuestMaker.loadCatalogue(c),
       onProgress: text => { btn.textContent = text; }
     });
     localStorage.setItem(LOCAL_QUEST_PREFIX + quest.properties.slug, JSON.stringify(quest));
@@ -1015,7 +1032,7 @@ map.on('contextmenu', e => { if (QUEST && questData) addOwnTask(e.latlng); });  
 // ── Swap or remove one task ──
 // An edited quest is saved on this phone (like a quest made in the app). For a quest that came
 // from the quests/ folder this makes a phone copy; deleting it under My quests brings back the original.
-let questTemplates = null, questPlaces = null;   // fetched once per page, on the first swap
+let questTemplates = null, questPlaces = null, questCatalogue = null;   // fetched once per page, on the first swap
 
 function loadTemplates() {
   if (!questTemplates) questTemplates = fetch('./quest_templates.json').then(r => r.json());
@@ -1053,8 +1070,9 @@ async function openSwap(taskId) {
       const centre = questData.properties.centre;
       questPlaces = QuestMaker.explore(centre, QuestMaker.questRadii(templates, questData),
                                        templates.place_types, templates.templates);
+      questCatalogue = QuestMaker.loadCatalogue(centre);
     }
-    const alt = QuestMaker.alternatives(templates, questData, taskId, await questPlaces);
+    const alt = QuestMaker.alternatives(templates, questData, taskId, await questPlaces, await questCatalogue);
     status.textContent = alt.same.length || alt.other.length ? '' : 'No other places found nearby.';
     const group = (heading, options) => {
       if (!options.length) return;
@@ -1200,7 +1218,8 @@ maker.go.addEventListener('click', async () => {
   try {
     const templates = await fetch('./quest_templates.json').then(r => r.json());
     const quest = await QuestMaker.makeQuest(templates, {
-      ...settings, centre: maker.position, onProgress: text => makerSay(text)
+      ...settings, centre: maker.position, onProgress: text => makerSay(text),
+      catalogueLoader: c => QuestMaker.loadCatalogue(c)
     });
     localStorage.setItem(LOCAL_QUEST_PREFIX + quest.properties.slug, JSON.stringify(quest));
     makerSay(`Done: ${quest.features.length} tasks! Opening …`);

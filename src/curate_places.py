@@ -233,6 +233,16 @@ def curated_quest(city, places, centre, season, age, nearby=5, day_trips=3):
             "features": features}
 
 
+def update_index(catalogue_file, city, centre, places):
+    """catalogues/index.json tells the field app which cities have a catalogue (and where they are)."""
+    index_file = CATALOGUE_DIR / "index.json"
+    index = json.loads(index_file.read_text(encoding="utf-8")) if index_file.exists() else {"catalogues": []}
+    entry = {"file": catalogue_file.name, "city": city, "lat": round(centre["lat"], 5), "lng": round(centre["lng"], 5),
+             "places": sum(1 for p in places if p["lat"] is not None), "updated": date.today().isoformat()}
+    index["catalogues"] = [c for c in index["catalogues"] if c["file"] != entry["file"]] + [entry]
+    index_file.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description="AI-curated kid-friendly places for a city.")
     parser.add_argument("city")
@@ -290,6 +300,8 @@ def main():
     meta.update({"city": args.city, "centre": centre, "age": args.age, "located": date.today().isoformat()})
     catalogue_file.write_text(json.dumps({**meta, "places": places},
                                          ensure_ascii=False, indent=1), encoding="utf-8")
+
+    update_index(catalogue_file, args.city, centre, places)
 
     print(f"\nCatalogue ({catalogue_file}):")
     for p in places:

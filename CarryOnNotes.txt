@@ -610,3 +610,30 @@ NEXT: I judge the curated quest on the phone. If it's clearly better:
   1. App reads catalogues: curated places first, OSM fills the gaps.
   2. Planner inputs (stay length, ages, interests) rank catalogue places.
   3. A second city to see whether the research generalises (and maybe try the API run once to compare cost/quality).
+
+Later the same day (26.12.26): verdict + the app reads catalogues
+- MY VERDICT: the curated Olomouc quest is much better; I can imagine doing it with the boys, and a couple of
+  places were new to me. Recorded as decision D14 in CLAUDE.md. Open worry: curation cost at scale ->
+  measure one real API run (~1-3 USD) when I feel like it; cost is per city, not per family.
+- Field app reads catalogues:
+  - catalogues/index.json lists the cities with a catalogue (written by curate_places.py).
+  - A quest within 25 km of a catalogue city loads it. Curated places (kid score >= 0.3, fitting season,
+    age, rain) become candidates next to OSM: score 4 + 10 x kid score - distance, so a 0.95 tip beats the
+    best OSM place. OSM places that a catalogue entry describes are dropped (curated knows them better).
+  - Catalogue categories that match an OSM type share it (one playground, one zoo per quest).
+  - Curated places only need 60 m spacing on walks (turtle next to JáSám is fine); no repeated task emoji
+    (no double "feed the goats").
+  - Curated tasks show "★ parent tip" and a short "why" line; 🔄 offers curated alternatives
+    ("Another indoor play park": Amazonie; "Something different": planetarium, ice rink ...).
+  - Tested: node (Olomouc dry + rainy, Valmez without catalogue unchanged) and headless Edge end-to-end.
+  - New Olomouc quest from the app: JáSám, turtle, Krokodýlek pirate ship, Bezručovy sady playground,
+    dog under Caesar's horse | ZOO goats, Rozhledna Božka (OSM), cheese museum.
+
+Rough edges: cheese museum still takes a winter day-trip slot; Python make_quest.py doesn't read catalogues
+(the app is the main path now).
+
+NEXT (pick one, small and fun):
+  1. Planner inputs in the New quest screen: length of stay (-> number of tasks), kids' ages, interests
+     (animals, vehicles, water, climbing, nature, art ...) -> rank catalogue places.
+  2. A second city catalogue (Kroměříž? Valmez region?) to see whether the research generalises.
+  3. One measured API run of src/curate_places.py to settle the cost question.

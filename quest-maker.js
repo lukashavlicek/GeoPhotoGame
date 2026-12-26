@@ -138,23 +138,93 @@
   // Minimum distance between a new pick in `tier` and an earlier pick `other`. Day trips normally keep
   // 3 km from everything, which keeps city-centre palaces out of the day trips. On a rainy day the
   // nearest roof is what you want, so day trips then only keep 3 km from other day trips.
-  function spacing(tier, otherTier, rainy) {
+  // Curated places are known to be distinct (not pieces of one OSM object), so on walks they only need
+  // to keep off the very same spot: the turtle 100 m from the playroom on the main square is fine.
+  function spacing(tier, otherTier, rainy, curatedPair) {
+    if (curatedPair && tier === 'nearby' && otherTier === 'nearby') return 60;
     return rainy && otherTier !== tier ? MIN_SPACING_M.nearby : MIN_SPACING_M[tier];
+  }
+
+  // ── Curated catalogues (catalogues/<city>.json, see src/curate_places.py) ──
+  // A catalogue lists kid-scored places researched from parent blogs, tourism pages etc. Its places
+  // become candidates next to the OSM ones and are scored so a good curated place beats a generic one.
+  const CATALOGUE_RANGE_M = 25000;     // use a catalogue whose centre is this close to the quest's centre
+  const MIN_KID_SCORE = 0.3;           // below this a place is mostly for adults
+  const W_CURATED_BASE = 4.0, W_KID_SCORE = 10.0;   // kid 0.95 -> 13.5, beating the best OSM pick (~10-13)
+  // Catalogue categories that mean the same as an OSM place type share it, so a quest still gets
+  // one playground, one zoo ... whichever source it came from.
+  const CATEGORY_TYPES = {
+    'playground': 'playground', 'zoo': 'zoo', 'pool': 'swimming_pool', 'indoor playroom': 'indoor_play',
+    'museum': 'museum', 'castle': 'castle', 'cave': 'cave',
+    'ice cream': 'ice_cream', 'park': 'park', 'fountain': 'fountain', 'statue': 'statue', 'bakery': 'bakery',
+    'lookout tower': 'lookout_tower', 'observatory': 'observatory'
+  };
+
+  async function loadCatalogue(centre, base = './catalogues/') {
+    try {
+      const index = await (await fetch(base + 'index.json')).json();
+      const near = index.catalogues
+        .map(c => ({ ...c, d: haversineM(centre.lat, centre.lng, c.lat, c.lng) }))
+        .filter(c => c.d <= CATALOGUE_RANGE_M)
+        .sort((a, b) => a.d - b.d)[0];
+      if (!near) return null;
+      const data = await (await fetch(base + near.file)).json();
+      return { file: near.file, city: data.city, places: data.places.filter(pl => pl.lat != null) };
+    } catch (e) {
+      return null;   // no catalogue (or offline): OSM alone still makes a quest
+    }
+  }
+
+  function curatedCandidates(catalogue, centre, radii, season, age, rainy) {
+    if (!catalogue) return [];
+    const found = [];
+    for (const cp of catalogue.places) {
+      if (cp.kid_score < MIN_KID_SCORE || !cp.tasks || !cp.tasks.length) continue;
+      if (!(cp.age_min <= age && age <= cp.age_max) || !cp.seasons.includes(season) || (rainy && !cp.rain_ok)) continue;
+      const distance = Math.round(haversineM(centre.lat, centre.lng, cp.lat, cp.lng));
+      const tier = distance <= radii.nearby ? 'nearby' : distance <= radii.day_trip ? 'day_trip' : null;
+      if (!tier) continue;
+      const category = plain(cp.category);
+      const task = cp.tasks[0];
+      found.push({
+        curated: true, entry: cp, tier,
+        type: CATEGORY_TYPES[category] || `cat:${category}`,
+        kind: cp.category.charAt(0).toUpperCase() + cp.category.slice(1),
+        place: { osm: `cat:${slug(cp.name)}`, name: cp.name, lat: cp.lat, lng: cp.lng, distance_m: distance,
+                 notable: false, sameAs: (cp.located_by || '').startsWith('osm:') ? cp.located_by.slice(4) : null },
+        template: { id: `cat-${slug(cp.name)}`, text: task.text, emoji: task.emoji, type: task.type, places: [] },
+        score: W_CURATED_BASE + W_KID_SCORE * cp.kid_score - DISTANCE_PENALTY_PER_KM[tier] * distance / 1000
+      });
+    }
+    return found;
+  }
+
+  // OSM candidates + curated ones, best first. An OSM place that a catalogue entry describes (same OSM
+  // object, or the same name within 300 m) is dropped: the curated version knows it better.
+  function allCandidates(places, templatesData, catalogue, centre, radii, season, age, rainy) {
+    const curated = curatedCandidates(catalogue, centre, radii, season, age, rainy);
+    const osm = candidates(places, templatesData.place_types, templatesData.templates, season, age, rainy)
+      .filter(c => !curated.some(k => k.place.sameAs === c.place.osm ||
+        (c.place.name && plain(c.place.name) === plain(k.entry.map_name || k.entry.name) &&
+         haversineM(c.place.lat, c.place.lng, k.place.lat, k.place.lng) < 300)));
+    return curated.concat(osm).sort((a, b) => b.score - a.score);
   }
 
   function pick(cands, tier, count, chosen, rainy) {  // best first, one per place type, spread out
     const usedTypes = new Set(chosen.map(c => c.type));
     const usedTemplates = new Set(chosen.map(c => c.template.id));
+    const usedEmoji = new Set(chosen.map(c => c.template.emoji));   // no two "feed the goats" in one quest
     const picked = [];
     for (const c of cands) {
       if (picked.length === count) break;
-      if (c.tier !== tier || usedTypes.has(c.type) || usedTemplates.has(c.template.id)) continue;
+      if (c.tier !== tier || usedTypes.has(c.type) || usedTemplates.has(c.template.id) || usedEmoji.has(c.template.emoji)) continue;
       const p = c.place;
-      if ([...chosen, ...picked].some(o =>
-        haversineM(p.lat, p.lng, o.place.lat, o.place.lng) < spacing(tier, o.tier, rainy))) continue;
+      if ([...chosen, ...picked].some(o => haversineM(p.lat, p.lng, o.place.lat, o.place.lng)
+        < spacing(tier, o.tier, rainy, Boolean(c.curated || o.curated)))) continue;
       picked.push(c);
       usedTypes.add(c.type);
       usedTemplates.add(c.template.id);
+      usedEmoji.add(c.template.emoji);
     }
     return picked;
   }
@@ -165,8 +235,10 @@
       type: 'Feature',
       id: `${t.id}-${slug(p.name) || p.osm.replace('/', '-')}`,
       geometry: { type: 'Point', coordinates: [+p.lng.toFixed(6), +p.lat.toFixed(6)] },
-      properties: { title: t.text.replace('{name}', p.name), type: t.type, emoji: t.emoji, tier: c.tier,
-                    place_name: p.name, distance_km: Math.round(p.distance_m / 100) / 10, osm: p.osm }
+      properties: Object.assign(
+        { title: t.text.replace('{name}', p.name), type: t.type, emoji: t.emoji, tier: c.tier,
+          place_name: p.name, distance_km: Math.round(p.distance_m / 100) / 10, osm: p.osm },
+        c.curated ? { source: 'curated', why: c.entry.why_kids, kid_score: c.entry.kid_score } : {})
     };
   }
 
@@ -203,16 +275,18 @@
   //   same:  the next best places of the same kind (another bakery)
   //   other: the best named place of each kind the rest of the quest doesn't use yet
   // Always the same tier, never a place already in the quest, spaced out from the other tasks.
-  function alternatives(templatesData, quest, featureId, places, maxSame = 3, maxOther = 4) {
-    const { place_types: placeTypes, templates } = templatesData;
+  function alternatives(templatesData, quest, featureId, places, catalogue, maxSame = 3, maxOther = 4) {
+    const { place_types: placeTypes } = templatesData;
     const props = quest.properties;
-    const cands = candidates(places, placeTypes, templates, props.season || seasonOf(new Date()), props.age || DEFAULT_AGE,
-                             props.rainy);
+    const cands = allCandidates(places, templatesData, catalogue, props.centre, questRadii(templatesData, quest),
+                                props.season || seasonOf(new Date()), props.age || DEFAULT_AGE, props.rainy);
     const current = quest.features.find(f => f.id === featureId);
     const tier = current.properties.tier;
     const others = quest.features.filter(f => f.id !== featureId && f.geometry);
     // Which kind of place and which template each task is: find the candidate it was made from.
-    const madeFrom = f => cands.find(c => c.place.osm === f.properties.osm && toFeature(c).id === f.id);
+    const madeFrom = f => cands.find(c => (c.place.osm === f.properties.osm && toFeature(c).id === f.id)
+      // curated tasks from the Python curator have their own ids: match those by place name
+      || (c.curated && f.properties.source === 'curated' && c.place.name === f.properties.place_name));
     const currentCand = madeFrom(current);
     const otherCands = others.map(madeFrom).filter(Boolean);
     const usedTypes = new Set(otherCands.map(c => c.type));
@@ -220,9 +294,10 @@
     const usedPlaces = new Set(quest.features.map(f => f.properties.osm));
     const tooClose = c => others.some(f =>
       haversineM(c.place.lat, c.place.lng, f.geometry.coordinates[1], f.geometry.coordinates[0])
-        < spacing(tier, f.properties.tier, props.rainy));
+        < spacing(tier, f.properties.tier, props.rainy, Boolean(c.curated || f.properties.source === 'curated')));
     const ok = c => c.tier === tier && !usedPlaces.has(c.place.osm) && !usedTemplates.has(c.template.id) && !tooClose(c);
-    const option = c => ({ feature: toFeature(c), kind: placeTypes[c.type].label });
+    const kindOf = c => c.curated ? c.kind : placeTypes[c.type].label;
+    const option = c => ({ feature: toFeature(c), kind: kindOf(c) });
 
     const same = [], other = [], seenPlaces = new Set(), seenTypes = new Set();
     for (const c of cands) {
@@ -233,7 +308,7 @@
         other.push(option(c)); seenTypes.add(c.type); seenPlaces.add(c.place.osm);
       }
     }
-    return { same, other, kind: currentCand ? placeTypes[currentCand.type].label : null };
+    return { same, other, kind: currentCand ? kindOf(currentCand) : null };
   }
 
   // Radii of a quest: stored by the app; Python-made quests used the template file's tiers.
@@ -257,9 +332,10 @@
     const radii = { nearby: Math.round(options.nearbyKm * 1000), day_trip: Math.round(options.dayTripKm * 1000) };
     say('Asking OpenStreetMap for places (this can take up to a minute) …');
     const places = await explore(centre, radii, placeTypes, templates);
-    say(`Found ${places.length} places, choosing the best …`);
+    const catalogue = options.catalogueLoader ? await options.catalogueLoader(centre) : null;
+    say(`Found ${places.length} places${catalogue ? ` and ${catalogue.places.length} parent tips` : ''}, choosing the best …`);
     const rainy = Boolean(options.rainy);
-    const cands = candidates(places, placeTypes, templates, season, age, rainy);
+    const cands = allCandidates(places, templatesData, catalogue, centre, radii, season, age, rainy);
     let chosen = pick(cands, 'nearby', options.nearby || 5, [], rainy);
     // Few walks work in the rain, so a rainy-day quest gets one more day trip.
     chosen = chosen.concat(pick(cands, 'day_trip', options.dayTrips || (rainy ? 4 : 3), chosen, rainy));
@@ -270,12 +346,13 @@
       properties: { name: `${options.label} · ${season} ${year}${rainy ? ' ☔' : ''}`,
                     slug: `${slug(options.label)}-${season}-${year}${rainy ? '-rainy' : ''}`,
                     centre: { label: options.label, lat: centre.lat, lng: centre.lng },
-                    season, age, rainy, radii_m: radii, made_in: 'app', made_at: new Date().toISOString() },
+                    season, age, rainy, radii_m: radii, made_in: 'app', made_at: new Date().toISOString(),
+                    catalogue: catalogue ? catalogue.file : null },
       features: chosen.map(toFeature)
     };
   }
 
-  const api = { makeQuest, alternatives, questRadii, forecast, buildQuery, explore, candidates, pick, geocode, placeName, seasonOf, slug, plain, haversineM };
+  const api = { makeQuest, alternatives, questRadii, forecast, loadCatalogue, buildQuery, explore, candidates, pick, geocode, placeName, seasonOf, slug, plain, haversineM };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.QuestMaker = api;
 })();

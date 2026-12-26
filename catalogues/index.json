@@ -1,0 +1,12 @@
+{
+ "catalogues": [
+  {
+   "file": "olomouc.json",
+   "city": "Olomouc",
+   "lat": 49.59406,
+   "lng": 17.25114,
+   "places": 37,
+   "updated": "2026-12-26"
+  }
+ ]
+}
