@@ -1,0 +1,192 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "name": "Olomouc · curated · winter 2026",
+    "centre": {
+      "label": "Olomouc",
+      "lat": 49.5940567,
+      "lng": 17.251143
+    },
+    "season": "winter",
+    "age": 3,
+    "made_in": "curate_places.py"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "curated-jasam",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.251157,
+          49.594444
+        ]
+      },
+      "properties": {
+        "title": "Cook a pretend lunch in the play kitchen",
+        "type": "go-to-place",
+        "emoji": "🍳",
+        "tier": "nearby",
+        "place_name": "JáSám",
+        "distance_km": 0.0,
+        "source": "curated",
+        "why": "Wooden toys, a play kitchen and shop, doctor's kit, workbench and a climbing frame with slides; parents sit with coffee.",
+        "kid_score": 0.95
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "curated-krokodylek",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.254388,
+          49.607547
+        ]
+      },
+      "properties": {
+        "title": "Board the wooden pirate ship",
+        "type": "go-to-place",
+        "emoji": "🏴‍☠️",
+        "tier": "nearby",
+        "place_name": "Krokodýlek",
+        "distance_km": 1.5,
+        "source": "curated",
+        "why": "Toddler zone, a wooden pirate ship, soft play, trampolines, a pond and a giant pin-art wall.",
+        "kid_score": 0.95
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "curated-bronze-turtle-at-arion-s-fountain",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.251073,
+          49.593387
+        ]
+      },
+      "properties": {
+        "title": "Find the bronze turtle and give it a pat",
+        "type": "spot-a-detail",
+        "emoji": "🐢",
+        "tier": "nearby",
+        "place_name": "Bronze turtle at Arion's fountain",
+        "distance_km": 0.1,
+        "source": "curated",
+        "why": "A turtle a toddler can touch and pat; part of the city's fountain hunt.",
+        "kid_score": 0.85
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "curated-bezrucovy-sady-playground",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.258672,
+          49.592507
+        ]
+      },
+      "properties": {
+        "title": "Climb the wooden playground below the old walls",
+        "type": "go-to-place",
+        "emoji": "🏰",
+        "tier": "nearby",
+        "place_name": "Bezručovy sady playground",
+        "distance_km": 0.6,
+        "source": "curated",
+        "why": "Diverse play zones, a scooter track and a wooden stage; the walls and bastions invite knight play.",
+        "kid_score": 0.8
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "curated-caesar-s-fountain",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.252186,
+          49.593956
+        ]
+      },
+      "properties": {
+        "title": "Find the dog hiding under Caesar's horse",
+        "type": "spot-a-detail",
+        "emoji": "🐕",
+        "tier": "nearby",
+        "place_name": "Caesar's fountain",
+        "distance_km": 0.1,
+        "source": "curated",
+        "why": "There is a dog hiding under the horse: a perfect spotting game.",
+        "kid_score": 0.75
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "curated-zoo-olomouc",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.338102,
+          49.634942
+        ]
+      },
+      "properties": {
+        "title": "Feed and pet the goats in their enclosure",
+        "type": "go-to-place",
+        "emoji": "🐐",
+        "tier": "day_trip",
+        "place_name": "ZOO Olomouc",
+        "distance_km": 7.7,
+        "source": "curated",
+        "why": "A goat enclosure where children can go in, feed and pet the goats (feed from a machine); a little train loops the zoo.",
+        "kid_score": 0.95
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "curated-aquapark-olomouc",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.222429,
+          49.574095
+        ]
+      },
+      "properties": {
+        "title": "Splash in the warm baby pool in Akvárko",
+        "type": "go-to-place",
+        "emoji": "🏊",
+        "tier": "day_trip",
+        "place_name": "Aquapark Olomouc",
+        "distance_km": 3.0,
+        "source": "curated",
+        "why": "The kids' area Akvárko has a 32 °C children's pool; the main pool (28 °C) feels cold for toddlers.",
+        "kid_score": 0.85
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "curated-muzeum-olomouckych-tvaruzku",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.927802,
+          49.745541
+        ]
+      },
+      "properties": {
+        "title": "Sniff the stinkiest cheese and make a face",
+        "type": "go-to-place",
+        "emoji": "🧀",
+        "tier": "day_trip",
+        "place_name": "Muzeum olomouckých tvarůžků",
+        "distance_km": 28.7,
+        "source": "curated",
+        "why": "Children love the strong smell of the ripening cheese.",
+        "kid_score": 0.45
+      }
+    }
+  ]
+}

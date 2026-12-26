@@ -1,0 +1,1530 @@
+{
+ "city": "Olomouc",
+ "made": "2026-12-26",
+ "model": "researched by hand in a Claude Code session",
+ "method": "web search + reading a 2026 family blog (34 tips) and city tourism pages; kid scores judged for age 2-4",
+ "centre": {
+  "label": "Olomouc",
+  "lat": 49.5940567,
+  "lng": 17.251143
+ },
+ "age": 3,
+ "located": "2026-12-26",
+ "places": [
+  {
+   "name": "JáSám",
+   "map_name": "JáSám",
+   "town": "Olomouc, Horní náměstí 7",
+   "category": "indoor playroom",
+   "description": "Play room with a café, opposite the astronomical clock.",
+   "why_kids": "Wooden toys, a play kitchen and shop, doctor's kit, workbench and a climbing frame with slides; parents sit with coffee.",
+   "kid_score": 0.95,
+   "age_min": 1,
+   "age_max": 6,
+   "interests": [
+    "climbing",
+    "art"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 120,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Cook a pretend lunch in the play kitchen",
+     "emoji": "🍳",
+     "type": "go-to-place"
+    },
+    {
+     "text": "Fix something at the little workbench",
+     "emoji": "🔨",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/",
+    "https://mapnook.com/map/d/jasam-childrens-playroom-olomouc"
+   ],
+   "caveats": "Pay per playing child; adults free. Mon-Fri 8-19, weekends 9-19 (2026).",
+   "lat": 49.5944437,
+   "lng": 17.2511572,
+   "located_by": "nominatim:address",
+   "distance_m": 43
+  },
+  {
+   "name": "Krokodýlek",
+   "map_name": "Krokodýlek",
+   "town": "Olomouc-Lazce, Florykova 556",
+   "category": "indoor play park",
+   "description": "Family amusement park, 3,000 m² and 25 attractions.",
+   "why_kids": "Toddler zone, a wooden pirate ship, soft play, trampolines, a pond and a giant pin-art wall.",
+   "kid_score": 0.95,
+   "age_min": 2,
+   "age_max": 12,
+   "interests": [
+    "climbing",
+    "water"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 180,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Board the wooden pirate ship",
+     "emoji": "🏴‍☠️",
+     "type": "go-to-place"
+    },
+    {
+     "text": "Press your hand into the giant pin wall",
+     "emoji": "✋",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/",
+    "https://www.kudyznudy.cz/aktivity/zabavni-centrum-krokodylek-v-olomouci",
+    "https://kidvoyage.com/things-to-do/czech-republic/olomouc/family-park-krokodylek"
+   ],
+   "caveats": "339 CZK per child at weekends, cheaper Mon-Thu (2026).",
+   "lat": 49.6075474,
+   "lng": 17.2543883,
+   "located_by": "nominatim:address",
+   "distance_m": 1518
+  },
+  {
+   "name": "ZOO Olomouc",
+   "map_name": "ZOO Olomouc",
+   "town": "Svatý Kopeček",
+   "category": "zoo",
+   "description": "Zoo in a pine forest on a hill above the city, 1,700 animals.",
+   "why_kids": "A goat enclosure where children can go in, feed and pet the goats (feed from a machine); a little train loops the zoo.",
+   "kid_score": 0.95,
+   "age_min": 1,
+   "age_max": 12,
+   "interests": [
+    "animals",
+    "vehicles"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "paid",
+   "visit_minutes": 240,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Feed and pet the goats in their enclosure",
+     "emoji": "🐐",
+     "type": "go-to-place"
+    },
+    {
+     "text": "Ride the little zoo train",
+     "emoji": "🚂",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/",
+    "https://www.slevomat.cz/olomouc/rodina-deti/zabava-a-volny-cas-pro-deti/za-zviratky-a-zoo",
+    "https://www.slevomat.cz/vylety/4908-zoo-olomouc-svaty-kopecek"
+   ],
+   "caveats": "Winter hours 9-16; under 3 free. Zoo train may not run in winter.",
+   "lat": 49.6349423,
+   "lng": 17.3381016,
+   "located_by": "osm:way/83704637",
+   "distance_m": 7741
+  },
+  {
+   "name": "V lese",
+   "map_name": "V lese",
+   "town": "Olomouc, Žerotínovo náměstí 3",
+   "category": "indoor playroom",
+   "description": "Montessori, zero-waste café with a play room.",
+   "why_kids": "Czech wooden toys: a swing, a sound tree, a wooden rainbow, activity boards and a touch memory game.",
+   "kid_score": 0.9,
+   "age_min": 1,
+   "age_max": 5,
+   "interests": [
+    "music",
+    "art"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 120,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Make the sound tree sing",
+     "emoji": "🎶",
+     "type": "go-to-place"
+    },
+    {
+     "text": "Build a tower from the wooden rainbow",
+     "emoji": "🌈",
+     "type": "find-and-count"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "60 CZK per child for the whole day (2026); often full.",
+   "lat": 49.5930505,
+   "lng": 17.2533832,
+   "located_by": "nominatim:address",
+   "distance_m": 196
+  },
+  {
+   "name": "Doubravský dvůr",
+   "map_name": "Doubravský dvůr",
+   "town": "near Litovel",
+   "category": "farm",
+   "description": "Farmyard with animals, refreshments and attractions for children.",
+   "why_kids": "Children can climb into the pen with the goats, pet them and feed them (feed sold in the shop). Free entry.",
+   "kid_score": 0.9,
+   "age_min": 1,
+   "age_max": 10,
+   "interests": [
+    "animals"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 120,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Climb into the goat pen and feed the goats",
+     "emoji": "🐐",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.turistika.cz/vylety/vylety-kolem-olomouce-s-detmi-doubravsky-dvur--1/detail"
+   ],
+   "caveats": "Information from 2021; check it's still open.",
+   "lat": 49.7290949,
+   "lng": 17.0548254,
+   "located_by": "nominatim:name",
+   "distance_m": 20619
+  },
+  {
+   "name": "Bronze turtle at Arion's fountain",
+   "map_name": "Arionova kašna",
+   "town": "Olomouc, Horní náměstí",
+   "category": "statue",
+   "description": "Bronze turtle by Ivan Theimer at the modern Arion fountain (2002).",
+   "why_kids": "A turtle a toddler can touch and pat; part of the city's fountain hunt.",
+   "kid_score": 0.85,
+   "age_min": 1,
+   "age_max": 10,
+   "interests": [
+    "animals",
+    "water"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 15,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find the bronze turtle and give it a pat",
+     "emoji": "🐢",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "",
+   "lat": 49.5933874,
+   "lng": 17.2510728,
+   "located_by": "osm:way/242959504",
+   "distance_m": 75
+  },
+  {
+   "name": "Amazonie",
+   "map_name": "Amazonie",
+   "town": "Olomouc, Pražská 41",
+   "category": "indoor play park",
+   "description": "Indoor play centre.",
+   "why_kids": "Multi-level climbing frame, bouncy castle, padded swings and a big ball pool.",
+   "kid_score": 0.85,
+   "age_min": 2,
+   "age_max": 10,
+   "interests": [
+    "climbing"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 120,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Dive into the big ball pool",
+     "emoji": "🟡",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "Kids often refuse to leave the ball pool.",
+   "lat": 49.6022837,
+   "lng": 17.2207896,
+   "located_by": "nominatim:address",
+   "distance_m": 2371
+  },
+  {
+   "name": "Aquapark Olomouc",
+   "map_name": "Aquapark Olomouc",
+   "town": "Olomouc-Slavonín, Kafkova 21",
+   "category": "pool",
+   "description": "Indoor/outdoor water park.",
+   "why_kids": "The kids' area Akvárko has a 32 °C children's pool; the main pool (28 °C) feels cold for toddlers.",
+   "kid_score": 0.85,
+   "age_min": 1,
+   "age_max": 15,
+   "interests": [
+    "water",
+    "sport"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 150,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Splash in the warm baby pool in Akvárko",
+     "emoji": "🏊",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/",
+    "https://kidvoyage.com/things-to-do/czech-republic/olomouc/aquapark-olomouc"
+   ],
+   "caveats": "",
+   "lat": 49.5740948,
+   "lng": 17.2224293,
+   "located_by": "osm:way/44377391",
+   "distance_m": 3035
+  },
+  {
+   "name": "Pradědovo dětské muzeum",
+   "map_name": "Pradědovo dětské muzeum",
+   "town": "Bludov",
+   "category": "kids museum",
+   "description": "Children's museum where everything is made to be played with.",
+   "why_kids": "No 'don't touch' signs; an outdoor area explores the mountains' nature through play.",
+   "kid_score": 0.85,
+   "age_min": 2,
+   "age_max": 10,
+   "interests": [
+    "nature",
+    "science"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 120,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find an animal from the mountains and say its name",
+     "emoji": "🦉",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "About 45 km away.",
+   "lat": 49.9426917,
+   "lng": 16.9249097,
+   "located_by": "nominatim:name",
+   "distance_m": 45296
+  },
+  {
+   "name": "DinoPark a ZOO Park Vyškov",
+   "map_name": "DinoPark Vyškov",
+   "town": "Vyškov",
+   "category": "dinosaur park",
+   "description": "100+ dinosaurs (many move and roar) plus a farm zoo, linked by a little train.",
+   "why_kids": "Roaring dinosaurs, a paleontology playground, farm animals and the DinoExpres train.",
+   "kid_score": 0.85,
+   "age_min": 2,
+   "age_max": 12,
+   "interests": [
+    "animals",
+    "vehicles"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "paid",
+   "visit_minutes": 240,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find a dinosaur that roars",
+     "emoji": "🦖",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "About 45 km; bring a packed lunch and cash.",
+   "lat": 49.2837653,
+   "lng": 17.0216428,
+   "located_by": "nominatim:name",
+   "distance_m": 38286
+  },
+  {
+   "name": "Človíčkov",
+   "map_name": "Človíčkov",
+   "town": "Olomouc, 8. května 24",
+   "category": "indoor playroom",
+   "description": "Play room with a café for parents.",
+   "why_kids": "Large play area with climbing frames, unlimited time for one price.",
+   "kid_score": 0.8,
+   "age_min": 1,
+   "age_max": 6,
+   "interests": [
+    "climbing"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 120,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Climb to the very top of the climbing frame",
+     "emoji": "🧗",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "59 CZK per child, unlimited time (2026).",
+   "lat": 49.5952208,
+   "lng": 17.2501761,
+   "located_by": "nominatim:address",
+   "distance_m": 147
+  },
+  {
+   "name": "Astronomical clock (Olomoucký orloj)",
+   "map_name": "Olomoucký orloj",
+   "town": "Olomouc, Horní náměstí (town hall)",
+   "category": "clock",
+   "description": "Astronomical clock with socialist-realist figures.",
+   "why_kids": "The figures move at exactly noon every day, and the dial is at a child's eye level.",
+   "kid_score": 0.8,
+   "age_min": 2,
+   "age_max": 10,
+   "interests": [
+    "vehicles",
+    "science"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 20,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Watch the clock figures move at noon",
+     "emoji": "🕛",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "",
+   "lat": 49.5940313,
+   "lng": 17.2514247,
+   "located_by": "nominatim:name",
+   "distance_m": 20
+  },
+  {
+   "name": "Bezručovy sady playground",
+   "map_name": "Bezručovy sady",
+   "town": "Olomouc, Bezručovy sady",
+   "category": "playground",
+   "description": "Large wooden playground in the park under the old city walls.",
+   "why_kids": "Diverse play zones, a scooter track and a wooden stage; the walls and bastions invite knight play.",
+   "kid_score": 0.8,
+   "age_min": 1,
+   "age_max": 10,
+   "interests": [
+    "climbing",
+    "nature"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 90,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Climb the wooden playground below the old walls",
+     "emoji": "🏰",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/",
+    "https://mapnook.com/map/d/playground-in-bezrucovy-sady"
+   ],
+   "caveats": "",
+   "lat": 49.5925073,
+   "lng": 17.2586718,
+   "located_by": "osm:way/179989255",
+   "distance_m": 569
+  },
+  {
+   "name": "Zlatá farma",
+   "map_name": "Zlatá farma",
+   "town": "Vrbátky",
+   "category": "farm",
+   "description": "Farm with walks with a goat and a pony.",
+   "why_kids": "A walk with a goat and a pony, farm tour, helping with grazing.",
+   "kid_score": 0.8,
+   "age_min": 2,
+   "age_max": 10,
+   "interests": [
+    "animals"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "paid",
+   "visit_minutes": 90,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Walk a goat on a lead",
+     "emoji": "🐐",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.slevomat.cz/olomouc/zabava-a-volny-cas/za-zviratky"
+   ],
+   "caveats": "Seems to be bookable via a voucher; check how to visit.",
+   "lat": 49.4943224,
+   "lng": 17.2145211,
+   "located_by": "nominatim:name",
+   "distance_m": 11400
+  },
+  {
+   "name": "Caesar's fountain",
+   "map_name": "Caesarova kašna",
+   "town": "Olomouc, Horní náměstí",
+   "category": "fountain",
+   "description": "Baroque fountain with Caesar on horseback.",
+   "why_kids": "There is a dog hiding under the horse: a perfect spotting game.",
+   "kid_score": 0.75,
+   "age_min": 2,
+   "age_max": 10,
+   "interests": [
+    "animals",
+    "water"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 10,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find the dog hiding under Caesar's horse",
+     "emoji": "🐕",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "",
+   "lat": 49.5939556,
+   "lng": 17.2521859,
+   "located_by": "osm:way/23344520",
+   "distance_m": 76
+  },
+  {
+   "name": "Pevnost poznání",
+   "map_name": "Pevnost poznání",
+   "town": "Olomouc, 17. listopadu 939",
+   "category": "science centre",
+   "description": "University science centre with 100+ hands-on exhibits and a planetarium.",
+   "why_kids": "Things to touch and try; the planetarium shows fairy tales for the youngest.",
+   "kid_score": 0.75,
+   "age_min": 3,
+   "age_max": 15,
+   "interests": [
+    "science"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 150,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Watch a fairy-tale film in the planetarium",
+     "emoji": "🌌",
+     "type": "go-to-place"
+    },
+    {
+     "text": "Find the water you can touch",
+     "emoji": "💧",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/",
+    "https://wanderlog.com/place/details/219759/pevnost-poznání"
+   ],
+   "caveats": "No official minimum age; closed Mondays Sep-May.",
+   "lat": 49.5928814,
+   "lng": 17.2579905,
+   "located_by": "osm:way/49129550",
+   "distance_m": 511
+  },
+  {
+   "name": "Led&Fest ice rink",
+   "map_name": "Tržnice",
+   "town": "Olomouc, Tržnice (market hall area)",
+   "category": "ice rink",
+   "description": "Outdoor winter ice rink next to the market hall.",
+   "why_kids": "Skates for the smallest and skating helpers to hold on to can be borrowed.",
+   "kid_score": 0.7,
+   "age_min": 3,
+   "age_max": 12,
+   "interests": [
+    "sport"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 60,
+   "seasons": [
+    "winter"
+   ],
+   "tasks": [
+    {
+     "text": "Glide across the ice with a skating helper",
+     "emoji": "⛸️",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/vanocni-trhy-olomouc/",
+    "https://www.olomouc.eu/aktualni-informace/aktuality/29549"
+   ],
+   "caveats": "Seasonal, from 11 Nov; end date not confirmed. Check before going.",
+   "lat": 49.5893909,
+   "lng": 17.2551995,
+   "located_by": "nominatim:name",
+   "distance_m": 596
+  },
+  {
+   "name": "Centrum Semafor (traffic playground)",
+   "map_name": "Centrum Semafor",
+   "town": "Olomouc, Legionářská 15",
+   "category": "traffic playground",
+   "description": "The city's traffic playground.",
+   "why_kids": "Real road signs, working traffic lights and a railway crossing with sound and light; bikes and pedal karts to rent.",
+   "kid_score": 0.7,
+   "age_min": 3,
+   "age_max": 10,
+   "interests": [
+    "vehicles",
+    "sport"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "low",
+   "visit_minutes": 90,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Stop at the red light, go on green",
+     "emoji": "🚦",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "Apr-Oct; no toddler-size vehicles mentioned.",
+   "lat": 49.5969449,
+   "lng": 17.2469154,
+   "located_by": "nominatim:address",
+   "distance_m": 443
+  },
+  {
+   "name": "Smetanovy sady",
+   "map_name": "Smetanovy sady",
+   "town": "Olomouc",
+   "category": "park",
+   "description": "Big shady park near the centre.",
+   "why_kids": "Wide asphalt paths for balance bikes and buggies, picnic lawns, one (busy) playground.",
+   "kid_score": 0.65,
+   "age_min": 1,
+   "age_max": 10,
+   "interests": [
+    "nature",
+    "sport"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 60,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Race the balance bike along the wide paths",
+     "emoji": "🚲",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "",
+   "lat": 49.5881918,
+   "lng": 17.250113,
+   "located_by": "osm:way/4853980",
+   "distance_m": 656
+  },
+  {
+   "name": "PROUD lanové centrum",
+   "map_name": "PROUD",
+   "town": "Olomouc, Lazecká 49",
+   "category": "rope park",
+   "description": "Rope park with trampolines.",
+   "why_kids": "Air trampolines in the ground, water cushions and low rope obstacles from age 1.",
+   "kid_score": 0.65,
+   "age_min": 1,
+   "age_max": 15,
+   "interests": [
+    "climbing",
+    "sport"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "paid",
+   "visit_minutes": 90,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Bounce on the trampolines in the ground",
+     "emoji": "🤸",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "",
+   "lat": 49.6026959,
+   "lng": 17.2515652,
+   "located_by": "nominatim:address",
+   "distance_m": 961
+  },
+  {
+   "name": "Snoezelen Olomouc",
+   "map_name": "Snoezelen",
+   "town": "Olomouc, Mariánská 7",
+   "category": "sensory room",
+   "description": "Multisensory relaxation room.",
+   "why_kids": "Light effects, bubble tubes, soft music and things to touch; calm, for very small or sensitive children.",
+   "kid_score": 0.6,
+   "age_min": 0,
+   "age_max": 5,
+   "interests": [
+    "science",
+    "music"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 60,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Watch the bubble tubes change colour",
+     "emoji": "🫧",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/",
+    "https://www.zlavomat.sk/podnik/88081-snoezelen-olomouc"
+   ],
+   "caveats": "Calm place, not for running around. No current price found; check before going.",
+   "lat": 49.5960468,
+   "lng": 17.2590113,
+   "located_by": "nominatim:address",
+   "distance_m": 609
+  },
+  {
+   "name": "Cukrárna Sladký Méďa",
+   "map_name": "Sladký Méďa",
+   "town": "Olomouc, Mošnerova 14a (Nová Ulice)",
+   "category": "kids cafe",
+   "description": "Patisserie listed as a children's café.",
+   "why_kids": "Makes children's cakes; a teddy-bear themed treat stop.",
+   "kid_score": 0.6,
+   "age_min": 1,
+   "age_max": 8,
+   "interests": [
+    "treats"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 45,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Choose a cake at the teddy-bear café",
+     "emoji": "🧁",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://en.firmy.cz/Restaurant-and-hospitality-services/Cafes/Childrens-cafes/kraj-olomoucky/olomouc"
+   ],
+   "caveats": "Only a directory listing found; play corner not confirmed.",
+   "lat": 49.5822442,
+   "lng": 17.232974,
+   "located_by": "nominatim:name",
+   "distance_m": 1855
+  },
+  {
+   "name": "Fountain hunt",
+   "map_name": "Neptunova kašna",
+   "town": "Olomouc, centre",
+   "category": "walk",
+   "description": "Hunt for the Baroque fountains (Neptune, Hercules, Jupiter, Mercury, Tritons, Caesar, Arion).",
+   "why_kids": "A walking game: how many fountains can we find?",
+   "kid_score": 0.6,
+   "age_min": 3,
+   "age_max": 10,
+   "interests": [
+    "water",
+    "art"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 60,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Count the fountains with a man holding a fork",
+     "emoji": "🔱",
+     "type": "find-and-count"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "In winter some fountains are covered.",
+   "lat": 49.5925199,
+   "lng": 17.2523731,
+   "located_by": "osm:way/52937526",
+   "distance_m": 193
+  },
+  {
+   "name": "Zmrzlinárium Café Centro",
+   "map_name": "Zmrzlinárium",
+   "town": "Olomouc, Na Střelnici 37",
+   "category": "ice cream",
+   "description": "Ice cream and desserts.",
+   "why_kids": "Popular ice cream stop.",
+   "kid_score": 0.6,
+   "age_min": 1,
+   "age_max": 12,
+   "interests": [
+    "treats"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 30,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Pick an ice cream flavour you have never tried",
+     "emoji": "🍦",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "",
+   "lat": 49.5874054,
+   "lng": 17.24631,
+   "located_by": "osm:node/13015665988",
+   "distance_m": 818
+  },
+  {
+   "name": "Fort Radíkov",
+   "map_name": "Fort Radíkov",
+   "town": "Olomouc (edge of the city)",
+   "category": "forest fort",
+   "description": "Preserved fort of the old defence ring, with a forest walk.",
+   "why_kids": "Collect pinecones and build an elf house in the woods around the fort.",
+   "kid_score": 0.6,
+   "age_min": 2,
+   "age_max": 12,
+   "interests": [
+    "nature"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 90,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Build a tiny elf house from pinecones",
+     "emoji": "🧚",
+     "type": "find-and-count"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "",
+   "lat": 49.6415961,
+   "lng": 17.3677072,
+   "located_by": "nominatim:name",
+   "distance_m": 9923
+  },
+  {
+   "name": "Hrad Bouzov",
+   "map_name": "Bouzov",
+   "town": "Bouzov",
+   "category": "castle",
+   "description": "Fairy-tale castle where many Czech fairy tales were filmed.",
+   "why_kids": "The first courtyard and the drawbridge can be seen for free, no guided tour needed.",
+   "kid_score": 0.6,
+   "age_min": 2,
+   "age_max": 12,
+   "interests": [
+    "art"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 90,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Cross the castle drawbridge",
+     "emoji": "🏰",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "Check winter opening of the courtyard.",
+   "lat": 49.7050462,
+   "lng": 16.8894735,
+   "located_by": "osm:way/331183877",
+   "distance_m": 28815
+  },
+  {
+   "name": "Mladečské jeskyně",
+   "map_name": "Mladečské jeskyně",
+   "town": "Mladeč",
+   "category": "cave",
+   "description": "Karst caves known for prehistoric human finds.",
+   "why_kids": "Tour under an hour, not demanding, said to suit small children.",
+   "kid_score": 0.6,
+   "age_min": 3,
+   "age_max": 12,
+   "interests": [
+    "nature",
+    "science"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 60,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find a stalactite that looks like an animal",
+     "emoji": "🦇",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "Cold underground; caves usually closed in winter.",
+   "lat": 49.7064841,
+   "lng": 17.0157566,
+   "located_by": "osm:node/283379372",
+   "distance_m": 21058
+  },
+  {
+   "name": "Kavárna Tribés",
+   "map_name": "Tribés",
+   "town": "Olomouc, 8. května 21",
+   "category": "kids cafe",
+   "description": "Café listed among children's cafés, rated 4.9.",
+   "why_kids": "Listed as a children's café in the city centre.",
+   "kid_score": 0.55,
+   "age_min": 1,
+   "age_max": 8,
+   "interests": [
+    "treats"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 45,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Share a hot chocolate at Tribés",
+     "emoji": "☕",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://en.firmy.cz/Restaurant-and-hospitality-services/Cafes/Childrens-cafes/kraj-olomoucky/olomouc"
+   ],
+   "caveats": "Only a directory listing found; check for a play corner.",
+   "lat": 49.5955462,
+   "lng": 17.2497737,
+   "located_by": "nominatim:address",
+   "distance_m": 193
+  },
+  {
+   "name": "Korunní pevnůstka",
+   "map_name": "Korunní pevnůstka",
+   "town": "Olomouc, Michalská 8",
+   "category": "fortress",
+   "description": "Baroque fortress with a big model of the old city fortifications.",
+   "why_kids": "Walls to explore and a large model of the city; under 6 free.",
+   "kid_score": 0.5,
+   "age_min": 3,
+   "age_max": 12,
+   "interests": [
+    "art"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "low",
+   "visit_minutes": 60,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find our street on the big city model",
+     "emoji": "🗺️",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "Open April-October only, closed Mondays.",
+   "lat": 49.5939186,
+   "lng": 17.2535156,
+   "located_by": "nominatim:address",
+   "distance_m": 172
+  },
+  {
+   "name": "Vlastivědné muzeum Olomouc",
+   "map_name": "Vlastivědné muzeum v Olomouci",
+   "town": "Olomouc, náměstí Republiky 5",
+   "category": "museum",
+   "description": "Regional museum of the city and nature.",
+   "why_kids": "Many interactive exhibits and touch screens.",
+   "kid_score": 0.5,
+   "age_min": 4,
+   "age_max": 15,
+   "interests": [
+    "animals",
+    "science"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 90,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find the biggest stuffed animal",
+     "emoji": "🦌",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "",
+   "lat": 49.5963886,
+   "lng": 17.2570382,
+   "located_by": "osm:node/13588970229",
+   "distance_m": 498
+  },
+  {
+   "name": "Holy Trinity Column",
+   "map_name": "Sloup Nejsvětější Trojice",
+   "town": "Olomouc, Horní náměstí",
+   "category": "landmark",
+   "description": "32 m Baroque plague column, UNESCO site.",
+   "why_kids": "Big and golden, with a small chapel hidden inside the base (not always open).",
+   "kid_score": 0.45,
+   "age_min": 3,
+   "age_max": 12,
+   "interests": [
+    "art"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 15,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find the little door into the column",
+     "emoji": "🚪",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "",
+   "lat": 49.5939235,
+   "lng": 17.2504421,
+   "located_by": "osm:way/52929465",
+   "distance_m": 53
+  },
+  {
+   "name": "Street art in the passages",
+   "map_name": "Ztracená",
+   "town": "Olomouc, centre",
+   "category": "walk",
+   "description": "Murals in passages, arcades and gables.",
+   "why_kids": "A scavenger hunt for painted pictures on walls.",
+   "kid_score": 0.45,
+   "age_min": 3,
+   "age_max": 12,
+   "interests": [
+    "art"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 45,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Spot a painted animal on a wall",
+     "emoji": "🎨",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "No fixed addresses; look them up first.",
+   "lat": 49.5939005,
+   "lng": 17.252338,
+   "located_by": "nominatim:name",
+   "distance_m": 88
+  },
+  {
+   "name": "Muzeum olomouckých tvarůžků",
+   "map_name": "Muzeum olomouckých tvarůžků",
+   "town": "Loštice",
+   "category": "museum",
+   "description": "Museum of the famous smelly Olomouc cheese.",
+   "why_kids": "Children love the strong smell of the ripening cheese.",
+   "kid_score": 0.45,
+   "age_min": 3,
+   "age_max": 99,
+   "interests": [
+    "treats"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 60,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Sniff the stinkiest cheese and make a face",
+     "emoji": "🧀",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "",
+   "lat": 49.7455406,
+   "lng": 16.9278024,
+   "located_by": "osm:node/4111818428",
+   "distance_m": 28726
+  },
+  {
+   "name": "Rozárium",
+   "map_name": "Rozárium",
+   "town": "Olomouc, 17. listopadu",
+   "category": "garden",
+   "description": "Rose garden, the second largest in the country.",
+   "why_kids": "Flat wide paths for buggies; roses in summer.",
+   "kid_score": 0.4,
+   "age_min": 1,
+   "age_max": 10,
+   "interests": [
+    "nature"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 45,
+   "seasons": [
+    "summer"
+   ],
+   "tasks": [
+    {
+     "text": "Smell the biggest rose you can find",
+     "emoji": "🌹",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/",
+    "https://tourism.olomouc.eu/en/articles/holidays-with-children-no-problem-in-olomouc"
+   ],
+   "caveats": "",
+   "lat": 49.5887614,
+   "lng": 17.2575121,
+   "located_by": "nominatim:address",
+   "distance_m": 747
+  },
+  {
+   "name": "Lanový park Veverák",
+   "map_name": "Veverák",
+   "town": "Svatý Kopeček",
+   "category": "rope park",
+   "description": "Outdoor rope park near the zoo.",
+   "why_kids": "Routes for children and adults with instructors.",
+   "kid_score": 0.3,
+   "age_min": 6,
+   "age_max": 99,
+   "interests": [
+    "climbing"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "paid",
+   "visit_minutes": 90,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Cross the wobbly rope bridge",
+     "emoji": "🌉",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "Better for older children.",
+   "lat": 49.6342669,
+   "lng": 17.3462903,
+   "located_by": "nominatim:name",
+   "distance_m": 8184
+  },
+  {
+   "name": "Javoříčské jeskyně",
+   "map_name": "Javoříčské jeskyně",
+   "town": "Javoříčko",
+   "category": "cave",
+   "description": "Stalactite caves, 800 m route, 250 steps.",
+   "why_kids": "Beautiful, but long and narrow.",
+   "kid_score": 0.3,
+   "age_min": 6,
+   "age_max": 99,
+   "interests": [
+    "nature"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 75,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Count the steps in the cave",
+     "emoji": "🔢",
+     "type": "find-and-count"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "Exhausting with a toddler in arms.",
+   "lat": 49.6663363,
+   "lng": 16.9122069,
+   "located_by": "osm:node/374188701",
+   "distance_m": 25700
+  },
+  {
+   "name": "Church tower of St Moritz",
+   "map_name": "Kostel svatého Mořice",
+   "town": "Olomouc, centre",
+   "category": "tower",
+   "description": "46 m church tower with a spiral staircase.",
+   "why_kids": "Views, but many steps.",
+   "kid_score": 0.2,
+   "age_min": 6,
+   "age_max": 99,
+   "interests": [
+    "music"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "low",
+   "visit_minutes": 45,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Count the steps up the tower",
+     "emoji": "🔢",
+     "type": "find-and-count"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "May-Sep, good weather only.",
+   "lat": null,
+   "lng": null,
+   "located_by": "not found",
+   "distance_m": null
+  },
+  {
+   "name": "Strašidelný dům",
+   "map_name": "Strašidelný dům",
+   "town": "Olomouc, Komenského 865",
+   "category": "haunted house",
+   "description": "Dark horror walkthrough, theme changes yearly.",
+   "why_kids": "Only for older, brave children.",
+   "kid_score": 0.05,
+   "age_min": 9,
+   "age_max": 99,
+   "interests": [],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 45,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Walk through the haunted house",
+     "emoji": "👻",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://loudavymkrokem.cz/olomouc-s-detmi/"
+   ],
+   "caveats": "The article warns young children would be frightened to tears.",
+   "lat": 49.5969861,
+   "lng": 17.263402,
+   "located_by": "nominatim:address",
+   "distance_m": 942
+  }
+ ]
+}

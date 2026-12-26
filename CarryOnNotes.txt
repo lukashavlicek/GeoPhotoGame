@@ -565,3 +565,48 @@ NEXT SESSION (my focus, "the core of the entire experience"): DISCUSS task selec
 - Which sources beyond OSM: e.g. Wikidata/Wikipedia, eBird/iNaturalist, Mapy.cz, Google Places
   (ratings, kid-friendly reviews), tourism boards / events, our own curated places list.
 - Concept before code: talk it through first, then build in small steps.
+
+
+---------------------------
+26.12.26 (task selection + data sources: the curated catalogue experiment)
+---------------------------
+Why: OSM tasks feel random. Checked Olomouc: 217 of 299 "statues" within 2.5 km are memorials (e.g. a memorial
+to executed prison guards came up as "copy the pose"), and 0 of 711 cafés/restaurants have kids_area=yes.
+OSM knows WHERE things are, not what is good for a 3-year-old.
+
+Concept agreed (my vision): parent picks place + length of stay + kids' ages + interests (sports, artsy,
+animals...) -> default number of tasks from the stay length -> adjust radius, swap/add tasks -> approve -> play.
+Three layers:
+  1. Place catalogue per city: kid score 0-1, ages, interests, indoor/rain, cost, visit length, seasons,
+     sources, caveats. Merged from several sources.
+  2. Tasks: place-specific tasks first (the best ones so far were: turtle, sv. Florián, wave at a train),
+     generic templates as fallback.
+  3. Planner: kid score x interest match x age fit - distance + variety; then the existing editing tools.
+  Póvoa data point for task counts: 8 tasks over 2 weeks felt right -> weekend ~4-5, week ~6-8, 2-3 weeks ~10-14.
+
+Sources reviewed: Wikipedia/Wikidata (stories, "what a statue depicts"), Mapy.cz (key, free credits then paid,
+storage terms unclear), Google Places (paid past free caps, strict storage rules), parent blogs/Instagram/TikTok
+(no API, scraping breaks terms), AI curator reading public blogs/tip sites (cost per CITY, reused by everyone).
+
+Done this session:
+- NEW src/curate_places.py: AI curator (Claude API + web search -> notes -> validated JSON catalogue -> locate on
+  the map -> curated quest). Not run via the API yet (needs a Console account + key; est. 1-3 USD per city,
+  per city not per family). --from-catalogue runs only the locate + quest steps (no AI, free).
+  Locating: OSM places match first, then Nominatim by street address (when it has a number), then by name.
+  anthropic==2.25.0 added to requirements.txt.
+- Instead of paying for the API, Claude researched Olomouc by hand in this session (web search + the 2026 family
+  blog "Olomouc s dětmi: 34 tipů" at loudavymkrokem.cz + tourism pages + farm/café listings):
+  NEW catalogues/olomouc.json: 38 places with kid scores. Top: JáSám, Krokodýlek, ZOO (goat petting enclosure),
+  V lese, Doubravský dvůr (free farm), Amazonie, Aquapark Akvárko (32 °C baby pool). Filtered by low score:
+  Strašidelný dům (0.05), church tower, long caves.
+- NEW quests/olomouc-curated-winter-2026.geojson: JáSám play kitchen, Krokodýlek pirate ship, bronze turtle,
+  Bezručovy sady wooden playground, dog under Caesar's horse | ZOO goats, Akvárko baby pool, cheese museum.
+  Compare on the phone with ?quest=olomouc-winter-2026 (OSM).
+
+Rough edges: cheese museum got the 3rd day trip (Doubravský dvůr would be better but repeats "feed the goats");
+two kids' cafés only from a directory listing; app swap still offers OSM alternatives for curated tasks.
+
+NEXT: I judge the curated quest on the phone. If it's clearly better:
+  1. App reads catalogues: curated places first, OSM fills the gaps.
+  2. Planner inputs (stay length, ages, interests) rank catalogue places.
+  3. A second city to see whether the research generalises (and maybe try the API run once to compare cost/quality).
