@@ -637,3 +637,41 @@ NEXT (pick one, small and fun):
      (animals, vehicles, water, climbing, nature, art ...) -> rank catalogue places.
   2. A second city catalogue (Kroměříž? Valmez region?) to see whether the research generalises.
   3. One measured API run of src/curate_places.py to settle the cost question.
+
+
+---------------------------
+28.12.26 (planner inputs + trip dates, transport, been there, 👍/👎)
+---------------------------
+Done this session (all in the field app's ✨ New quest screen, tested in node + headless Edge):
+- PLANNER INPUTS:
+  - How long are you staying? One day 3+1 / Weekend 4+2 / A week 5+3 / 2-3 weeks 7+5 (walks + day trips).
+  - How old are the kids? Tap every age; every task must suit all of them (youngest to oldest).
+  - What do they love? animals, vehicles, water, climbing & running, nature, art/music/making, science,
+    treats. Matching places get +3 (max 2 matches), and each picked interest gets at least one task (its
+    best match, walk or day trip). Nothing is excluded.
+  - OSM place types in quest_templates.json now carry interests too (zoo -> animals, station -> vehicles ...).
+  - Catalogue tasks can carry an interest: the zoo offers "Ride the little zoo train" (🚃) to a vehicle fan,
+    "Feed the goats" otherwise. Astronomical clock retagged science + art (was vehicles).
+  - Answers are remembered and stored in the quest, so swaps and the rainy-day version follow them.
+- TRIP DATES (optional "When?"): season from the dates, stay chip sets itself from the length, catalogue
+  places with opening months are left out when closed (new `months` field: Semafor + Korunní pevnůstka
+  Apr-Oct, church tower May-Sep, ice rink Nov-Feb, both caves Apr-Oct). Quest name/slug use the dates
+  ("Olomouc · 2-4 Jan 2027", olomouc-2027-01-02). Weather card shows only the trip days (16-day forecast),
+  or "forecast appears from <date>" for trips further ahead.
+- GETTING AROUND: Car / Train & bus / Walks only. Walks only: day trips become extra walks. Train & bus:
+  day trips must be within 1.5 km of a railway station/halt or 600 m of a bus/tram stop (rough guess, no
+  timetables). Olomouc keeps 188 of 439 day-trip places; from Valmez Pustevny -> Choryně castle.
+- BEEN THERE: ticking a task off records the place (localStorage 'geophoto-places-log', per device);
+  the 🔄 swap sheet has "🙈 We've been here". "✨ Only places we haven't been to" (on by default) skips them.
+- 👍 / 👎 on completed tasks ("Did they like it?"): 👎 places never come back; 👍 get a boost when visited
+  places are allowed. The vote is also saved in the completion log.
+- curate_places.py asks the AI for each task's interest and the opening months.
+
+Good to know: the visit history is per device (phone and laptop separate). Same dates/season = same quest
+name, so a new quest replaces the old one in "My quests".
+
+NEXT (pick one, small and fun):
+  1. Close the loop: the book generator reads any quest (not only Póvoa's tasks.geojson).
+  2. Play the Olomouc quest for real one weekend with T & E, then make a small book from it.
+  3. Show catalogue caveats on task cards ("closed Mondays", "check before going").
+  4. A second city catalogue, or one measured API run of curate_places.py (cost question).

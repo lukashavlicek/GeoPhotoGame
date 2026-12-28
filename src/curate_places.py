@@ -83,9 +83,10 @@ For each place:
 - kid_score: 0.0-1.0, how good it is for a 2-4 year old (1.0 = made for toddlers, 0.5 = fine with some effort,
   below 0.3 = mostly for adults)
 - interests: pick from {interests}
-- tasks: 1-2 fun, concrete tasks for a {age}-year-old at this very place, short (under 12 words), each with one emoji
-  and a type: go-to-place, find-and-count or spot-a-detail
+- tasks: 1-2 fun, concrete tasks for a {age}-year-old at this very place, short (under 12 words), each with one emoji,
+  a type (go-to-place, find-and-count or spot-a-detail) and the one interest it serves (from the list above)
 - seasons: any of winter, spring, summer, autumn (all four if year-round)
+- months: the months it is open (1-12) when it is only open part of the year, e.g. [4, 5, 6, 7, 8, 9, 10]; empty if all year
 - sources: the URLs from the notes
 - map_name: the name to look up on a map (the place itself, or e.g. the fountain a statue stands at)
 
@@ -97,6 +98,7 @@ class Task(BaseModel):
     text: str
     emoji: str
     type: str  # go-to-place | find-and-count | spot-a-detail
+    interest: str  # the interest this task serves, e.g. "vehicles" for "Ride the little zoo train"
 
 
 class CataloguePlace(BaseModel):
@@ -115,6 +117,7 @@ class CataloguePlace(BaseModel):
     cost: str  # free | low | paid
     visit_minutes: int
     seasons: list[str]
+    months: list[int]  # open months 1-12, empty = all year (e.g. [4..10] for April-October)
     tasks: list[Task]
     sources: list[str]
     caveats: str

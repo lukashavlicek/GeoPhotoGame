@@ -405,6 +405,42 @@
     #maker-here.on { background: #dbeafe; border-color: #93c5fd; }
     .maker-field input[type=range] { width: 100%; accent-color: var(--terracotta); }
     .maker-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 18px;
+      border: 1.5px solid var(--sand-dark);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .chip.on { background: var(--ocean); border-color: var(--ocean); color: white; }
+    .chips.ages .chip { min-width: 40px; padding: 7px 0; }
+    .maker-dates { display: flex; gap: 8px; align-items: center; font-size: 0.85rem; color: var(--text-muted); }
+    .maker-dates input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 8px;
+      border: 1.5px solid var(--sand-dark);
+      border-radius: 10px;
+      font: inherit;
+      color: var(--text);
+      background: var(--card);
+    }
+    #maker-dates-clear { background: transparent; color: var(--text-muted); padding: 6px; font-size: 0.8rem; }
+    .maker-field.off { opacity: 0.4; pointer-events: none; }
+    .task-vote { display: flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 0.8rem; color: var(--text-muted); }
+    .task-vote button {
+      padding: 4px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--sand-dark);
+      background: var(--card);
+      font-size: 1rem;
+      opacity: 0.55;
+    }
+    .task-vote button.on { opacity: 1; border-color: var(--ocean); background: #dbeafe; }
+    #swap-been { width: 100%; margin-top: 6px; background: transparent; color: var(--ocean); border: 1.5px solid var(--sand-dark); }
     #maker-go { width: 100%; padding: 13px; background: var(--terracotta); color: white; font-size: 1rem; }
     #maker-go:disabled { opacity: 0.6; }
     #maker-cancel { width: 100%; margin-top: 8px; background: var(--sand-dark); color: var(--text-muted); }
@@ -481,16 +517,42 @@
     <button id="maker-here" type="button">📍 Use where I am</button>
   </div>
   <div class="maker-field">
+    <label>When? <span>(optional)</span></label>
+    <div class="maker-dates">
+      <input id="maker-from" type="date" aria-label="From"> – <input id="maker-to" type="date" aria-label="To">
+      <button id="maker-dates-clear" type="button" title="No dates">✕</button>
+    </div>
+    <div class="maker-hint">sets the season, leaves out places closed then, and shows the forecast</div>
+  </div>
+  <div class="maker-field">
+    <label>How long are you staying? <span id="maker-stay-value"></span></label>
+    <div class="chips" id="maker-stay"></div>
+  </div>
+  <div class="maker-field">
+    <label>How old are the kids? <span>(tap every age)</span></label>
+    <div class="chips ages" id="maker-ages"></div>
+    <div class="maker-hint">tasks will suit all of them</div>
+  </div>
+  <div class="maker-field">
+    <label>What do they love? <span>(optional)</span></label>
+    <div class="chips" id="maker-interests"></div>
+  </div>
+  <div class="maker-field">
+    <label>Getting around</label>
+    <div class="chips" id="maker-transport"></div>
+  </div>
+  <div class="maker-field">
     <label for="maker-nearby">Walks <span id="maker-nearby-value"></span></label>
     <input id="maker-nearby" type="range" min="1" max="5" step="0.5" value="2.5">
     <div class="maker-hint">playgrounds, ducks, trains, bakeries … within walking distance</div>
   </div>
-  <div class="maker-field">
+  <div class="maker-field" id="maker-daytrip-field">
     <label for="maker-daytrip">Day trips <span id="maker-daytrip-value"></span></label>
     <input id="maker-daytrip" type="range" min="10" max="80" step="5" value="30">
     <div class="maker-hint">zoos, lookout towers, castles, pools … worth a drive</div>
   </div>
   <label class="maker-check"><input id="maker-rainy" type="checkbox"> ☔ Rainy-day quest (indoors or under a roof)</label>
+  <label class="maker-check"><input id="maker-new" type="checkbox" checked> ✨ Only places we haven't been to <span id="maker-new-count"></span></label>
   <button id="maker-go" type="button">Make my quest</button>
   <button id="maker-cancel" type="button">Cancel</button>
   <div id="maker-status"></div>
@@ -504,6 +566,7 @@
     <div id="swap-current"></div>
     <div id="swap-status"></div>
     <div id="swap-options"></div>
+    <button id="swap-been" type="button">🙈 We've been here (don't suggest it again)</button>
     <button id="swap-remove" type="button">🗑 Just remove this task</button>
     <button id="swap-cancel" type="button">Cancel</button>
   </div>
@@ -564,6 +627,30 @@ function saveCompletions() {
 }
 
 function isDone(id) { return Boolean(completions[id]); }
+
+// ── Places we've been to, with 👍 / 👎 (across all quests, kept on this phone) ──
+// New quests can skip places we've been to; 👎 places are never suggested again (quest-maker.js).
+const HISTORY_KEY = 'geophoto-places-log';
+function loadHistory() {
+  try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch (e) { return []; }
+}
+function remember(task, changes) {
+  if (!hasPin(task) || task.properties.tier === 'own') return;
+  const props = task.properties;
+  const [lng, lat] = task.geometry.coordinates;
+  const history = loadHistory();
+  let entry = history.find(h => h.osm === props.osm && h.name === (props.place_name || ''));
+  if (!entry) {
+    entry = { osm: props.osm || null, name: props.place_name || '', lat, lng };
+    history.push(entry);
+  }
+  Object.assign(entry, changes, { quest: QUEST || 'povoa', at: new Date().toISOString() });
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+}
+function todayISO() {   // local date, not UTC
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
 
 function emojiFor(task) {
   return (task.properties && task.properties.emoji) || TASK_EMOJI[task.id] || '📍';
@@ -654,6 +741,30 @@ function renderPhotoSection(card, taskId) {
   btn.textContent = filenames.length > 0 ? '+ Add more photos' : '📷 Attach photo';
   btn.addEventListener('click', e => { e.stopPropagation(); triggerPhotoInput(taskId); });
   section.appendChild(btn);
+
+  // 👍 / 👎: did the kids enjoy it? 👎 keeps the place out of future quests.
+  const task = tasks.find(t => t.id === taskId);
+  if (completion && task && task.properties.tier !== 'own') {
+    const vote = document.createElement('div');
+    vote.className = 'task-vote';
+    vote.append('Did they like it?');
+    [['up', '👍'], ['down', '👎']].forEach(([value, emoji]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = emoji;
+      if (completion.vote === value) b.classList.add('on');
+      b.addEventListener('click', e => {
+        e.stopPropagation();
+        completion.vote = completion.vote === value ? null : value;   // tap again to undo
+        saveCompletions();
+        remember(task, { vote: completion.vote });
+        renderPhotoSection(card, taskId);
+      });
+      vote.appendChild(b);
+    });
+    if (completion.vote === 'down') vote.append(' not suggested again');
+    section.appendChild(vote);
+  }
 }
 
 document.getElementById('photo-input').addEventListener('change', function () {
@@ -689,6 +800,7 @@ function markDone(taskId) {
   };
   saveCompletions();
   updateHeader();
+  remember(task, { been: true });
 
   // Update marker (along-the-way tasks have none)
   if (markers[taskId]) {
@@ -917,15 +1029,30 @@ async function showWeather() {
   const card = document.createElement('div');
   card.id = 'weather';
   document.getElementById('checklist').prepend(card);
+  // A quest with trip dates watches those days; others watch today, tomorrow and the coming weekend.
+  const trip = QuestMaker.validDates(props.dates) ? QuestMaker.tripDays(props.dates) : null;
+  const today = todayISO();
+  if (trip && trip[trip.length - 1] < today) { card.remove(); return; }   // the trip is over
+  const lastForecastDay = new Date(today + 'T12:00');
+  lastForecastDay.setDate(lastForecastDay.getDate() + 15);
+  if (trip && trip[0] > lastForecastDay.toISOString().slice(0, 10)) {
+    const from = new Date(trip[0] + 'T12:00');
+    from.setDate(from.getDate() - 15);
+    card.textContent = `🗓️ The forecast for your trip appears from ${from.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}.`;
+    card.id = 'weather';
+    card.style.fontSize = '0.85rem';
+    return;
+  }
   let days;
   try {
-    days = await QuestMaker.forecast(props.centre.lat, props.centre.lng);
+    days = await QuestMaker.forecast(props.centre.lat, props.centre.lng, trip ? 16 : 7);
   } catch (e) {
     card.remove();   // no forecast (offline?): the quest works without it
     return;
   }
-  const dayName = (d, i) => i === 0 ? 'Today' : i === 1 ? 'Tmrw'
-    : new Date(d.date + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short' });
+  if (trip) days = days.filter(d => trip.includes(d.date));
+  const dayName = (d, i) => d.date === today ? 'Today' : !trip && i === 1 ? 'Tmrw'
+    : new Date(d.date + 'T12:00').toLocaleDateString('en-GB', trip ? { weekday: 'short', day: 'numeric' } : { weekday: 'short' });
   const isWeekend = d => [0, 6].includes(new Date(d.date + 'T12:00').getDay());
 
   const strip = document.createElement('div');
@@ -952,18 +1079,21 @@ async function showWeather() {
   }
   // Rain today, tomorrow or on the coming weekend? Suggest a rainy-day version.
   const firstWeekend = days.findIndex((d, i) => i > 1 && isWeekend(d));
-  const watch = days.filter((d, i) => i <= 1 || (firstWeekend >= 0 && i >= firstWeekend && i <= firstWeekend + 1 && isWeekend(d)));
+  const watch = trip ? days
+    : days.filter((d, i) => i <= 1 || (firstWeekend >= 0 && i >= firstWeekend && i <= firstWeekend + 1 && isWeekend(d)));
   const rainyDay = watch.find(d => d.rainy);
   const btn = document.createElement('button');
   if (rainyDay) {
     const i = days.indexOf(rainyDay);
-    const when = i === 0 ? 'today' : i === 1 ? 'tomorrow'
-      : 'on ' + new Date(rainyDay.date + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long' });
-    msg.textContent = `🌧️ Rain expected ${when}.`;
+    const rainyCount = watch.filter(d => d.rainy).length;
+    const when = rainyDay.date === today ? 'today' : !trip && i === 1 ? 'tomorrow'
+      : 'on ' + new Date(rainyDay.date + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
+    msg.textContent = trip && rainyCount > 1 ? `🌧️ Rain expected on ${rainyCount} of your ${watch.length} days, first ${when}.`
+      : `🌧️ Rain expected ${when}.`;
     btn.className = 'rain-go';
     btn.textContent = '☔ Make a rainy-day version';
   } else {
-    msg.textContent = 'No rain in sight for the next days 🎉';
+    msg.textContent = trip ? 'No rain in sight for your trip 🎉' : 'No rain in sight for the next days 🎉';
     btn.className = 'rain-quiet';
     btn.textContent = '☔ rainy-day version anyway';
   }
@@ -980,6 +1110,8 @@ async function makeRainyVersion(btn) {
     const quest = await QuestMaker.makeQuest(templates, {
       label: props.centre.label || props.name, centre: { lat: props.centre.lat, lng: props.centre.lng },
       nearbyKm: radii.nearby / 1000, dayTripKm: radii.day_trip / 1000, rainy: true,
+      stay: props.stay, ages: props.ages || (props.age ? [props.age] : undefined), interests: props.interests,
+      dates: props.dates, transport: props.transport, new_only: props.new_only, history: loadHistory(),
       catalogueLoader: c => QuestMaker.loadCatalogue(c),
       onProgress: text => { btn.textContent = text; }
     });
@@ -1032,7 +1164,7 @@ map.on('contextmenu', e => { if (QUEST && questData) addOwnTask(e.latlng); });  
 // ── Swap or remove one task ──
 // An edited quest is saved on this phone (like a quest made in the app). For a quest that came
 // from the quests/ folder this makes a phone copy; deleting it under My quests brings back the original.
-let questTemplates = null, questPlaces = null, questCatalogue = null;   // fetched once per page, on the first swap
+let questTemplates = null, questPlaces = null, questCatalogue = null, questStops = null;   // fetched once per page, on the first swap
 
 function loadTemplates() {
   if (!questTemplates) questTemplates = fetch('./quest_templates.json').then(r => r.json());
@@ -1055,6 +1187,15 @@ async function openSwap(taskId) {
   document.getElementById('swap-current').textContent = `${emojiFor(task)} ${task.properties.title}`;
   list.innerHTML = '';
   sheet.classList.add('open');
+  const been = document.getElementById('swap-been');
+  been.style.display = hasPin(task) && task.properties.tier !== 'own' ? '' : 'none';
+  been.disabled = false;
+  been.textContent = "🙈 We've been here (don't suggest it again)";
+  been.onclick = () => {
+    remember(task, { been: true });
+    been.disabled = true;
+    been.textContent = '🙈 Noted: new quests will skip it. Pick something else above.';
+  };
   document.getElementById('swap-remove').onclick = () => {
     questData.features = questData.features.filter(f => f.id !== taskId);
     saveEditedQuest();
@@ -1071,8 +1212,11 @@ async function openSwap(taskId) {
       questPlaces = QuestMaker.explore(centre, QuestMaker.questRadii(templates, questData),
                                        templates.place_types, templates.templates);
       questCatalogue = QuestMaker.loadCatalogue(centre);
+      questStops = questData.properties.transport === 'public'
+        ? QuestMaker.transitStops(centre, QuestMaker.questRadii(templates, questData).day_trip) : null;
     }
-    const alt = QuestMaker.alternatives(templates, questData, taskId, await questPlaces, await questCatalogue);
+    const alt = QuestMaker.alternatives(templates, questData, taskId, await questPlaces, await questCatalogue,
+                                        { history: loadHistory(), stops: await questStops });
     status.textContent = alt.same.length || alt.other.length ? '' : 'No other places found nearby.';
     const group = (heading, options) => {
       if (!options.length) return;
@@ -1177,14 +1321,84 @@ function renderQuestList() {
   });
 }
 
+// ── Planner chips: stay (pick one), ages and interests (pick any) ──
+const INTEREST_LABELS = { animals: '🐾 animals', vehicles: '🚂 vehicles', water: '💦 water',
+  climbing: '🧗 climbing & running', nature: '🌳 nature', art: '🎨 art, music & making',
+  science: '🔬 science', treats: '🍦 treats' };
+const TRANSPORT = { car: '🚗 Car', public: '🚆 Train & bus', walk: '🚶 Walks only' };
+const planner = { stay: 'week', ages: new Set([3]), interests: new Set(), transport: 'car' };
+const makerFrom = document.getElementById('maker-from'), makerTo = document.getElementById('maker-to');
+function makerDates() {
+  const dates = { from: makerFrom.value, to: makerTo.value };
+  return QuestMaker.validDates(dates) ? dates : null;
+}
+
+function renderChips() {
+  const stayBox = document.getElementById('maker-stay');
+  stayBox.innerHTML = '';
+  Object.entries(QuestMaker.STAY).forEach(([key, st]) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip' + (planner.stay === key ? ' on' : '');
+    chip.textContent = st.label;
+    chip.addEventListener('click', () => { planner.stay = key; renderChips(); });
+    stayBox.appendChild(chip);
+  });
+  const st = QuestMaker.STAY[planner.stay];
+  document.getElementById('maker-stay-value').textContent = planner.transport === 'walk'
+    ? `${st.nearby + st.dayTrips} walks`
+    : `${st.nearby + st.dayTrips} tasks: ${st.nearby} walks + ${st.dayTrips} day trip${st.dayTrips > 1 ? 's' : ''}`;
+
+  const transportBox = document.getElementById('maker-transport');
+  transportBox.innerHTML = '';
+  Object.entries(TRANSPORT).forEach(([key, label]) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip' + (planner.transport === key ? ' on' : '');
+    chip.textContent = label;
+    chip.addEventListener('click', () => { planner.transport = key; renderChips(); });
+    transportBox.appendChild(chip);
+  });
+  document.getElementById('maker-daytrip-field').classList.toggle('off', planner.transport === 'walk');
+  const visited = loadHistory().filter(h => h.been).length;
+  document.getElementById('maker-new-count').textContent = visited ? `(${visited} so far)` : '';
+
+  const toggles = (boxId, values, set, label) => {
+    const box = document.getElementById(boxId);
+    box.innerHTML = '';
+    values.forEach(v => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip' + (set.has(v) ? ' on' : '');
+      chip.textContent = label(v);
+      chip.addEventListener('click', () => {
+        if (set.has(v)) { if (set !== planner.ages || set.size > 1) set.delete(v); }  // keep at least one age
+        else set.add(v);
+        renderChips();
+      });
+      box.appendChild(chip);
+    });
+  };
+  toggles('maker-ages', [1, 2, 3, 4, 5, 6, 7, 8], planner.ages, v => String(v));
+  toggles('maker-interests', QuestMaker.INTERESTS, planner.interests, v => INTEREST_LABELS[v] || v);
+}
+
 function openMaker() {
   try {
     const saved = JSON.parse(localStorage.getItem(MAKER_SETTINGS_KEY) || '{}');
+    if (saved.stay) planner.stay = saved.stay;
+    if (saved.ages && saved.ages.length) planner.ages = new Set(saved.ages);
+    if (saved.interests) planner.interests = new Set(saved.interests);
+    if (saved.transport) planner.transport = saved.transport;
+    if (saved.new_only === false) document.getElementById('maker-new').checked = false;
+    // the last trip's dates, unless that trip is over
+    if (saved.dates && saved.dates.to >= todayISO()) { makerFrom.value = saved.dates.from; makerTo.value = saved.dates.to; }
     if (saved.nearbyKm) maker.nearby.value = saved.nearbyKm;
     if (saved.dayTripKm) maker.daytrip.value = saved.dayTripKm;
     if (saved.label && !maker.place.value) maker.place.value = saved.label;
   } catch (e) {}
   showSliderValues();
+  renderChips();
   renderQuestList();
   makerSay('');
   maker.panel.classList.add('open');
@@ -1195,6 +1409,19 @@ document.getElementById('maker-cancel').addEventListener('click', () => maker.pa
 maker.nearby.addEventListener('input', showSliderValues);
 maker.daytrip.addEventListener('input', showSliderValues);
 maker.place.addEventListener('input', () => { maker.position = null; maker.here.classList.remove('on'); });
+// Trip dates set the stay length (it can still be changed by hand afterwards).
+function onDatesChanged(e) {
+  if (e && e.target === makerFrom && makerFrom.value && (!makerTo.value || makerTo.value < makerFrom.value))
+    makerTo.value = makerFrom.value;
+  const dates = makerDates();
+  if (dates) planner.stay = QuestMaker.stayOfTrip(dates);
+  renderChips();
+}
+makerFrom.addEventListener('change', onDatesChanged);
+makerTo.addEventListener('change', onDatesChanged);
+document.getElementById('maker-dates-clear').addEventListener('click', () => {
+  makerFrom.value = ''; makerTo.value = ''; renderChips();
+});
 
 maker.here.addEventListener('click', () => {
   if (!navigator.geolocation) return makerSay('This phone cannot share its location.', true);
@@ -1212,13 +1439,16 @@ maker.go.addEventListener('click', async () => {
   const label = maker.place.value.trim();
   if (!label) return makerSay('Type a place, or tap "Use where I am".', true);
   const settings = { label, nearbyKm: +maker.nearby.value, dayTripKm: +maker.daytrip.value,
-                     rainy: document.getElementById('maker-rainy').checked };
+                     rainy: document.getElementById('maker-rainy').checked, stay: planner.stay,
+                     ages: [...planner.ages].sort((a, b) => a - b), interests: [...planner.interests],
+                     dates: makerDates(), transport: planner.transport,
+                     new_only: document.getElementById('maker-new').checked };
   localStorage.setItem(MAKER_SETTINGS_KEY, JSON.stringify(settings));
   maker.go.disabled = true;
   try {
     const templates = await fetch('./quest_templates.json').then(r => r.json());
     const quest = await QuestMaker.makeQuest(templates, {
-      ...settings, centre: maker.position, onProgress: text => makerSay(text),
+      ...settings, centre: maker.position, history: loadHistory(), onProgress: text => makerSay(text),
       catalogueLoader: c => QuestMaker.loadCatalogue(c)
     });
     localStorage.setItem(LOCAL_QUEST_PREFIX + quest.properties.slug, JSON.stringify(quest));

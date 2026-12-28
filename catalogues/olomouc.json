@@ -39,12 +39,14 @@
     {
      "text": "Cook a pretend lunch in the play kitchen",
      "emoji": "🍳",
-     "type": "go-to-place"
+     "type": "go-to-place",
+     "interest": "art"
     },
     {
      "text": "Fix something at the little workbench",
      "emoji": "🔨",
-     "type": "go-to-place"
+     "type": "go-to-place",
+     "interest": "art"
     }
    ],
    "sources": [
@@ -85,12 +87,14 @@
     {
      "text": "Board the wooden pirate ship",
      "emoji": "🏴‍☠️",
-     "type": "go-to-place"
+     "type": "go-to-place",
+     "interest": "climbing"
     },
     {
      "text": "Press your hand into the giant pin wall",
      "emoji": "✋",
-     "type": "spot-a-detail"
+     "type": "spot-a-detail",
+     "interest": "art"
     }
    ],
    "sources": [
@@ -132,12 +136,14 @@
     {
      "text": "Feed and pet the goats in their enclosure",
      "emoji": "🐐",
-     "type": "go-to-place"
+     "type": "go-to-place",
+     "interest": "animals"
     },
     {
      "text": "Ride the little zoo train",
-     "emoji": "🚂",
-     "type": "go-to-place"
+     "emoji": "🚃",
+     "type": "go-to-place",
+     "interest": "vehicles"
     }
    ],
    "sources": [
@@ -179,12 +185,14 @@
     {
      "text": "Make the sound tree sing",
      "emoji": "🎶",
-     "type": "go-to-place"
+     "type": "go-to-place",
+     "interest": "art"
     },
     {
      "text": "Build a tower from the wooden rainbow",
      "emoji": "🌈",
-     "type": "find-and-count"
+     "type": "find-and-count",
+     "interest": "art"
     }
    ],
    "sources": [
@@ -484,8 +492,8 @@
    "age_min": 2,
    "age_max": 10,
    "interests": [
-    "vehicles",
-    "science"
+    "science",
+    "art"
    ],
    "indoor": false,
    "rain_ok": false,
@@ -659,12 +667,14 @@
     {
      "text": "Watch a fairy-tale film in the planetarium",
      "emoji": "🌌",
-     "type": "go-to-place"
+     "type": "go-to-place",
+     "interest": "science"
     },
     {
      "text": "Find the water you can touch",
      "emoji": "💧",
-     "type": "spot-a-detail"
+     "type": "spot-a-detail",
+     "interest": "water"
     }
    ],
    "sources": [
@@ -696,6 +706,12 @@
    "visit_minutes": 60,
    "seasons": [
     "winter"
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2
    ],
    "tasks": [
     {
@@ -736,6 +752,15 @@
     "spring",
     "summer",
     "autumn"
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
    ],
    "tasks": [
     {
@@ -1088,6 +1113,15 @@
     "summer",
     "autumn"
    ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
    "tasks": [
     {
      "text": "Find a stalactite that looks like an animal",
@@ -1164,6 +1198,15 @@
     "spring",
     "summer",
     "autumn"
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
    ],
    "tasks": [
     {
@@ -1435,6 +1478,15 @@
     "summer",
     "autumn"
    ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
    "tasks": [
     {
      "text": "Count the steps in the cave",
@@ -1472,6 +1524,13 @@
     "spring",
     "summer",
     "autumn"
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
    ],
    "tasks": [
     {
