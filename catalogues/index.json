@@ -7,6 +7,14 @@
    "lng": 17.25114,
    "places": 37,
    "updated": "2026-12-26"
+  },
+  {
+   "file": "brno.json",
+   "city": "Brno",
+   "lat": 49.19224,
+   "lng": 16.61134,
+   "places": 38,
+   "updated": "2026-12-28"
   }
  ]
 }

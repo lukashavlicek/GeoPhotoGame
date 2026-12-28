@@ -1,0 +1,192 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "name": "Brno · curated · winter 2026",
+    "centre": {
+      "label": "Brno",
+      "lat": 49.1922443,
+      "lng": 16.6113382
+    },
+    "season": "winter",
+    "age": 3,
+    "made_in": "curate_places.py"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "curated-vida-science-centre",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.584427,
+          49.186618
+        ]
+      },
+      "properties": {
+        "title": "Make something spin, splash or light up",
+        "type": "go-to-place",
+        "emoji": "💡",
+        "tier": "nearby",
+        "place_name": "VIDA! science centre",
+        "distance_km": 2.1,
+        "source": "curated",
+        "why": "Its own children's science area for about ages 2-6: everything is meant to be touched; short science shows.",
+        "kid_score": 0.85
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "curated-luzanky-playground",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.609806,
+          49.206156
+        ]
+      },
+      "properties": {
+        "title": "Find the wooden piglets and sit on one",
+        "type": "spot-a-detail",
+        "emoji": "🐷",
+        "tier": "nearby",
+        "place_name": "Lužánky playground",
+        "distance_km": 1.6,
+        "source": "curated",
+        "why": "Built for the smallest kids; a traffic playground next door for bigger ones. Pram-friendly paths.",
+        "kid_score": 0.85
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "curated-the-brno-dragon",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.608715,
+          49.193161
+        ]
+      },
+      "properties": {
+        "title": "Find the Brno dragon hanging from the ceiling",
+        "type": "spot-a-detail",
+        "emoji": "🐉",
+        "tier": "nearby",
+        "place_name": "The Brno dragon",
+        "distance_km": 0.2,
+        "source": "curated",
+        "why": "A real dragon from a story, hanging from the ceiling, free and two minutes from the main square.",
+        "kid_score": 0.8
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "curated-tyrsuv-park-goats",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.603035,
+          49.20287
+        ]
+      },
+      "properties": {
+        "title": "Count the goats in Tyršův park",
+        "type": "find-and-count",
+        "emoji": "🐐",
+        "tier": "nearby",
+        "place_name": "Tyršův park goats",
+        "distance_km": 1.3,
+        "source": "curated",
+        "why": "Goats to watch right in town, free.",
+        "kid_score": 0.7
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "curated-observatory-and-planetarium",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.583642,
+          49.204766
+        ]
+      },
+      "properties": {
+        "title": "Lie back and find the Moon in the planetarium",
+        "type": "go-to-place",
+        "emoji": "🌙",
+        "tier": "nearby",
+        "place_name": "Observatory and planetarium",
+        "distance_km": 2.4,
+        "source": "curated",
+        "why": "Animated dome shows for small kids (e.g. 'Kočičí dobrodružství na vesmírné stanici'), stars on the ceiling.",
+        "kid_score": 0.7
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "curated-bruno-family-park",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.668434,
+          49.181262
+        ]
+      },
+      "properties": {
+        "title": "Steer a little boat across the play sea",
+        "type": "go-to-place",
+        "emoji": "⛵",
+        "tier": "day_trip",
+        "place_name": "BRuNO Family Park",
+        "distance_km": 4.3,
+        "source": "curated",
+        "why": "A separate toddler area 'Mláďata' for under-4s, plus a 14-storey maze, little boats on a 'sea', go-karts and a slide.",
+        "kid_score": 0.95
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "curated-technical-museum-technicka-herna",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.581574,
+          49.228137
+        ]
+      },
+      "properties": {
+        "title": "Find the biggest steam engine and say 'choo choo'",
+        "type": "spot-a-detail",
+        "emoji": "🚂",
+        "tier": "day_trip",
+        "place_name": "Technical Museum: Technická herna",
+        "distance_km": 4.5,
+        "source": "curated",
+        "why": "Touching is allowed in the playroom; old trams, cars and steam engines in the halls. Tram 12 stops outside.",
+        "kid_score": 0.75
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "curated-aquapark-kohoutovice",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.541129,
+          49.193209
+        ]
+      },
+      "properties": {
+        "title": "Float down the wild river",
+        "type": "go-to-place",
+        "emoji": "🏊",
+        "tier": "day_trip",
+        "place_name": "Aquapark Kohoutovice",
+        "distance_km": 5.1,
+        "source": "curated",
+        "why": "Warm water and a wild river to float down.",
+        "kid_score": 0.75
+      }
+    }
+  ]
+}

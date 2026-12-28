@@ -1,0 +1,1621 @@
+{
+ "city": "Brno",
+ "made": "2026-12-28",
+ "model": "researched by hand in a Claude Code session",
+ "method": "web search: Kudy z nudy, GoToBrno 'Brno with kids', Slevomat family articles, Kidvoyage and listings; kid scores judged for age 2-4",
+ "age": 3,
+ "centre": {
+  "label": "Brno",
+  "lat": 49.1922443,
+  "lng": 16.6113382
+ },
+ "located": "2026-12-28",
+ "places": [
+  {
+   "name": "BRuNO Family Park",
+   "map_name": "BRuNO Family Park",
+   "town": "Brno-Slatina",
+   "category": "indoor play park",
+   "description": "Huge air-conditioned indoor play park (4,000 m²) with a restaurant.",
+   "why_kids": "A separate toddler area 'Mláďata' for under-4s, plus a 14-storey maze, little boats on a 'sea', go-karts and a slide.",
+   "kid_score": 0.95,
+   "age_min": 1,
+   "age_max": 12,
+   "interests": [
+    "climbing",
+    "water",
+    "vehicles"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 180,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Steer a little boat across the play sea",
+     "emoji": "⛵",
+     "type": "go-to-place",
+     "interest": "water"
+    },
+    {
+     "text": "Find the toddler zone and climb its soft hill",
+     "emoji": "🧸",
+     "type": "go-to-place",
+     "interest": "climbing"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktivity/bruno-family-park-v-brne",
+    "https://cnn.iprima.cz/nuda-v-brne-v-bruno-family-parku-ani-na-chvili-tady-vladnou-hra-a-zabava-512349",
+    "https://kidvoyage.com/things-to-do/czech-republic/brno/bruno-family-park"
+   ],
+   "caveats": "Busy at weekends and in school holidays; check prices before going.",
+   "lat": 49.181262,
+   "lng": 16.6684339,
+   "located_by": "nominatim:name",
+   "distance_m": 4325
+  },
+  {
+   "name": "Zoo Brno",
+   "map_name": "Zoo Brno",
+   "town": "Brno-Bystrc, U Zoologické zahrady 46",
+   "category": "zoo",
+   "description": "City zoo on Mniší hora, open all year.",
+   "why_kids": "A children's zoo where kids feed animals from a dispenser, a playground with swings, a zoo train for tired legs; stroller-height views.",
+   "kid_score": 0.95,
+   "age_min": 1,
+   "age_max": 99,
+   "interests": [
+    "animals",
+    "vehicles"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "paid",
+   "visit_minutes": 240,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Feed the animals in the children's zoo",
+     "emoji": "🐐",
+     "type": "go-to-place",
+     "interest": "animals"
+    },
+    {
+     "text": "Ride the zoo train up the hill",
+     "emoji": "🚃",
+     "type": "go-to-place",
+     "interest": "vehicles"
+    }
+   ],
+   "sources": [
+    "https://www.slevomat.cz/vylety/5822-zoo-brno",
+    "https://kidvoyage.com/things-to-do/czech-republic/brno/brno-zoo",
+    "https://www.gotobrno.cz/en/explore-brno/go-to-brno-with-kids/"
+   ],
+   "caveats": "Hilly; the zoo train runs in the main season only. Plan breaks: a full visit takes 3+ hours.",
+   "lat": 49.2301151,
+   "lng": 16.5333937,
+   "located_by": "nominatim:address",
+   "distance_m": 7056
+  },
+  {
+   "name": "VIDA! science centre",
+   "map_name": "VIDA! science centrum",
+   "town": "Brno, Křížkovského 12",
+   "category": "science centre",
+   "description": "Hands-on science centre next to the exhibition grounds.",
+   "why_kids": "Its own children's science area for about ages 2-6: everything is meant to be touched; short science shows.",
+   "kid_score": 0.85,
+   "age_min": 2,
+   "age_max": 15,
+   "interests": [
+    "science",
+    "water"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 150,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Make something spin, splash or light up",
+     "emoji": "💡",
+     "type": "go-to-place",
+     "interest": "science"
+    }
+   ],
+   "sources": [
+    "https://www.visitczechia.com/en-us/things-to-do/places/experiences/interactive-exhibition/c-brno-vida-science-center",
+    "https://wikiwand.com/cs/articles/VIDA!_science_centrum",
+    "https://www.kudyznudy.cz/aktuality/detsky-den-v-technickem-muzeu-v-brne"
+   ],
+   "caveats": "Closed Mondays (per a listing; check vida.cz). The outdoor part is open May-September only.",
+   "lat": 49.186618,
+   "lng": 16.5844271,
+   "located_by": "nominatim:address",
+   "distance_m": 2053
+  },
+  {
+   "name": "Lužánky playground",
+   "map_name": "Lužánky",
+   "town": "Brno, Lužánky (Pionýrská side)",
+   "category": "playground",
+   "description": "The lower part of Brno's oldest park is for kids: sandpit, slides, swings and wooden piglets.",
+   "why_kids": "Built for the smallest kids; a traffic playground next door for bigger ones. Pram-friendly paths.",
+   "kid_score": 0.85,
+   "age_min": 1,
+   "age_max": 8,
+   "interests": [
+    "climbing",
+    "nature"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 75,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find the wooden piglets and sit on one",
+     "emoji": "🐷",
+     "type": "spot-a-detail",
+     "interest": "animals"
+    }
+   ],
+   "sources": [
+    "https://www.slevomat.cz/vylety/7320-park-luzanky",
+    "https://www.gotobrno.cz/en/explore-brno/go-to-brno-with-kids/"
+   ],
+   "caveats": "",
+   "lat": 49.206156,
+   "lng": 16.6098059,
+   "located_by": "osm:node/12640669882",
+   "distance_m": 1551
+  },
+  {
+   "name": "Dinopark Vyškov",
+   "map_name": "DinoPark Vyškov",
+   "town": "Vyškov",
+   "category": "dinosaur park",
+   "description": "Dinosaur park with a zoo about 35 km from Brno.",
+   "why_kids": "Life-size roaring dinosaurs and a small zoo.",
+   "kid_score": 0.85,
+   "age_min": 2,
+   "age_max": 12,
+   "interests": [
+    "animals",
+    "science"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "paid",
+   "visit_minutes": 240,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find a dinosaur that roars",
+     "emoji": "🦖",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://www.slevomat.cz/magazin/1708-kam-na-vylet-do-prirody-s-detmi-v-okoli-brna-a-vyskova"
+   ],
+   "caveats": "Bring a packed lunch; check the season.",
+   "lat": 49.2765293,
+   "lng": 16.9979387,
+   "located_by": "osm:way/130305329",
+   "distance_m": 29593
+  },
+  {
+   "name": "The Brno dragon",
+   "map_name": "Stará radnice",
+   "town": "Brno, Radnická 8",
+   "category": "landmark",
+   "description": "The 'dragon' (a stuffed crocodile) of the Brno legend hangs in the passage of the Old Town Hall.",
+   "why_kids": "A real dragon from a story, hanging from the ceiling, free and two minutes from the main square.",
+   "kid_score": 0.8,
+   "age_min": 2,
+   "age_max": 99,
+   "interests": [
+    "animals",
+    "art"
+   ],
+   "indoor": false,
+   "rain_ok": true,
+   "cost": "free",
+   "visit_minutes": 20,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find the Brno dragon hanging from the ceiling",
+     "emoji": "🐉",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktuality/detsky-den-v-technickem-muzeu-v-brne"
+   ],
+   "caveats": "In the passage of the Old Town Hall, under a roof.",
+   "lat": 49.1931609,
+   "lng": 16.6087152,
+   "located_by": "osm:node/12496771462",
+   "distance_m": 216
+  },
+  {
+   "name": "Brno dam boats",
+   "map_name": "Přístaviště Bystrc",
+   "town": "Brno-Bystrc, přístaviště",
+   "category": "boat trip",
+   "description": "Passenger boats on the Brno reservoir from Bystrc towards Veveří castle; run in all weather.",
+   "why_kids": "A real boat ride on a big lake; beaches with gentle entry nearby.",
+   "kid_score": 0.8,
+   "age_min": 1,
+   "age_max": 99,
+   "interests": [
+    "water",
+    "vehicles"
+   ],
+   "indoor": false,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 120,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tasks": [
+    {
+     "text": "Ride the boat and wave to the shore",
+     "emoji": "⛴️",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktivity/lodni-doprava-na-brnenske-prehrade",
+    "https://www.kudyznudy.cz/aktivity/brnenska-prehrada"
+   ],
+   "caveats": "Season 2026: 11 April to end of October; check dpmb.cz for 2027.",
+   "lat": 49.2283449,
+   "lng": 16.5220444,
+   "located_by": "nominatim:name",
+   "distance_m": 7628
+  },
+  {
+   "name": "Aqualand Moravia",
+   "map_name": "Aqualand Moravia",
+   "town": "Pasohlávky",
+   "category": "water park",
+   "description": "Big water park 37 km south of Brno with thermal water at 32-37 °C.",
+   "why_kids": "Warm water, kids' pools and slides; good on rainy days.",
+   "kid_score": 0.8,
+   "age_min": 1,
+   "age_max": 99,
+   "interests": [
+    "water"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 240,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Splash in the warm kids' pool",
+     "emoji": "💦",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.slevomat.cz/magazin/868-kam-s-detmi-v-brne-a-okoli-mame-pro-vas-7-tipu-na-vylety"
+   ],
+   "caveats": "Pricey; busy at weekends.",
+   "lat": 48.9023813,
+   "lng": 16.5735999,
+   "located_by": "nominatim:name",
+   "distance_m": 32348
+  },
+  {
+   "name": "Bongo Brno",
+   "map_name": "Bongo",
+   "town": "Brno, Avion Shopping Park (Skandinávská 2)",
+   "category": "indoor play park",
+   "description": "Large indoor playroom named on the city's family page.",
+   "why_kids": "Big soft-play climbing frames and slides for a rainy day.",
+   "kid_score": 0.75,
+   "age_min": 1,
+   "age_max": 12,
+   "interests": [
+    "climbing"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 150,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Whoosh down the biggest slide",
+     "emoji": "🛝",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.gotobrno.cz/en/explore-brno/go-to-brno-with-kids/"
+   ],
+   "caveats": "Only a one-line mention found; no toddler details. Check before going.",
+   "lat": 49.1584077,
+   "lng": 16.6267349,
+   "located_by": "nominatim:address",
+   "distance_m": 3925
+  },
+  {
+   "name": "Technical Museum: Technická herna",
+   "map_name": "Technické muzeum v Brně",
+   "town": "Brno, Purkyňova 105",
+   "category": "museum",
+   "description": "Moravia's largest technical museum; its 'technical playroom' is a hands-on experimentarium.",
+   "why_kids": "Touching is allowed in the playroom; old trams, cars and steam engines in the halls. Tram 12 stops outside.",
+   "kid_score": 0.75,
+   "age_min": 3,
+   "age_max": 15,
+   "interests": [
+    "science",
+    "vehicles"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 150,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find the biggest steam engine and say 'choo choo'",
+     "emoji": "🚂",
+     "type": "spot-a-detail",
+     "interest": "vehicles"
+    },
+    {
+     "text": "Try an experiment in the technical playroom",
+     "emoji": "🔧",
+     "type": "go-to-place",
+     "interest": "science"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktivity/technicke-muzeum-v-brne-technicka-herna-experi",
+    "https://www.gotobrno.cz/en/place/brno-technical-museum-technicke-muzeum-v-brne/"
+   ],
+   "caveats": "Most experiments suit age 4+; a 3-year-old needs help. Check opening days.",
+   "lat": 49.2281373,
+   "lng": 16.5815737,
+   "located_by": "osm:way/50734707",
+   "distance_m": 4539
+  },
+  {
+   "name": "Hády llama centre",
+   "map_name": "Lama centrum Hády",
+   "town": "Brno, Hády",
+   "category": "farm",
+   "description": "Small llama farm on the Hády terraces, north-east Brno.",
+   "why_kids": "Llamas to stroke and walk with.",
+   "kid_score": 0.75,
+   "age_min": 2,
+   "age_max": 99,
+   "interests": [
+    "animals"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "low",
+   "visit_minutes": 90,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Stroke a llama's woolly neck",
+     "emoji": "🦙",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.gotobrno.cz/en/explore-brno/go-to-brno-with-kids/"
+   ],
+   "caveats": "Opening by arrangement or on set days, check lamacentrum.cz before going.",
+   "lat": 49.2225611,
+   "lng": 16.674061,
+   "located_by": "osm:node/565778349",
+   "distance_m": 5668
+  },
+  {
+   "name": "Aquapark Kohoutovice",
+   "map_name": "Aquapark Kohoutovice",
+   "town": "Brno-Kohoutovice",
+   "category": "pool",
+   "description": "City aquapark with a 90 m slide, a wild river and, in summer, a rooftop pool.",
+   "why_kids": "Warm water and a wild river to float down.",
+   "kid_score": 0.75,
+   "age_min": 1,
+   "age_max": 99,
+   "interests": [
+    "water"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 120,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Float down the wild river",
+     "emoji": "🏊",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktuality/detsky-den-v-technickem-muzeu-v-brne"
+   ],
+   "caveats": "No toddler pool confirmed in the sources.",
+   "lat": 49.1932087,
+   "lng": 16.541129,
+   "located_by": "osm:way/81687288",
+   "distance_m": 5103
+  },
+  {
+   "name": "Tyršův park goats",
+   "map_name": "Tyršův sad",
+   "town": "Brno, Tyršův sad",
+   "category": "park",
+   "description": "Park on a former cemetery that keeps goats.",
+   "why_kids": "Goats to watch right in town, free.",
+   "kid_score": 0.7,
+   "age_min": 1,
+   "age_max": 99,
+   "interests": [
+    "animals",
+    "nature"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 45,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Count the goats in Tyršův park",
+     "emoji": "🐐",
+     "type": "find-and-count"
+    }
+   ],
+   "sources": [
+    "https://www.gotobrno.cz/en/explore-brno/go-to-brno-with-kids/"
+   ],
+   "caveats": "Free; goats may be inside on cold days.",
+   "lat": 49.2028696,
+   "lng": 16.6030351,
+   "located_by": "osm:way/26975763",
+   "distance_m": 1327
+  },
+  {
+   "name": "Anthropos mammoth",
+   "map_name": "Pavilon Anthropos",
+   "town": "Brno, Pisárecká 5",
+   "category": "museum",
+   "description": "Moravian Museum's prehistory pavilion with a life-size 3.5 m mammoth and its calf.",
+   "why_kids": "A giant mammoth mum and baby to stand under.",
+   "kid_score": 0.7,
+   "age_min": 3,
+   "age_max": 99,
+   "interests": [
+    "animals",
+    "science"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 60,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Stand under the giant mammoth and roar",
+     "emoji": "🦣",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.slevomat.cz/vylety/7016-anthropos-brno",
+    "https://www.kudyznudy.cz/aktuality/detsky-den-v-technickem-muzeu-v-brne"
+   ],
+   "caveats": "Next to the Pisárky park; check opening hours on mzm.cz.",
+   "lat": 49.1921153,
+   "lng": 16.5671639,
+   "located_by": "osm:node/463552817",
+   "distance_m": 3210
+  },
+  {
+   "name": "Observatory and planetarium",
+   "map_name": "Hvězdárna a planetárium Brno",
+   "town": "Brno, Kraví hora",
+   "category": "observatory",
+   "description": "Digital planetarium in the Kraví hora park with shows for the youngest viewers.",
+   "why_kids": "Animated dome shows for small kids (e.g. 'Kočičí dobrodružství na vesmírné stanici'), stars on the ceiling.",
+   "kid_score": 0.7,
+   "age_min": 3,
+   "age_max": 99,
+   "interests": [
+    "science"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 60,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Lie back and find the Moon in the planetarium",
+     "emoji": "🌙",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://cnn.iprima.cz/probiha-invaze-mimozemstanu-rika-reditel-hvezdarny-a-planetaria-brno-ty-se-staly-centrem-pro-mimozemskou-civilizaci-518297",
+    "https://www.hvezdarna.cz/en/porad/the-universe-through-all-the-senses-3d/",
+    "https://www.kudyznudy.cz/aktuality/detsky-den-v-technickem-muzeu-v-brne"
+   ],
+   "caveats": "Pick a show marked for the youngest; no age rule found.",
+   "lat": 49.2047665,
+   "lng": 16.5836423,
+   "located_by": "osm:node/88978151",
+   "distance_m": 2447
+  },
+  {
+   "name": "Holedná deer park",
+   "map_name": "Obora Holedná",
+   "town": "Brno-Jundrov",
+   "category": "forest",
+   "description": "Forest enclosure with fallow deer, wild boar and mouflons.",
+   "why_kids": "Deer and wild boar in a forest, free.",
+   "kid_score": 0.7,
+   "age_min": 2,
+   "age_max": 99,
+   "interests": [
+    "animals",
+    "nature"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 90,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Spot a deer between the trees",
+     "emoji": "🦌",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://www.gotobrno.cz/en/explore-brno/go-to-brno-with-kids/"
+   ],
+   "caveats": "Animals are wild; you may need patience.",
+   "lat": 49.2132227,
+   "lng": 16.5378546,
+   "located_by": "osm:node/654588693",
+   "distance_m": 5826
+  },
+  {
+   "name": "Permonium and Duhový svět",
+   "map_name": "Permonium",
+   "town": "Oslavany",
+   "category": "adventure park",
+   "description": "Story park about mine gnomes in Oslavany; the Duhový svět part is for the smallest, with water play and a rainbow fairy.",
+   "why_kids": "Gnome tunnels, a maze and water play for little ones; pram-friendly tower.",
+   "kid_score": 0.7,
+   "age_min": 3,
+   "age_max": 12,
+   "interests": [
+    "water",
+    "art",
+    "climbing"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "paid",
+   "visit_minutes": 180,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tasks": [
+    {
+     "text": "Find a little mine gnome (permoník)",
+     "emoji": "⛏️",
+     "type": "spot-a-detail",
+     "interest": "art"
+    },
+    {
+     "text": "Splash in the rainbow fairy's water play",
+     "emoji": "🌈",
+     "type": "go-to-place",
+     "interest": "water"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktivity/oslavanske-permonium-zabavni-park-s-pribehem",
+    "https://www.slevomat.cz/magazin/572-sem-musite-permonium-r-a-duhovy-svet-vila-stoly-zacarovane-jezero-bludiste-jizda-na-voru"
+   ],
+   "caveats": "Main game is for ages 6-10; each attraction is paid separately (2019-20 reviews). Check permonium.cz.",
+   "lat": 49.1267307,
+   "lng": 16.3419192,
+   "located_by": "nominatim:name",
+   "distance_m": 20902
+  },
+  {
+   "name": "Narrow-gauge railway Zbýšov",
+   "map_name": "Muzeum průmyslových železnic",
+   "town": "Zastávka u Brna / Zbýšov",
+   "category": "railway",
+   "description": "Museum of industrial railways with rides on a small narrow-gauge train.",
+   "why_kids": "Ride a tiny train pulled by an old locomotive.",
+   "kid_score": 0.7,
+   "age_min": 2,
+   "age_max": 99,
+   "interests": [
+    "vehicles"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "low",
+   "visit_minutes": 120,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "tasks": [
+    {
+     "text": "Ride the tiny museum train",
+     "emoji": "🚂",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.slevomat.cz/vylety/7256-muzeum-prumyslovych-zeleznic-a-uzkokolejka-ve-zbysove",
+    "https://www.turistika.cz/trasy/zastavka-u-brna-nadrazi-cd-muzeum-prumyslovych-zeleznic-zbysov/detail"
+   ],
+   "caveats": "Runs on selected days only; check the timetable.",
+   "lat": 49.1648316,
+   "lng": 16.3521778,
+   "located_by": "osm:way/967527460",
+   "distance_m": 19083
+  },
+  {
+   "name": "Wilson's Forest playgrounds",
+   "map_name": "Wilsonův les",
+   "town": "Brno, Wilsonův les",
+   "category": "forest",
+   "description": "Brno's biggest forest park, with three playgrounds close together above the Rosnička sports hall.",
+   "why_kids": "Forest playgrounds and paths to run on.",
+   "kid_score": 0.65,
+   "age_min": 2,
+   "age_max": 12,
+   "interests": [
+    "nature",
+    "climbing"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 90,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find a stick taller than you in the forest",
+     "emoji": "🌲",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://www.slevomat.cz/vylety/7444-lesni-hriste-wilsonuv-les",
+    "https://mapnook.com/map/d/wilsons-forest-playgrounds"
+   ],
+   "caveats": "Sources don't say which playground suits toddlers.",
+   "lat": 49.2025151,
+   "lng": 16.5751972,
+   "located_by": "nominatim:name",
+   "distance_m": 2864
+  },
+  {
+   "name": "Divadlo Radost",
+   "map_name": "Divadlo Radost",
+   "town": "Brno, Bratislavská 32",
+   "category": "theatre",
+   "description": "Brno's oldest children's theatre (since 1947), puppets and fairy tales.",
+   "why_kids": "Puppet fairy tales made for small kids.",
+   "kid_score": 0.65,
+   "age_min": 3,
+   "age_max": 12,
+   "interests": [
+    "art"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 75,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Wave goodbye to the puppets after the show",
+     "emoji": "🎭",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.gotobrno.cz/en/explore-brno/go-to-brno-with-kids/"
+   ],
+   "caveats": "Pick a show for the youngest (3+).",
+   "lat": 49.19891,
+   "lng": 16.6177972,
+   "located_by": "nominatim:address",
+   "distance_m": 877
+  },
+  {
+   "name": "Babí doly frog pond",
+   "map_name": "Babí doly",
+   "town": "near Bílovice nad Svitavou",
+   "category": "walk",
+   "description": "Nature reserve about 14 km from Brno with a 1.6 km family nature trail and a pond full of frogs.",
+   "why_kids": "A short, easy trail and frogs to find.",
+   "kid_score": 0.65,
+   "age_min": 2,
+   "age_max": 99,
+   "interests": [
+    "nature",
+    "animals"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 90,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find a frog by the pond",
+     "emoji": "🐸",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://www.slevomat.cz/magazin/1708-kam-na-vylet-do-prirody-s-detmi-v-okoli-brna-a-vyskova",
+    "https://www.slevomat.cz/magazin/1458-kam-s-detmi-na-vylet-v-okoli-brna-palava-chriby"
+   ],
+   "caveats": "Frogs are easiest to find in spring.",
+   "lat": 49.2896827,
+   "lng": 16.6030889,
+   "located_by": "nominatim:name",
+   "distance_m": 10851
+  },
+  {
+   "name": "Topolino",
+   "map_name": "Topolino",
+   "town": "Brno-Slatina",
+   "category": "kids cafe",
+   "description": "Children's café with a playroom and a crawling corner for babies.",
+   "why_kids": "A toddler corner, toys, a changing and nursing room; parents get a coffee.",
+   "kid_score": 0.6,
+   "age_min": 0,
+   "age_max": 6,
+   "interests": [
+    "art"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 90,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Have a babyccino while the toys wait",
+     "emoji": "☕",
+     "type": "go-to-place",
+     "interest": "treats"
+    }
+   ],
+   "sources": [
+    "https://www.slevomat.cz/podnik/106261-topolino"
+   ],
+   "caveats": "Reviews are from 2017-2019; check that it is still open.",
+   "lat": 49.175771,
+   "lng": 16.6874489,
+   "located_by": "nominatim:address",
+   "distance_m": 5827
+  },
+  {
+   "name": "Kraví hora park",
+   "map_name": "Kraví hora",
+   "town": "Brno, Kraví hora",
+   "category": "park",
+   "description": "Big hill park with a view of Brno, playgrounds and bike paths, next to the planetarium.",
+   "why_kids": "Playgrounds and space to run, a city view.",
+   "kid_score": 0.6,
+   "age_min": 1,
+   "age_max": 99,
+   "interests": [
+    "nature",
+    "climbing"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 60,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Wave at the whole city from the top of Kraví hora",
+     "emoji": "👋",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktivity/kravi-hora-brno-misto-pro-relaxaci-vedu-i-sport",
+    "https://www.slevomat.cz/vylety/7194-park-kravi-hora-brno"
+   ],
+   "caveats": "One playground in the sports centre is for paying visitors only.",
+   "lat": 49.2010869,
+   "lng": 16.5862818,
+   "located_by": "osm:way/59753494",
+   "distance_m": 2069
+  },
+  {
+   "name": "Riviéra swimming area",
+   "map_name": "Koupaliště Riviéra",
+   "town": "Brno, Bauerova",
+   "category": "pool",
+   "description": "Outdoor swimming pools by the Svratka.",
+   "why_kids": "Summer splashing in big outdoor pools.",
+   "kid_score": 0.6,
+   "age_min": 1,
+   "age_max": 99,
+   "interests": [
+    "water"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "low",
+   "visit_minutes": 150,
+   "seasons": [
+    "summer"
+   ],
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "tasks": [
+    {
+     "text": "Splash in the outdoor pool",
+     "emoji": "💦",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.gotobrno.cz/en/explore-brno/go-to-brno-with-kids/"
+   ],
+   "caveats": "Summer only.",
+   "lat": 49.1853842,
+   "lng": 16.5722547,
+   "located_by": "osm:way/430227955",
+   "distance_m": 2941
+  },
+  {
+   "name": "Public transport depot Líšeň",
+   "map_name": "Areál MHD Líšeň",
+   "town": "Brno-Líšeň, Holzova 4",
+   "category": "museum",
+   "description": "Technical Museum's depot with almost every Brno tram ever built.",
+   "why_kids": "A hall full of old trams.",
+   "kid_score": 0.6,
+   "age_min": 2,
+   "age_max": 99,
+   "interests": [
+    "vehicles"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 60,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Count the old trams in the depot",
+     "emoji": "🚋",
+     "type": "find-and-count"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktivity/areal-mhd-v-brne-lisni"
+   ],
+   "caveats": "Visits by reservation (one listing: book 10 days ahead). Check with tmbrno.cz.",
+   "lat": 49.2003406,
+   "lng": 16.6944093,
+   "located_by": "nominatim:address",
+   "distance_m": 6103
+  },
+  {
+   "name": "Garden railway Obřany",
+   "map_name": "Zahradní železnice Obřany",
+   "town": "Brno-Obřany",
+   "category": "railway",
+   "description": "A garden railway in Obřany, on the city's family page.",
+   "why_kids": "Little trains running through a garden.",
+   "kid_score": 0.6,
+   "age_min": 2,
+   "age_max": 99,
+   "interests": [
+    "vehicles"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "low",
+   "visit_minutes": 60,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Watch the little garden train go round",
+     "emoji": "🚂",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://www.gotobrno.cz/en/explore-brno/go-to-brno-with-kids/"
+   ],
+   "caveats": "Opening days not found; check before going.",
+   "lat": 49.22775,
+   "lng": 16.658354,
+   "located_by": "manual: Nominatim 'Zahradní železnice, Mlýnské nábřeží, Obřany'",
+   "distance_m": 5220
+  },
+  {
+   "name": "Holásky wooden playground",
+   "map_name": "Dětské hřiště Holásky",
+   "town": "Brno-Tuřany, Holásky",
+   "category": "playground",
+   "description": "Newer wooden playground about 15 minutes from the centre.",
+   "why_kids": "Big wooden climbing structures.",
+   "kid_score": 0.6,
+   "age_min": 2,
+   "age_max": 12,
+   "interests": [
+    "climbing"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 60,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Climb to the top of the wooden tower",
+     "emoji": "🏰",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktivity/detske-hriste-holasky-u-brna"
+   ],
+   "caveats": "",
+   "lat": 49.143299,
+   "lng": 16.650922,
+   "located_by": "manual: centre of Holásky (playground not in OSM)",
+   "distance_m": 6157
+  },
+  {
+   "name": "Punkevní caves and Macocha",
+   "map_name": "Punkevní jeskyně",
+   "town": "Moravský kras, Skalní mlýn",
+   "category": "cave",
+   "description": "Show cave with an underground boat ride and the Macocha abyss; a short cable car above the gorge.",
+   "why_kids": "Boats underground, a cable car and a giant abyss.",
+   "kid_score": 0.6,
+   "age_min": 3,
+   "age_max": 99,
+   "interests": [
+    "water",
+    "vehicles",
+    "nature"
+   ],
+   "indoor": false,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 180,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tasks": [
+    {
+     "text": "Ride the cable car over the gorge",
+     "emoji": "🚡",
+     "type": "go-to-place",
+     "interest": "vehicles"
+    },
+    {
+     "text": "Look down into the giant Macocha abyss",
+     "emoji": "🕳️",
+     "type": "spot-a-detail",
+     "interest": "nature"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktivity/prochazka-punkevnimi-jeskynemi-v-moravskem-krasu",
+    "https://www.slevomat.cz/vylety/4315-punkevni-jeskyne",
+    "https://www.novinky.cz/clanek/cestovani-lanovka-na-macose-je-konecne-bezbarierova-trvalo-to-30-let-40510745"
+   ],
+   "caveats": "No prams in the cave; book ahead (often full). Cable car not in winter; boat ride only on the first or last tour at times.",
+   "lat": 49.3711415,
+   "lng": 16.7261937,
+   "located_by": "osm:node/833865586",
+   "distance_m": 21567
+  },
+  {
+   "name": "Dinosaur tooth at Dietrichstein Palace",
+   "map_name": "Dietrichsteinský palác",
+   "town": "Brno, Zelný trh 8",
+   "category": "kids museum",
+   "description": "Moravian Museum's 'Vanished life in Moravia' exhibition; its star is a predatory dinosaur's tooth. The Children's Museum runs family exhibitions here.",
+   "why_kids": "Dinosaurs and fossils; the Children's Museum plans touch-and-smell activities and live animals.",
+   "kid_score": 0.55,
+   "age_min": 3,
+   "age_max": 99,
+   "interests": [
+    "science",
+    "animals"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 60,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find the dinosaur tooth",
+     "emoji": "🦖",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktuality/detsky-den-v-technickem-muzeu-v-brne",
+    "https://www.mzm.cz/fileadmin/user_upload/TZ_Detske_muzeum_Moravskeho_zemskeho_muzea_je_tu_pro_vsechny.docx"
+   ],
+   "caveats": "Children's Museum exhibitions change; check mzm.cz for what is on.",
+   "lat": 49.1918535,
+   "lng": 16.6083208,
+   "located_by": "osm:way/50172409",
+   "distance_m": 224
+  },
+  {
+   "name": "Výpustek cave",
+   "map_name": "Výpustek",
+   "town": "Březina u Křtin",
+   "category": "cave",
+   "description": "Cave in the Moravian Karst with the 'Jeskyně a lidé' exhibition and a short, flat route.",
+   "why_kids": "A real cave on a flat floor, even with a pram.",
+   "kid_score": 0.55,
+   "age_min": 2,
+   "age_max": 99,
+   "interests": [
+    "nature",
+    "science"
+   ],
+   "indoor": false,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 60,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tasks": [
+    {
+     "text": "Find a bat sign in the cave",
+     "emoji": "🦇",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktuality/vzhuru-dolu-do-krasovych-jeskyni"
+   ],
+   "caveats": "Check the season; caves are cold inside.",
+   "lat": 49.291142,
+   "lng": 16.723862,
+   "located_by": "manual: Nominatim 'Jeskyně a lidé, Výpustek, Březina'",
+   "distance_m": 13699
+  },
+  {
+   "name": "Dragon and fire horse cellar",
+   "map_name": "Mincmistrovský sklep",
+   "town": "Brno, Dominikánské náměstí 1",
+   "category": "museum",
+   "description": "Cellars under the New Town Hall with a multimedia show of Brno legends 'Ohnivý kůň a drak'.",
+   "why_kids": "Legends with a dragon and a fire horse, told with light and sound.",
+   "kid_score": 0.5,
+   "age_min": 4,
+   "age_max": 99,
+   "interests": [
+    "art"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "low",
+   "visit_minutes": 45,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Spot the fire horse in the cellar",
+     "emoji": "🐴",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktuality/detsky-den-v-technickem-muzeu-v-brne"
+   ],
+   "caveats": "Dark and loud parts may scare a 3-year-old.",
+   "lat": 49.1939213,
+   "lng": 16.6061112,
+   "located_by": "nominatim:address",
+   "distance_m": 423
+  },
+  {
+   "name": "Otevřená zahrada",
+   "map_name": "Otevřená zahrada",
+   "town": "Brno, Údolní 33",
+   "category": "garden",
+   "description": "Educational garden of the Partnership Foundation, open to the public.",
+   "why_kids": "Garden paths, water and plants to touch; free.",
+   "kid_score": 0.5,
+   "age_min": 2,
+   "age_max": 99,
+   "interests": [
+    "nature",
+    "water"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 45,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find a bug in the garden",
+     "emoji": "🐞",
+     "type": "spot-a-detail",
+     "interest": "nature"
+    }
+   ],
+   "sources": [
+    "https://www.slevomat.cz/vylety/7316-otevrena-zahrada-brno",
+    "https://www.gotobrno.cz/en/explore-brno/go-to-brno-with-kids/"
+   ],
+   "caveats": "No toddler details found; check opening hours.",
+   "lat": 49.19695,
+   "lng": 16.597631,
+   "located_by": "manual: Nominatim 'Otevřená zahrada, Veveří, Brno-střed'",
+   "distance_m": 1125
+  },
+  {
+   "name": "Rozmarýnek nature garden",
+   "map_name": "Rozmarýnek",
+   "town": "Brno-Jundrov",
+   "category": "garden",
+   "description": "Lipka's permaculture nature garden by the forest and the Svratka river, open to visitors.",
+   "why_kids": "Wild-garden corners, animal homes and a river nearby.",
+   "kid_score": 0.5,
+   "age_min": 2,
+   "age_max": 99,
+   "interests": [
+    "nature",
+    "animals"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 60,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find a bug hotel in the garden",
+     "emoji": "🐝",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://www.lipka.cz/en"
+   ],
+   "caveats": "No current opening hours found; check lipka.cz.",
+   "lat": 49.2086785,
+   "lng": 16.552668,
+   "located_by": "nominatim:address",
+   "distance_m": 4638
+  },
+  {
+   "name": "Špilberk castle",
+   "map_name": "Špilberk",
+   "town": "Brno, Špilberk",
+   "category": "castle",
+   "description": "Hilltop castle and park above the old town, home of the City Museum.",
+   "why_kids": "Walls, cannons and a park with views.",
+   "kid_score": 0.45,
+   "age_min": 3,
+   "age_max": 99,
+   "interests": [
+    "art"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 60,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Find a cannon on the castle walls",
+     "emoji": "💣",
+     "type": "spot-a-detail"
+    }
+   ],
+   "sources": [
+    "https://www.gotobrno.cz/en/explore-brno/go-to-brno-with-kids/",
+    "https://www.kudyznudy.cz/aktuality/detsky-den-v-technickem-muzeu-v-brne"
+   ],
+   "caveats": "The casemates are dark and can scare small kids; the park is free.",
+   "lat": 49.1945036,
+   "lng": 16.5999823,
+   "located_by": "osm:relation/115794",
+   "distance_m": 863
+  },
+  {
+   "name": "Veveří castle",
+   "map_name": "Hrad Veveří",
+   "town": "Brno-Bystrc / Veverská Bítýška",
+   "category": "castle",
+   "description": "Old castle above the Brno reservoir, reachable by boat in season.",
+   "why_kids": "A castle you can reach by boat.",
+   "kid_score": 0.45,
+   "age_min": 3,
+   "age_max": 99,
+   "interests": [
+    "art",
+    "water"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "low",
+   "visit_minutes": 120,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Arrive at the castle by boat",
+     "emoji": "🏰",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktuality/navstevu-brnenske-prehrady-si-muzete-prodlouzit-pr"
+   ],
+   "caveats": "Tours may be long for toddlers; the boat is the fun part.",
+   "lat": 49.2565514,
+   "lng": 16.4619555,
+   "located_by": "osm:way/504144327",
+   "distance_m": 12993
+  },
+  {
+   "name": "Jungle Park",
+   "map_name": "Jungle Park",
+   "town": "Brno-Pisárky",
+   "category": "rope park",
+   "description": "Rope park in Pisárky, next to the Riviéra swimming area.",
+   "why_kids": "Climbing in the trees for bigger kids.",
+   "kid_score": 0.4,
+   "age_min": 4,
+   "age_max": 99,
+   "interests": [
+    "climbing"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "paid",
+   "visit_minutes": 90,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tasks": [
+    {
+     "text": "Climb the first rope bridge",
+     "emoji": "🧗",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.gotobrno.cz/en/explore-brno/go-to-brno-with-kids/",
+    "https://experienceeurope.eu/brno-with-kids-40-things-and-activities-in-brno-your-kid-will-love/"
+   ],
+   "caveats": "For children older than 4.",
+   "lat": 49.1832626,
+   "lng": 16.5748844,
+   "located_by": "nominatim:name",
+   "distance_m": 2831
+  },
+  {
+   "name": "Babí lom lookout",
+   "map_name": "Babí lom",
+   "town": "Lelekovice",
+   "category": "tower",
+   "description": "Highest point near Brno with a lookout tower.",
+   "why_kids": "A lookout tower in the forest.",
+   "kid_score": 0.4,
+   "age_min": 4,
+   "age_max": 99,
+   "interests": [
+    "nature",
+    "climbing"
+   ],
+   "indoor": false,
+   "rain_ok": false,
+   "cost": "free",
+   "visit_minutes": 150,
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Climb the lookout tower and spot Brno",
+     "emoji": "🗼",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/vylety/vylety-pro-deti/za-lelky-na-babi-lom"
+   ],
+   "caveats": "The rocky ridge is dangerous with small kids: take the asphalt path.",
+   "lat": 49.3051312,
+   "lng": 16.5761456,
+   "located_by": "osm:way/143580543",
+   "distance_m": 12810
+  },
+  {
+   "name": "Absurdia museum of illusions",
+   "map_name": "Absurdia",
+   "town": "Brno, OC Rozkvět",
+   "category": "museum",
+   "description": "70 interactive illusions in a shopping centre.",
+   "why_kids": "Funny mirrors and illusions.",
+   "kid_score": 0.35,
+   "age_min": 5,
+   "age_max": 99,
+   "interests": [
+    "science",
+    "art"
+   ],
+   "indoor": true,
+   "rain_ok": true,
+   "cost": "paid",
+   "visit_minutes": 60,
+   "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+   ],
+   "tasks": [
+    {
+     "text": "Make yourself giant in a funny mirror",
+     "emoji": "🪞",
+     "type": "go-to-place"
+    }
+   ],
+   "sources": [
+    "https://www.kudyznudy.cz/aktuality/detsky-den-v-technickem-muzeu-v-brne"
+   ],
+   "caveats": "Better for school-age kids.",
+   "lat": 49.1937812,
+   "lng": 16.6084151,
+   "located_by": "nominatim:name",
+   "distance_m": 273
+  }
+ ]
+}

@@ -10,6 +10,10 @@
   const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
   const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
 
+  // Our own data files: always ask the server whether they changed (it answers '304 not modified' if not),
+  // so a new catalogue shows up without clearing the browser's cache.
+  const FRESH = { cache: 'no-cache' };
+
   const DEFAULT_AGE = 3;  // T & E, winter 2026/27 (D13: our family first)
   const MIN_SPACING_M = { nearby: 120, day_trip: 3000 };  // no two picks closer (also merges pieces of one place)
   const W_APPEAL = 2.0, W_SPECIAL = 3.0, W_NAMED = 1.0, W_NOTABLE = { nearby: 0.5, day_trip: 3.0 };
@@ -244,13 +248,13 @@
 
   async function loadCatalogue(centre, base = './catalogues/') {
     try {
-      const index = await (await fetch(base + 'index.json')).json();
+      const index = await (await fetch(base + 'index.json', FRESH)).json();
       const near = index.catalogues
         .map(c => ({ ...c, d: haversineM(centre.lat, centre.lng, c.lat, c.lng) }))
         .filter(c => c.d <= CATALOGUE_RANGE_M)
         .sort((a, b) => a.d - b.d)[0];
       if (!near) return null;
-      const data = await (await fetch(base + near.file)).json();
+      const data = await (await fetch(base + near.file, FRESH)).json();
       return { file: near.file, city: data.city, places: data.places.filter(pl => pl.lat != null) };
     } catch (e) {
       return null;   // no catalogue (or offline): OSM alone still makes a quest
@@ -339,7 +343,7 @@
       properties: Object.assign(
         { title: t.text.replace('{name}', p.name), type: t.type, emoji: t.emoji, tier: c.tier,
           place_name: p.name, distance_km: Math.round(p.distance_m / 100) / 10, osm: p.osm },
-        c.curated ? { source: 'curated', why: c.entry.why_kids, kid_score: c.entry.kid_score } : {})
+        c.curated ? { source: 'curated', why: c.entry.why_kids, kid_score: c.entry.kid_score, address: c.entry.town } : {})
     };
   }
 

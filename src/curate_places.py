@@ -294,8 +294,11 @@ def main():
     print("3/4 Locating places on the map ...")
     places = []
     for p in raw_places:
-        p = {k: v for k, v in p.items() if k not in ("lat", "lng", "located_by", "distance_m")}
-        p["lat"], p["lng"], p["located_by"] = locate(p, osm_places, centre, args.city)
+        if str(p.get("located_by", "")).startswith("manual"):   # fixed by hand: keep it
+            p = dict(p)
+        else:
+            p = {k: v for k, v in p.items() if k not in ("lat", "lng", "located_by", "distance_m")}
+            p["lat"], p["lng"], p["located_by"] = locate(p, osm_places, centre, args.city)
         p["distance_m"] = round(haversine_m(centre["lat"], centre["lng"], p["lat"], p["lng"])) if p["lat"] else None
         places.append(p)
     places.sort(key=lambda p: p["kid_score"], reverse=True)

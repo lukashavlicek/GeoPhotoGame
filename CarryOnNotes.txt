@@ -675,3 +675,30 @@ NEXT (pick one, small and fun):
   2. Play the Olomouc quest for real one weekend with T & E, then make a small book from it.
   3. Show catalogue caveats on task cards ("closed Mondays", "check before going").
   4. A second city catalogue, or one measured API run of curate_places.py (cost question).
+
+Later the same day (28.12.26): second city — Brno catalogue
+- catalogues/brno.json: 38 places researched by hand in the session (~15 web searches + GoToBrno "Brno with
+  kids" + Kudy z nudy "10 tips"), kid scores for age 2-4. Gems: the Brno dragon in the Old Town Hall,
+  wooden piglets in Lužánky, goats in Tyršův park, VIDA! (own area for ages 2-6), BRuNO Family Park
+  (toddler zone), Radost puppet theatre, zoo train, dam boats (Apr-Oct), Permonium, Punkevní caves.
+- Brno quest with catalogue vs OSM only: dragon/piglets/goats/VIDA/puppets/BRuNO/Technical Museum/aquapark
+  vs "wave at a train", bakery, bridge, slide, Ostrá horka. Curation carries over to a second city.
+- Research was thinner than Olomouc (no single great family blog); several entries rest on one mention
+  (Bongo, garden railway, llama centre, Topolino) and say "check before going".
+- Locating: 5 places matched a namesake at first; fixed by hand. curate_places.py now keeps positions marked
+  located_by "manual: ..." instead of looking them up again.
+- FIX: the app kept an old cached catalogues/index.json (only Olomouc), so Brno got OSM tasks only. Our data
+  files (catalogue list, catalogues, templates, quests) are now fetched with cache 'no-cache' (cheap 304s).
+- Task cards, map popups and swap options now show where a task happens: "📍 VIDA! science centre ·
+  Brno, Křížkovského 12" (curated tasks carry an address). Skipped when the title already names the place.
+
+Observations to decide later:
+- In a big city, "day trips" are mostly tram rides (anything beyond 2.5 km): BRuNO, zoo, Technical Museum
+  beat real trips out of town (Permonium, caves, Aqualand). Maybe a middle tier "by tram/bus".
+- OSM caves include wild caves (rainy Brno quest picked "Škrapová"): cave tasks should need a show cave.
+
+NEXT (pick one, small and fun):
+  1. Close the loop: the book generator reads any quest (not only Póvoa's tasks.geojson).
+  2. Play Olomouc (or Brno) for real one weekend with T & E, then make a small book.
+  3. Show catalogue caveats on task cards ("closed Mondays", "check before going").
+  4. A "by tram" tier for big cities; show caves only.
