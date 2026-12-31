@@ -766,3 +766,13 @@ NEXT SESSION:
      design can show them (e.g. "new city: researching, ready tomorrow" vs. OSM-only quest now).
   3. Then phase 1: set up the SvelteKit project and build the planner screen in the new look.
   (Also still to do: email Peecho/Prodigi about the print API and A4 hardcover.)
+
+Added at the end (31.12.26):
+- D19: the new SvelteKit app goes in app/ in this repo.
+- Payments: I don't want our own payment system. With a print API the partner bills OUR account, so the
+  preference is (1) the partner's consumer checkout with our PDF, (2) hand-off to Peecho's order page,
+  (3) only later a hosted Stripe page. Key question for the Peecho/Prodigi email: does a consumer
+  checkout we can send our PDF to still exist?
+- Phase 1 estimate: about 8-12 sessions (4-6 weeks at 2-3 sessions a week). No new accounts needed for
+  phase 1 (Node 24 is installed, publish on GitHub Pages). Accounts later: Claude API (next session),
+  Supabase + worker host (phase 2), Prodigi sandbox (phase 3).

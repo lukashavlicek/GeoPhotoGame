@@ -30,6 +30,7 @@ service or a phase, update the diagram in the same session (and its "Updated" da
 | D16 | 30 Dec 2026 | Stack: SvelteKit + Supabase + Python worker | active |
 | D17 | 30 Dec 2026 | Budget up to 50 USD/month; AI curation behind guardrails | active |
 | D18 | 30 Dec 2026 | Print partner behind an adapter; Prodigi first | active |
+| D19 | 31 Dec 2026 | The new app lives in `app/` in this repo | active |
 
 ---
 
@@ -173,11 +174,26 @@ The app talks to one small "printer" module, so the partner can change without t
 Before phase 3: check Prodigi's A4 hardcover spec and price against our Peecho book (509 Kč / 32 pages),
 and ask Peecho whether its API stays.
 
+### D19 — The new app lives in `app/` in this repo (31 Dec 2026)
+
+The SvelteKit app goes in an `app/` folder of this repository, not a new repo. Why: it shares the quest
+logic (`quest-maker.js`), `quest_templates.json` and the catalogues with the Python tools without copying,
+and one history keeps the project easy to pick up again. The old field app (`index.html`) keeps working
+until the new one replaces it.
+
 ---
 
 ## Open decisions (to make when we get there)
 
-- **Payment:** Stripe in our app, or the print partner's own checkout? (Phase 3)
+- **Payment:** (Phase 3) My preference (31 Dec 2026): **no payment system of our own.** Note: with a print
+  API (Prodigi, Peecho Print API) the partner bills *our* account per order, so someone must collect from
+  the family first. Options in order of preference:
+  1. The partner's own consumer checkout, with our PDF prefilled (Peecho has offered a publisher checkout:
+     ask whether it still exists after the Prodigi takeover) -> family pays the printer directly.
+  2. Hand-off: the app makes the PDF and sends the family to Peecho's own order page (as I did for Póvoa).
+     Nothing to build, less smooth, no margin.
+  3. Only later, if we want our own price or margin: a hosted payment page (Stripe Checkout / Payment
+     Links). Not our own payment system, but we become the seller (VAT, refunds, support).
 - **Price per book** and whether we add a margin. (Phase 3)
 - **Photos and privacy (GDPR):** how long uploaded photos are kept (e.g. deleted 30 days after printing),
   EU-only storage, a short privacy note. (Phase 2)

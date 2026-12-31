@@ -164,6 +164,7 @@ When a real choice is made, add it there (next number) and add its one-liner her
 - D16 Stack: SvelteKit (PWA) + Supabase + the Python book builder as a worker
 - D17 Budget ≤ 50 USD/month; AI curation per city behind a queue, approval and spend caps; OSM fallback
 - D18 Print partner behind an adapter; Prodigi first (owns Peecho)
+- D19 The new app lives in `app/` in this repo
 
 ## 9. Working style
 
