@@ -6,7 +6,8 @@ embedded fonts, RGB, no transparency, no bleed/trim boxes, >= 300 DPI images, an
 10 mm between any content and the page edge.
 
 Usage:
-    python src/check_book.py
+    python src/check_book.py                             # the Póvoa book
+    python src/check_book.py photos/olomouc-2027-01-02   # a trip's book
 """
 
 import re
@@ -20,6 +21,14 @@ from PIL import Image, ImageChops
 ROOT_DIR = Path(__file__).resolve().parent.parent
 BOOK_PDF = ROOT_DIR / "output" / "memory_book.pdf"
 
+
+def book_pdf(arg=None):
+    """No argument: the Póvoa book. A trip folder (photos/olomouc-2027-01-02) or a PDF path: that book."""
+    if not arg:
+        return BOOK_PDF
+    path = Path(arg)
+    return path if path.suffix.lower() == ".pdf" else ROOT_DIR / "output" / path.name / "memory_book.pdf"
+
 PAGE_SIZE_MM = (210.0, 297.0)  # A4, upright
 MIN_PAGES, MAX_PAGES = 24, 298  # 200 gsm gloss hardcover
 MIN_DPI = 295  # spec says 300; allow rounding
@@ -27,9 +36,10 @@ MIN_MARGIN_MM = 10
 BACKGROUND = (0xFA, 0xF3, 0xE0)  # the book's sand colour; anything else counts as content
 
 
-def main():
-    pdf = pdfium.PdfDocument(str(BOOK_PDF))
-    raw = BOOK_PDF.read_bytes()
+def main(args):
+    book = book_pdf(args[0] if args else None)
+    pdf = pdfium.PdfDocument(str(book))
+    raw = book.read_bytes()
     n = len(pdf)
     failures = 0
 
@@ -80,4 +90,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

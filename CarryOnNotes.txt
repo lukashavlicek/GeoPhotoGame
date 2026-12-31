@@ -702,3 +702,67 @@ NEXT (pick one, small and fun):
   2. Play Olomouc (or Brno) for real one weekend with T & E, then make a small book.
   3. Show catalogue caveats on task cards ("closed Mondays", "check before going").
   4. A "by tram" tier for big cities; show caves only.
+
+
+---------------------------
+30.12.26 (closing the loop + deciding the direction)
+---------------------------
+Done this session:
+- CLOSED THE LOOP: the field app's "Export log" is now "Export for the book": one trip file
+  trip-<quest>.json = the quest itself (tasks, places, dates) + completions (ticks, photo names, 👍/👎).
+- build_book.py works per trip: put the trip file + that trip's photos in photos/<quest>/, then
+    .venv\Scripts\python.exe src\build_book.py photos\<quest>
+    .venv\Scripts\python.exe src\check_book.py photos\<quest>
+    .venv\Scripts\python.exe src\preview_book.py photos\<quest> all
+  -> output/<quest>/memory_book.pdf. Cover text from the quest (place + dates; else the photos' dates),
+  cover photo from a 👍 task, back photo = last photo, pins from photo GPS else the quest's places.
+  Optional photos/<quest>/book.json overrides title, subtitle, names, cover/back photo, excluded photos/tasks.
+  Odd page count -> a "Draw your favourite adventure" page (framed empty box, "by T & E") before the back cover.
+  EXIF is read directly (no separate read_photos.py step needed).
+- Póvoa (no argument) still builds the ordered book pixel-identical (26 pages, passes check_book).
+- Tested end to end: Brno quest in the real app -> ticks, photo names, 👍 -> export -> book with stand-in photos.
+- Note: Peecho hardcover needs >= 24 pages; an 8-task quest with 1-2 photos per task gives ~12-20.
+
+BIG DECISION (CLAUDE.md D15-D18): commit to the full app instead of open-ended testing.
+- D15 families first (A); hotels/tourism (B) later on the same engine.
+- D16 SvelteKit (PWA) + Supabase + the Python book builder as a worker.
+- D17 budget up to 50 USD/month; AI curation per city behind a daily queue, owner approval and spend caps;
+  OSM fallback when the budget is used up.
+- D18 print partner behind an adapter; Prodigi first (bought Peecho; API v5 with sandbox).
+
+NEXT: phase 0 leftovers, then phase 1 (see CLAUDE.md "Next: the full app"):
+  1. Look-and-feel mockup of the new app (the fun way in).
+  2. One measured curation run with a 5 USD spend cap (needs an Anthropic API account; I set the key
+     myself in my own terminal, never in the chat).
+  3. Ask Peecho/Prodigi about the API and A4 hardcover spec/price.
+
+
+---------------------------
+30-31.12.26 (decisions file, architecture diagram, app mockup)
+---------------------------
+Done:
+- NEW DECISIONS.md: every decision D1-D18 with the why, the options compared (SvelteKit vs React vs plain
+  HTML; Supabase vs Firebase vs own server) and the open decisions. CLAUDE.md section 8 is now a one-line index.
+- Architecture diagram (whiteboard): https://claude.ai/artifact/1nQmauRYYxwMJbF2nLcVsS
+  Phone app (SvelteKit PWA) -> Supabase (accounts, Postgres + PostGIS, photo storage, edge functions)
+  -> Python workers (book builder, curation) -> outside services (OSM, Open-Meteo, Claude API, print
+  partner, payments). Blue = exists today, green = to build, outlined = still open.
+  Update it whenever a decision changes the stack (linked at the top of DECISIONS.md).
+- App mockup (design canvas): https://claude.ai/artifact/PA54Ed2TvrhM9AToaJQDiZ
+  Row 1: the 5 screens (plan, quest, task, book, order) in look E. Row 2: colour directions A-E.
+  Row 3: layout ideas (adventure trail; one adventure at a time + tab bar).
+- Leaning (see DECISIONS.md "Open decisions"): name "Pocket Adventures", look E (sunny pop on a clean
+  map), map-first quest screen with a pull-up task sheet. No day-by-day planning: too much for parents
+  of small kids; do any task whenever you're near it.
+- Agreed details: weather only as a "rain coming, swap to indoor tasks?" banner; 👍/👎 per task; a note
+  per task becomes the book caption; "book so far" = live book preview; book edit as a list first
+  (flip-through pages later); no remembered addresses for now.
+
+NEXT SESSION:
+  1. Test the mockup on my phone, then decide look + layout (+ tab bar or not) -> record as D19.
+  2. One more curated city via the Claude API (needs my own API account; I set the key in my terminal,
+     never in the chat; 5 USD cap), measure the real cost, and set the limits for searches
+     (per user / per day / per month, what happens when the budget is used up) so the app's
+     design can show them (e.g. "new city: researching, ready tomorrow" vs. OSM-only quest now).
+  3. Then phase 1: set up the SvelteKit project and build the planner screen in the new look.
+  (Also still to do: email Peecho/Prodigi about the print API and A4 hardcover.)

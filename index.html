@@ -507,7 +507,7 @@
 
 <div id="actions">
   <button id="btn-new">✨ New quest</button>
-  <button id="btn-export">Export log</button>
+  <button id="btn-export">Export for the book</button>
   <button id="btn-reset">Reset</button>
 </div>
 
@@ -1021,12 +1021,17 @@ loadQuest()
     document.getElementById('checklist').textContent = 'Could not load tasks — ' + err.message;
   });
 
-// ── Export ──
+// ── Export for the book ──
+// One trip file: the quest itself (tasks, places, dates; quests made on the phone exist nowhere else)
+// plus what we did (ticks, photo filenames, 👍 / 👎). Put it in photos/<quest>/ next to the trip's photos,
+// then: python src/build_book.py photos/<quest>
 document.getElementById('btn-export').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(Object.values(completions), null, 2)], { type: 'application/json' });
+  const trip = { format: 'geophoto-trip', version: 1, exported_at: new Date().toISOString(),
+                 quest: questData, completions: Object.values(completions) };
+  const blob = new Blob([JSON.stringify(trip, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = QUEST ? `completion-log-${QUEST}.json` : 'completion-log.json';
+  a.download = `trip-${QUEST || 'povoa-2026'}.json`;
   a.click();
 });
 

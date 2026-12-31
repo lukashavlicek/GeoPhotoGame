@@ -2,8 +2,8 @@
 
 > Single source of truth for this project. Saved as `CLAUDE.md` so Claude Code
 > loads it automatically each session; a copy lives in the Claude Project
-> knowledge so chat sessions share the same context. Update the **Decisions log**
-> whenever a real choice is made — capture the *why*, not just the *what*.
+> knowledge so chat sessions share the same context. Record every real choice in
+> **`DECISIONS.md`** (and its one-liner in section 8) — capture the *why*, not just the *what*.
 
 ---
 
@@ -150,52 +150,20 @@ Each task is a GeoJSON Point feature:
 
 ## 8. Decisions log (the *why*)
 
-- **D1 — End product = physical book + digital photo-map.** Wanted something
-  tangible to give the boys, not just a digital file; the photo-map also directly
-  supports the geolocation learning goal.
-- **D2 — Native camera, not in-browser capture.** Photos taken through a web page
-  usually lose their GPS data; the photo-map needs that GPS, so shoot with the
-  normal phone camera.
-- **D3 — Link photos to tasks by location + time, not by capturing in-app.** More
-  robust over a relaxed 3-week trip (full-quality photos, auto-backup, GPS intact),
-  and the matching is itself a useful spatial-join exercise.
-- **D4 — One shared `tasks.geojson` as the spine.** Defined once; the field app
-  reads it for pins, the generator reads it for matching.
-- **D5 — Build Phase 2 first.** Testable locally before the holiday; plays to
-  existing Python/data strengths.
-- **D6 — Separate data from rendering.** Once the geotagged, task-linked dataset
-  is clean, it pours into both an interactive map and a print PDF — no need to
-  choose the output format early.
-- **D7 — Generous geofence radius (~25–30 m) in the field app.** GPS wobbles near
-  seafront buildings and over open beach; a tight radius would feel broken.
-- **D8 — Photos are linked to tasks explicitly in the field app (Jul 2026).** The app's
-  "attach photo" records filenames per task, so the generator doesn't need spatial matching.
-  iOS reports these names as `.jpeg` even when the files are `.HEIC`, so matching is by basename.
-- **D9 — Possible product, but no A-vs-B decision yet (Sep/Dec 2026).** After designing an album
-  by hand took 4+ hours, the idea grew into a product: (A) families generate a quest for any
-  destination, or (B) hotels/tourism boards offer a quest that ends in a keepsake. Both share
-  one engine (tasks → photos → automatic book), so build the engine and decide later from real
-  reactions. Work in small, fun sessions; the first goal is simply the Póvoa book printed.
-- **D10 — Print with Peecho: A4 upright hardcover, 200 gsm gloss (Dec 2026).** Accepts one
-  print-ready PDF, no account or minimum order. Spec drives the book: front cover = first page,
-  back cover = last page, even page count, 10 mm safety margin, RGB, 300 DPI, fonts embedded,
-  no bleed. Quoted 509 Kč incl. VAT + shipping for 32 pages; final book is 26. Cewe: no public API.
-- **D11 — reportlab assembles the PDF; matplotlib only draws the map (Dec 2026).** matplotlib's
-  PDF backend stored photos as raw pixels (211 MB); reportlab keeps JPEG compression (~42 MB).
-- **D12 — OpenStreetMap tiles, not CARTO (Dec 2026).** CARTO's free basemaps now need an API key.
-  OSM needs a descriptive User-Agent and caching (tile usage policy) and an attribution line.
-- **D13 — Build the quest maker as a POC for our own family first (Dec 2026).** Task content is
-  written for T & E (ages 2–4) and tested on real walks in Valmez. The structure stays general:
-  every task template carries an age range, so other ages are just more templates later.
-  Designing for "all families" now would be guesswork and invites overthinking. Trigger for the
-  bigger picture: once the Valmez quest works, try it with 1–2 friend families with other ages.
-- **D14 — A curated, kid-scored place catalogue per city is the core; OSM fills the gaps (Dec 2026).**
-  OSM-only quests felt random (most "statues" are memorials, kids' cafés aren't tagged). A hand-researched
-  Olomouc catalogue (family blogs, tourism pages, listings) gave a quest I'd actually play with the boys,
-  including places new to me. Cost is per city, not per family: research once, reuse for everyone.
-  Open worry: what curation costs at scale — measure one real API run before deciding anything.
+**Full log: [`DECISIONS.md`](DECISIONS.md)** — the reasons, the options compared, and the open decisions.
+When a real choice is made, add it there (next number) and add its one-liner here.
 
----
+- D1 Book + digital photo-map · D2 Native camera · D3 Link by location + time (→ D8) · D4 One task file as the spine
+- D5 Book generator first · D6 Data separate from rendering · D7 Generous geofence (~25–30 m)
+- D8 Photos linked to tasks in the app (match by basename; iOS says .jpeg for .HEIC)
+- D9 Product A vs B undecided (→ D15) · D10 Peecho A4 hardcover 200 gsm gloss (Póvoa; app → D18)
+- D11 reportlab builds the PDF, matplotlib only the map · D12 OSM tiles, not CARTO
+- D13 Quest maker POC for our family (→ widened by D15)
+- D14 Curated kid-scored catalogue per city is the core; OSM fills the gaps
+- D15 Commit to the full app, families first (A)
+- D16 Stack: SvelteKit (PWA) + Supabase + the Python book builder as a worker
+- D17 Budget ≤ 50 USD/month; AI curation per city behind a queue, approval and spend caps; OSM fallback
+- D18 Print partner behind an adapter; Prodigi first (owns Peecho)
 
 ## 9. Working style
 
@@ -217,5 +185,14 @@ Each task is a GeoJSON Point feature:
   Quest maker: `quest_templates.json` (place types + task templates) and
   `src/explore_places.py` (finds OSM places, nearby 2.5 km + day trips 30 km) and
   `src/make_quest.py` (picks a balanced quest -> `quests/*.geojson`). The field app plays a
-  generated quest via `index.html?quest=<name>`; quests exist for Valmez and Olomouc. The app now makes quests itself (`quest-maker.js`: place or "use where I am", walk/day-trip sliders) and swaps, removes or adds your own tasks; phone-made quests stay in the phone's storage. It shows a 7-day forecast and offers a rainy-day version when rain is coming. Task quality: a curated, kid-scored place catalogue per city (`catalogues/olomouc.json` and `catalogues/brno.json`, researched by hand; `src/curate_places.py` can do it via the Claude API) gives a curated quest to compare with the OSM one. Judged much better (D14); the app now reads catalogues (`catalogues/index.json`): parent tips first, OSM fills the gaps. The New quest screen asks trip dates, stay length, kids' ages, interests and transport (car / train & bus / walks only); it remembers places you've been to and 👍 / 👎 per task (kept on the phone) and skips them in new quests. Tasks show where they happen (place + address). Next: close the loop (book generator reads any quest), play Olomouc or Brno for real, or one measured API run.
+  generated quest via `index.html?quest=<name>`; quests exist for Valmez and Olomouc. The app now makes quests itself (`quest-maker.js`: place or "use where I am", walk/day-trip sliders) and swaps, removes or adds your own tasks; phone-made quests stay in the phone's storage. It shows a 7-day forecast and offers a rainy-day version when rain is coming. Task quality: a curated, kid-scored place catalogue per city (`catalogues/olomouc.json` and `catalogues/brno.json`, researched by hand; `src/curate_places.py` can do it via the Claude API) gives a curated quest to compare with the OSM one. Judged much better (D14); the app now reads catalogues (`catalogues/index.json`): parent tips first, OSM fills the gaps. The New quest screen asks trip dates, stay length, kids' ages, interests and transport (car / train & bus / walks only); it remembers places you've been to and 👍 / 👎 per task (kept on the phone) and skips them in new quests. Tasks show where they happen (place + address). The loop is closed: the app's "Export for the book" saves a trip file (quest + completions); `src/build_book.py photos/<quest>` builds that trip's book (Póvoa still builds pixel-identical with no argument).
 - **Fixed:** the field app now uses OpenStreetMap tiles (was CARTO, see D12).
+- **Next: the full app (D15-D18).** Roadmap, each phase as small sessions ending in something visible:
+  0. Decisions (done 30 Dec 2026) + look-and-feel mockup (made 31 Dec, look/layout to decide; see DECISIONS.md)
+     + one measured curation run (5 USD cap) with search limits the app can show.
+  1. New SvelteKit front end (installable PWA): polished planner, map and task list, reusing `quest-maker.js` logic.
+  2. Supabase backend: accounts, photo upload from the phone (GPS intact), book built by the Python worker,
+     preview and edit the book in the app.
+  3. Ordering: print partner API in sandbox (Prodigi first), then payment.
+  4. Curation pipeline: daily queue, owner approval, spend caps, OSM fallback.
+  5. Friends beta: a link for 2-3 families to use on their next trip.
